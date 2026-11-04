@@ -1,26 +1,72 @@
 ---
 import Base from "../layouts/Base.astro";
+import NewsletterBox from "../components/NewsletterBox.astro";
 
 const entityFacts = [
 	{ label: "Title", value: "Senior SEO & GEO Specialist" },
-	{ label: "Experience", value: "Nov 2022 – Apr 2025 · 2 yrs 6 mos (GTV SEO)" },
+	{ label: "Current Focus", value: "Technical SEO · AI Search R&D · Agentic SEO" },
+	{ label: "Agency Tenure", value: "Nov 2022 – Apr 2025 · 2 yrs 6 mos (GTV SEO)" },
 	{ label: "Education", value: "International Business — UEH (GPA: 3.27/4.0)" },
 	{ label: "Location", value: "Ho Chi Minh City, Vietnam" },
 ];
 
+const philosophyNotes = [
+	{
+		tone: "ll-sticky-yellow",
+		tilt: "-1.6deg",
+		tag: "NOTE 01 · SEARCH INTENT",
+		title: "Rankings are a byproduct of clear entities",
+		body: "Google and LLMs reward the exact same foundation: unambiguous entity attributes, clean crawl architecture, and original proof that answers the query without filler.",
+	},
+	{
+		tone: "ll-sticky-green",
+		tilt: "1.3deg",
+		tag: "NOTE 02 · GEO & CITATIONS",
+		title: "AI Search cites structured consensus",
+		body: "Winning #1 recommendations on ChatGPT, Claude, Perplexity, and Grok comes from machine-readable fact sheets (/llms.txt, JSON-LD) paired with off-page brand corroboration.",
+	},
+	{
+		tone: "ll-sticky-orange",
+		tilt: "-1.1deg",
+		tag: "NOTE 03 · AGENTIC WORKFLOWS",
+		title: "Automate the repetitive, hand-craft the thesis",
+		body: "Agentic SEO and Vibe Coding turn 8-hour technical audits, log parsing, and outline synthesis into repeatable pipelines — freeing human judgment for strategy and CRO.",
+	},
+	{
+		tone: "ll-sticky-blue",
+		tilt: "1.5deg",
+		tag: "NOTE 04 · UNIT ECONOMICS",
+		title: "Traffic without revenue is an expensive vanity metric",
+		body: "Trained in International Business at UEH, every topical map I build maps directly back to qualified pipeline, product page engagement, and measurable unit economics.",
+	},
+];
+
 const timelineItems = [
+	{
+		period: "2025 – Present",
+		badge: "INDEPENDENT R&D",
+		role: "Senior SEO & GEO Specialist · Agentic SEO Builder",
+		organization: "Tin Le Hoang Field Lab · Ho Chi Minh City",
+		summary:
+			"Researching Generative Engine Optimization (GEO) retrieval mechanics across ChatGPT, Claude, Perplexity, and Grok while building open-source SEO diagnostics and agentic content workflows.",
+		highlights: [
+			"Technical SEO architecture, crawl budget diagnostics, cannibalization resolution, and structured entity graphs.",
+			"AI Search R&D: testing citation triggers, /llms.txt conventions, Markdown endpoints, and brand entity disambiguation.",
+			"Agentic SEO & Vibe Coding: shipping browser-native SEO tools, schema generators, and automated research pipelines.",
+		],
+	},
 	{
 		period: "Apr 2023 – Apr 2025",
 		badge: "LEAD & ADVISOR",
 		role: "Search Engine Optimization Specialist",
 		organization: "GTV SEO · Ho Chi Minh City, Vietnam (2 yrs 6 mos total tenure)",
 		summary:
-			"Served as Lead & Primary Implementer and Project-End KPI Advisor across B2B agency, enterprise nutrition, local Australian services, and global dropshipping e-commerce campaigns.",
+			"Served as Lead & Primary Implementer and Project-End KPI Advisor across B2B agency, enterprise nutrition, local Australian services, and global dropshipping e-commerce projects.",
 		highlights: [
-			"IndochinaLight (Nov 2024 – Apr 2025 · Global Dropshipping E-Commerce): Analyzed Entity, Technical & Content for a new domain targeting US, Singapore, Italy, and Australia; achieved 100% SEO KPIs in 3–5 months, Top 10 for 'rattan pendant light', and 2–3+ organic orders/month ($7,504.98 sales, +409%).",
+			"IndochinaLight (Nov 2024 – Apr 2025 · Global Dropshipping E-Commerce): Analyzed Entity, Technical & Content for a new domain targeting US, Singapore, Italy, and Australia; achieved 100% SEO KPIs in 3–5 months, Top 10 for 'rattan pendant light', and 2–3+ organic orders/month ($7,504.98 sales, +409%, 19 orders +280%).",
 			"Repair Centre VIC (Feb 2025 · repaircentrevic.com.au, Australia): Audited Keyword Cannibalization & Duplicate Content; achieved Top 3–5 rankings in Australia for 'iPhone ... screen repair' & 'Samsung ... screen repair' within 2 weeks (75% TOP 10 KPI from 55%, 30% TOP 5 KPI from 15%, 10% TOP 3 KPI from 5%, 85% overall KPI).",
 			"GTV SEO (Apr 2023 – Dec 2024 · gtvseo.com): Executed Schema, Content Audit, balanced Internal Linking, Crawl optimization, Cloud Stack, Guest Posts, PR, User Traffic, and applied AI to publish 40 quality articles/month. Achieved Top 1 recommendation for 'seo agency hcm' & 'công ty seo hcm' on ChatGPT, Grok, and Claude, plus stable Top 1–3 for 'báo giá seo', 'khóa học seo', 'seo agency', and 'thiết kế website chuẩn seo'.",
-			"Vinamilk (Nov 2023 – Mar 2024 · vinamilk.com.vn): Executed Technical Audit, UI-UX optimization, Keyword grouping, Topical Map, Content Outlines, and Onpage Checklist. Reached 300,000 clicks/month (GSC) and 320,000 monthly traffic (826,000+ total clicks & 15.9M impressions), hitting 100% of SEO KPIs after 5 months.",
+			"Vinamilk (Nov 2023 – Mar 2024 · vinamilk.com.vn): Executed Technical Audit, UI/UX optimization, Keyword grouping, Topical Map, Content Outlines, and Onpage Checklist. Reached 300,000 clicks/month (GSC) and 320,000 monthly traffic (826,000+ total clicks & 15.9M impressions), hitting 100% of SEO KPIs after 5 months.",
 		],
 	},
 	{
@@ -29,9 +75,9 @@ const timelineItems = [
 		role: "Search Engine Optimization Executive",
 		organization: "GTV SEO · Ho Chi Minh City, Vietnam",
 		summary:
-			"Led technical quarterly audits, on-site UX & CRO optimization, and commercial category rankings for e-commerce clients.",
+			"Led technical quarterly audits, on-site UX & CRO optimization, and commercial category rankings for e-commerce brands.",
 		highlights: [
-			"Shadow Vietnam (Apr 2023 – Nov 2023 · Flashlight E-Commerce): Audited website quarterly, optimized Product Page Views and Time Onsite, boosting website revenue by 25% month-over-month (+26.81% verified revenue growth to 225,246,800 VND & 57,311 users / 71,291 sessions).",
+			"Shadow Vietnam (Apr 2023 – Nov 2023 · Flashlight E-Commerce): Audited website quarterly, optimized Product Page Views and Time Onsite, boosting website revenue by 25%+ month-over-month (+26.81% verified revenue growth & 57,311 users / 71,291 sessions).",
 			"Achieved 100% SEO KPI, maintained Top rankings for 'địa điểm cắm trại', 'đèn pin cắm trại', 'đèn pin siêu sáng', increased Q4/2023 revenue +25% YoY, secured a military flashlight supply contract, and renewed the SEO contract with GTV.",
 		],
 	},
@@ -41,9 +87,9 @@ const timelineItems = [
 		role: "SEO Trainee",
 		organization: "GTV SEO · Ho Chi Minh City, Vietnam",
 		summary:
-			"Planned and executed end-to-end tasks per GTV SEO's methodology for high-ticket European tourism.",
+			"Planned and executed end-to-end SEO workflows per GTV SEO's methodology for high-ticket European tourism.",
 		highlights: [
-			"EuroTravel (Nov 2022 – May 2023 · eurotravel.com.vn): Achieved 100,000 monthly traffic (102,544 peak in Semrush) and 120% TOP KPI targets in 6 months.",
+			"EuroTravel (Nov 2022 – May 2023 · eurotravel.com.vn): Achieved 100,000+ monthly traffic (102,544 peak in Semrush) and 120% TOP KPI targets in 6 months.",
 			"Reached 80,000 clicks/month in GSC (including 20,000 from Europe, Australia & New Zealand travel guides), ranking Top 1 for European tours by country, luxury European travel, and Tet Europe tours, and Top 3 by travel route.",
 		],
 	},
@@ -51,9 +97,9 @@ const timelineItems = [
 		period: "ACADEMIC DEGREE",
 		badge: "UEH · GPA 3.27/4.0",
 		role: "Major in International Business — GPA: 3.27/4.0",
-		organization: "University of Economics Ho Chi Minh City (UEH — Đại học Kinh tế TP.HCM)",
+		organization: "University of Economics Ho Chi Minh City (UEH)",
 		summary:
-			"Formal academic training in international commerce, market research, global marketing strategy, and business analytics — grounding every SEO and GEO campaign in commercial unit economics.",
+			"Formal academic foundation in international commerce, market research, cross-border strategy, and business analytics — grounding every SEO and GEO initiative in commercial unit economics.",
 		highlights: [
 			"Degree: Major in International Business at University of Economics Ho Chi Minh City (UEH).",
 			"Cumulative GPA: 3.27 / 4.0.",
@@ -67,12 +113,12 @@ const methodologyPillars = [
 		title: "AI Search & GEO Content Engineering",
 		kicker: "ChatGPT, Claude & Perplexity APIs",
 		description:
-			"Proficient in ChatGPT, Claude & Perplexity APIs to analyze search intent, architect semantic outlines, and write SEO-standard content optimized for AI Search citations.",
+			"Proficient in ChatGPT, Claude & Perplexity APIs to analyze search intent, architect semantic outlines, and engineer content structured for AI Search citations.",
 		tools: [
-			"Proficient in ChatGPT, Claude & Perplexity APIs for SEO & AI Search",
+			"ChatGPT, Claude & Perplexity APIs for SEO & AI Search R&D",
 			"Scaled 40 quality SEO-standard articles/month at GTV SEO",
 			"Top 1 citation engineering on ChatGPT, Grok, and Claude",
-			"Schema markup, Entity disambiguation & /llms.txt architecture",
+			"JSON-LD Schema, Entity disambiguation & /llms.txt architecture",
 		],
 	},
 	{
@@ -80,25 +126,25 @@ const methodologyPillars = [
 		title: "Technical SEO & Competitive Research",
 		kicker: "GSC, Screaming Frog, SEMrush & Ahrefs",
 		description:
-			"Auditing technical websites, resolving keyword cannibalization and duplicate content, and researching competitor topical maps.",
+			"Auditing complex architectures, resolving keyword cannibalization and duplicate content, and mapping high-intent topical clusters.",
 		tools: [
-			"Proficient in Google Search Console (GSC) & Screaming Frog for technical audits",
-			"Proficient in SEMrush & Ahrefs to research keywords and analyze SEO competitors",
+			"Google Search Console (GSC) & Screaming Frog for technical audits",
+			"SEMrush & Ahrefs for keyword intelligence and competitor gap analysis",
 			"Keyword grouping, Topical Maps, Content Outlines & Onpage Checklists",
 			"Balanced Internal Linking, Crawl optimization & Cloud Stack execution",
 		],
 	},
 	{
 		number: "03",
-		title: "GA4, GTM & SEO Project Management",
-		kicker: "CRO & On-Schedule KPI Delivery",
+		title: "GA4, GTM, CRO & Project Delivery",
+		kicker: "Analytics & On-Schedule KPIs",
 		description:
-			"Attaching conversion tracking, optimizing Product Page Views and Time Onsite, and managing multi-market SEO projects to achieve KPIs on schedule.",
+			"Implementing conversion tracking, improving Product Page Views and Time Onsite, and steering multi-market SEO sprints to hit KPIs on schedule.",
 		tools: [
-			"Familiar with Google Analytics 4 (GA4) & Google Tag Manager (GTM) for conversion tracking",
-			"Conversion Rate Optimization (CRO) on product and service pages",
-			"SEO Project Management: Manage & operate SEO projects to achieve 100%–120% KPI on schedule",
-			"Pre-sale planning & strategy for 10+ local and global client bids",
+			"Google Analytics 4 (GA4) & Google Tag Manager (GTM) event tracking",
+			"Conversion Rate Optimization (CRO) on commercial & product pages",
+			"SEO Project Management: 100%–120% KPI attainment across 6 flagship projects",
+			"Pre-sale technical & market planning for 10+ local and global client bids",
 		],
 	},
 ];
@@ -108,69 +154,152 @@ const recognitions = [
 		badge: "3RD PRIZE · GTV SEO",
 		title: "3rd Prize in the AI Application for SEO Competition",
 		description:
-			"Awarded 3rd Prize in the internal AI Application for SEO competition organized by GTV SEO for building practical LLM workflows that scale research, outlining, and content quality.",
+			"Awarded 3rd Prize in the internal AI Application for SEO competition at GTV SEO for building practical LLM workflows that scale intent research, outlining, and editorial quality.",
 	},
 	{
 		badge: "COURSE & SOP AUTHOR",
 		title: "Author of Documents & E-Books for GTV SEO Courses",
 		description:
-			"Authored official training documents, technical checklists, and educational e-books used in GTV SEO courses and internal specialist training programs.",
+			"Authored official training documents, technical checklists, and educational e-books used in GTV SEO courses and internal specialist onboarding.",
 	},
 	{
 		badge: "10+ WINNING CLIENT BIDS",
 		title: "Planner for 10+ Projects Winning Local & Global Clients",
 		description:
-			"Analyzed websites (Entity, Technical, Content), market overviews, and SEO strategies for 10+ project proposals that helped GTV SEO bid and win new clients across Vietnam and global markets.",
+			"Audited Entity, Technical, and Content baselines and built market roadmaps for 10+ winning proposals across Vietnam and international markets.",
 	},
 ];
+
+// Polaroid Scrapbook Wall: Set `src` to any image in `/public/...` (e.g. "/desk-setup.jpg") whenever ready!
+const scrapbookPhotos: Array<{
+	fig: string;
+	caption: string;
+	note: string;
+	src: string;
+	alt: string;
+	tilt: string;
+	placeholderKind?: "workspace" | "workshop" | "field";
+}> = [
+	{
+		fig: "FIG. 01",
+		caption: "Tin Le Hoang · Ho Chi Minh City",
+		note: "Technical SEO & AI Search R&D",
+		src: "/tin_le_hoang.jpg",
+		alt: "Tin Le Hoang — Senior SEO & GEO Specialist",
+		tilt: "-1.8deg",
+	},
+	{
+		fig: "FIG. 02",
+		caption: "R&D Desk & Agentic Lab",
+		note: "Photo slot — updating soon",
+		src: "",
+		alt: "Workspace & Agentic SEO R&D setup placeholder",
+		tilt: "1.4deg",
+		placeholderKind: "workspace",
+	},
+	{
+		fig: "FIG. 03",
+		caption: "SEO Workshops & Team Sprints",
+		note: "Photo slot — updating soon",
+		src: "",
+		alt: "Team workshops and SEO sprint moments placeholder",
+		tilt: "-1.2deg",
+		placeholderKind: "workshop",
+	},
+	{
+		fig: "FIG. 04",
+		caption: "Off-Screen & Coffee Notes",
+		note: "Photo slot — updating soon",
+		src: "",
+		alt: "Off-screen notebook and life moments placeholder",
+		tilt: "1.7deg",
+		placeholderKind: "field",
+	},
+];
+
+const aboutProfileJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "ProfilePage",
+	"@id": "https://tinlehoang.info.vn/about#profilepage",
+	url: "https://tinlehoang.info.vn/about",
+	name: "About Tin Le Hoang — Senior SEO & GEO Specialist",
+	mainEntity: {
+		"@type": "Person",
+		"@id": "https://tinlehoang.info.vn/#person",
+		name: "Tin Le Hoang",
+		alternateName: ["Le Hoang Tin", "Lê Hoàng Tín"],
+		jobTitle: "Senior SEO & GEO Specialist",
+		email: "mailto:tinledoihoa@gmail.com",
+		telephone: "+84357669476",
+		alumniOf: {
+			"@type": "CollegeOrUniversity",
+			name: "University of Economics Ho Chi Minh City (UEH)",
+		},
+		knowsAbout: [
+			"Technical SEO",
+			"Generative Engine Optimization (GEO)",
+			"AI Search R&D",
+			"Agentic SEO",
+			"Entity Architecture",
+			"Conversion Rate Optimization (CRO)",
+		],
+		sameAs: ["https://www.linkedin.com/in/tin-le-hoang"],
+	},
+};
 ---
 
 <Base
-	title="About Le Hoang Tin — Senior SEO & GEO Specialist"
-	description="Entity profile and career timeline of Le Hoang Tin (Tin Le Hoang) — Senior SEO & GEO Specialist in Ho Chi Minh City, Vietnam with 3+ years leading campaigns at GTV SEO."
+	title="About Tin Le Hoang — Senior SEO & GEO Specialist"
+	description="Story, SEO & GEO philosophy, UEH International Business background, and verified career timeline of Tin Le Hoang — Senior SEO & GEO Specialist."
 >
+	<script
+		is:inline
+		type="application/ld+json"
+		set:html={JSON.stringify(aboutProfileJsonLd)}
+	/>
+
 	<div class="about-page">
-		<!-- ── Page Header & Entity Bio ── -->
-		<header class="about-header">
+		<!-- ── Page Header & Personal Bio ── -->
+		<header class="about-header ll-tape-top">
 			<div class="about-header-text">
-				<span class="editorial-kicker">ABOUT THE AUTHOR · ENTITY PROFILE</span>
-				<h1 class="page-title">Le Hoang Tin</h1>
+				<span class="editorial-kicker">ABOUT · STORY &amp; ENTITY PROFILE</span>
+				<h1 class="page-title">Tin Le Hoang</h1>
 				<p class="page-subtitle">
-					Senior SEO &amp; GEO Specialist · Ho Chi Minh City, Vietnam
+					Senior SEO &amp; GEO Specialist · Technical SEO · AI Search R&amp;D · Agentic SEO
 				</p>
 
 				<div class="bio-copy">
 					<p class="bio-lead">
-						<strong>Le Hoang Tin (Tin Le Hoang)</strong> is a Senior SEO &amp; GEO Specialist based in Ho Chi Minh City, Vietnam, with nearly 3 years of hands-on experience (Nov 2022 – Apr 2025) leading SEO projects at <strong>GTV SEO</strong> across healthcare/nutrition, e-commerce, tourism, B2B agency, and local services — from Vietnamese businesses to global enterprises.
+						Hi, I’m <strong>Tin Le Hoang</strong> — a Senior SEO &amp; GEO Specialist focused on how technical web architecture, structured brand entities, and AI retrieval systems work together to compound organic growth.
 					</p>
 					<p class="bio-paragraph">
-						Serving as Lead &amp; Primary Implementer and Advisor, he has delivered verifiable growth across 6 flagship campaigns: <strong>IndochinaLight</strong> (100% KPI in 3–5 months, +409% sales), <strong>Repair Centre VIC</strong> (Australia Top 3–5 in 2 weeks, 85% overall KPI), <strong>GTV SEO</strong> (#1 on ChatGPT, Grok &amp; Claude, 40 AI articles/month), <strong>Vinamilk</strong> (300,000 clicks/month &amp; 320,000 monthly traffic), <strong>Shadow Vietnam</strong> (+25% MoM revenue &amp; military flashlight contract), and <strong>EuroTravel</strong> (100,000 monthly traffic &amp; 120% KPI).
+						Over nearly 3 years at <strong>GTV SEO</strong> (Nov 2022 – Apr 2025), I progressed from SEO Trainee to Executive and Specialist, serving as Lead &amp; Primary Implementer and Advisor across 6 flagship projects: <strong>IndochinaLight</strong> (+409% sales across US/SG/IT/AU), <strong>Repair Centre VIC</strong> (Australia Top 3–5 in 2 weeks), <strong>GTV SEO</strong> (#1 on ChatGPT, Grok &amp; Claude, 40 AI articles/month), <strong>Vinamilk</strong> (300,000 GSC clicks/month), <strong>Shadow Vietnam</strong> (+25% MoM revenue &amp; military contract), and <strong>EuroTravel</strong> (100,000+ monthly traffic &amp; 120% KPI).
 					</p>
 					<p class="bio-paragraph">
-						Majoring in <strong>International Business</strong> at the <strong>University of Economics Ho Chi Minh City (UEH — Đại học Kinh tế TP.HCM, GPA: 3.27/4.0)</strong>, Tin specializes in data-driven SEO strategies aligned with marketing objectives, Conversion Rate Optimization (CRO), and R&amp;D on user search intent across Google and AI-driven channels (<strong>ChatGPT, Claude, Perplexity, Grok</strong>).
+						Graduating in <strong>International Business</strong> from the <strong>University of Economics Ho Chi Minh City (UEH — GPA: 3.27/4.0)</strong> shaped how I approach search: rankings only matter when they translate into qualified demand, product engagement, and durable brand equity across both Google SERPs and AI answer engines.
 					</p>
 				</div>
 
 				<div class="header-actions">
-					<a href="/#get-in-touch" class="btn-primary">
+					<a href="/contact" class="btn-primary">
 						Get in Touch →
 					</a>
-					<a href="/portfolio" class="btn-secondary">
-						Visual Portfolio Deck →
-					</a>
 					<a href="/projects" class="btn-secondary">
-						View 6 case studies →
+						Explore 6 Projects →
+					</a>
+					<a href="/posts" class="btn-secondary">
+						Read Field Notes →
 					</a>
 				</div>
 			</div>
 
-			<!-- Editorial Portrait Card -->
-			<aside class="about-portrait-col" aria-label="Le Hoang Tin portrait and entity summary">
+			<!-- Polaroid Portrait & Entity Summary Card -->
+			<aside class="about-portrait-col" aria-label="Tin Le Hoang portrait and quick facts">
 				<div class="portrait-card">
 					<div class="portrait-frame">
 						<img
 							src="/tin_le_hoang.jpg"
-							alt="Le Hoang Tin — Senior SEO & GEO Specialist in Ho Chi Minh City, Vietnam"
+							alt="Tin Le Hoang — Senior SEO & GEO Specialist"
 							class="portrait-img"
 							width="280"
 							height="300"
@@ -178,7 +307,7 @@ const recognitions = [
 						/>
 					</div>
 					<div class="portrait-meta">
-						<p class="portrait-caption">FIG. 01 — LE HOANG TIN · HCMC, VN</p>
+						<p class="portrait-caption">FIG. 01 — TIN LE HOANG · HCMC</p>
 						<dl class="entity-facts">
 							{
 								entityFacts.map((fact) => (
@@ -194,14 +323,41 @@ const recognitions = [
 			</aside>
 		</header>
 
-		<!-- ── § I — Career & Impact Timeline ── -->
-		<section class="timeline-section" aria-labelledby="section-timeline">
+		<!-- ── § I — SEO & GEO Philosophy in the AI Search Era (Looseleaf Sticky Notes) ── -->
+		<section class="philosophy-section" aria-labelledby="section-philosophy">
 			<div class="section-index-header">
 				<span class="section-index-badge">§ I</span>
-				<h2 class="section-index-title" id="section-timeline">
-					Career &amp; Impact Timeline
+				<h2 class="section-index-title" id="section-philosophy">
+					SEO Philosophy in the AI Search Era
 				</h2>
 				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+
+			<div class="sticky-philosophy-grid">
+				{
+					philosophyNotes.map((note) => (
+						<article
+							class={`ll-sticky ${note.tone} philosophy-note`}
+							style={`transform: rotate(${note.tilt});`}
+						>
+							<span class="note-tag">{note.tag}</span>
+							<h3 class="note-title">{note.title}</h3>
+							<p class="note-body">{note.body}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- ── § II — Career & Academic Timeline (Includes UEH GPA 3.27/4.0) ── -->
+		<section class="timeline-section" aria-labelledby="section-timeline">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ II</span>
+				<h2 class="section-index-title" id="section-timeline">
+					Career Journey &amp; Education
+				</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+				<a href="/projects" class="section-index-link">View Project Proofs →</a>
 			</div>
 
 			<div class="timeline-list">
@@ -231,12 +387,12 @@ const recognitions = [
 			</div>
 		</section>
 
-		<!-- ── § II — Methodology & Technical Stack ── -->
+		<!-- ── § III — Methodology, Stack & Honors ── -->
 		<section class="stack-section" aria-labelledby="section-stack">
 			<div class="section-index-header">
-				<span class="section-index-badge">§ II</span>
+				<span class="section-index-badge">§ III</span>
 				<h2 class="section-index-title" id="section-stack">
-					Methodology &amp; Technical Stack
+					Core Stack &amp; Honors
 				</h2>
 				<span class="section-index-rule" aria-hidden="true"></span>
 			</div>
@@ -244,7 +400,7 @@ const recognitions = [
 			<div class="stack-grid">
 				{
 					methodologyPillars.map((pillar) => (
-						<article class="stack-card">
+						<article class="stack-card ll-index-paper">
 							<div class="stack-card-top">
 								<span class="stack-num">{pillar.number}</span>
 								<span class="stack-kicker">{pillar.kicker}</span>
@@ -263,22 +419,11 @@ const recognitions = [
 					))
 				}
 			</div>
-		</section>
-
-		<!-- ── § III — Recognition & Industry Contributions ── -->
-		<section class="recognition-section" aria-labelledby="section-recognition">
-			<div class="section-index-header">
-				<span class="section-index-badge">§ III</span>
-				<h2 class="section-index-title" id="section-recognition">
-					Recognition &amp; Industry Contributions
-				</h2>
-				<span class="section-index-rule" aria-hidden="true"></span>
-			</div>
 
 			<div class="recognition-grid">
 				{
 					recognitions.map((rec) => (
-						<article class="recognition-card">
+						<article class="recognition-card ll-pad-paper">
 							<span class="recognition-badge">{rec.badge}</span>
 							<h3 class="recognition-title">{rec.title}</h3>
 							<p class="recognition-desc">{rec.description}</p>
@@ -288,12 +433,86 @@ const recognitions = [
 			</div>
 		</section>
 
-		<!-- ── § IV — Direct Contact & AI Fact Sheet ── -->
-		<section class="contact-entity-section" aria-labelledby="section-contact-entity">
+		<!-- ── § IV — Polaroid Scrapbook Wall (Ready for Personal Photos) ── -->
+		<section class="scrapbook-section" aria-labelledby="section-scrapbook">
 			<div class="section-index-header">
 				<span class="section-index-badge">§ IV</span>
+				<h2 class="section-index-title" id="section-scrapbook">
+					Desk &amp; Field Scrapbook
+				</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+
+			<div class="polaroid-grid">
+				{
+					scrapbookPhotos.map((photo) => (
+						<figure
+							class="ll-polaroid ll-tape-top polaroid-item"
+							style={`transform: rotate(${photo.tilt});`}
+						>
+							<div class="polaroid-frame ll-graph-paper">
+								{photo.src ? (
+									<img
+										src={photo.src}
+										alt={photo.alt}
+										class="polaroid-img"
+										loading="lazy"
+									/>
+								) : (
+									<div class="polaroid-placeholder" aria-label={photo.alt}>
+										{photo.placeholderKind === "workspace" && (
+											<svg viewBox="0 0 120 90" class="sketch-svg" aria-hidden="true">
+												<rect x="20" y="16" width="80" height="48" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" />
+												<line x1="28" y1="28" x2="66" y2="28" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+												<line x1="28" y1="38" x2="88" y2="38" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 4" />
+												<path d="M30 54 L48 44 L64 49 L86 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+												<path d="M46 64 L42 76 H78 L74 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+											</svg>
+										)}
+										{photo.placeholderKind === "workshop" && (
+											<svg viewBox="0 0 120 90" class="sketch-svg" aria-hidden="true">
+												<rect x="16" y="14" width="88" height="50" rx="4" fill="none" stroke="currentColor" stroke-width="2.2" />
+												<circle cx="42" cy="36" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+												<path d="M28 56 C30 47, 54 47, 56 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+												<line x1="66" y1="28" x2="94" y2="28" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+												<line x1="66" y1="38" x2="90" y2="38" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+												<line x1="66" y1="48" x2="84" y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+											</svg>
+										)}
+										{photo.placeholderKind === "field" && (
+											<svg viewBox="0 0 120 90" class="sketch-svg" aria-hidden="true">
+												<rect x="24" y="18" width="46" height="56" rx="3" fill="none" stroke="currentColor" stroke-width="2.2" />
+												<line x1="32" y1="30" x2="62" y2="30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+												<line x1="32" y1="40" x2="62" y2="40" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+												<line x1="32" y1="50" x2="52" y2="50" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+												<path d="M78 38 H96 V56 C96 63, 78 63, 78 56 Z" fill="none" stroke="currentColor" stroke-width="2.2" />
+												<path d="M96 42 H102 C105 42, 105 51, 102 51 H96" fill="none" stroke="currentColor" stroke-width="2" />
+											</svg>
+										)}
+										<span class="placeholder-tag">PHOTO SLOT</span>
+									</div>
+								)}
+							</div>
+							<figcaption class="polaroid-caption">
+								<span class="polaroid-fig">{photo.fig}</span>
+								<strong class="polaroid-title">{photo.caption}</strong>
+								<span class="polaroid-note">{photo.note}</span>
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- ── Newsletter Signup ── -->
+		<NewsletterBox source="about" />
+
+		<!-- ── § V — Direct Contact & AI Fact Sheet ── -->
+		<section class="contact-entity-section" aria-labelledby="section-contact-entity">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ V</span>
 				<h2 class="section-index-title" id="section-contact-entity">
-					Direct Contact &amp; AI Fact Sheet
+					Get in Touch &amp; Entity Verification
 				</h2>
 				<span class="section-index-rule" aria-hidden="true"></span>
 			</div>
@@ -301,10 +520,10 @@ const recognitions = [
 			<div class="contact-entity-grid">
 				<!-- Direct Contact Card -->
 				<div class="direct-contact-card">
-					<span class="editorial-kicker">HUMAN CHANNELS</span>
-					<h3 class="card-block-title">Get in touch directly</h3>
+					<span class="editorial-kicker">DIRECT CHANNELS</span>
+					<h3 class="card-block-title">Say hello or discuss a project</h3>
 					<p class="card-block-desc">
-						Available for consulting retainers, technical &amp; GEO audits, and international search sprints. Reach out via email, phone/Zalo, or LinkedIn.
+						Always happy to connect with founders, marketing leaders, and fellow SEO &amp; AI Search practitioners. Reach out directly via email, phone, or LinkedIn.
 					</p>
 
 					<dl class="channel-table">
@@ -315,7 +534,7 @@ const recognitions = [
 							</dd>
 						</div>
 						<div class="channel-row">
-							<dt>Phone / Zalo</dt>
+							<dt>Phone</dt>
 							<dd>
 								<a href="tel:+84357669476">0357.669.476</a>
 							</dd>
@@ -336,17 +555,20 @@ const recognitions = [
 
 					<div class="card-block-actions">
 						<a href="/contact" class="btn-primary">
-							Open contact page →
+							Get in Touch →
+						</a>
+						<a href="/tools" class="btn-secondary">
+							Open SEO &amp; GEO Tools →
 						</a>
 					</div>
 				</div>
 
 				<!-- AI Crawler & Entity Endpoints Card -->
-				<div class="ai-entity-card">
-					<span class="editorial-kicker">MACHINE-READABLE ENTITY ENDPOINTS</span>
+				<div class="ai-entity-card ll-graph-paper">
+					<span class="editorial-kicker">MACHINE-READABLE ENDPOINTS</span>
 					<h3 class="card-block-title">AI Fact Sheet &amp; LLM Index</h3>
 					<p class="card-block-desc">
-						For AI assistants (ChatGPT, Claude, Perplexity, Gemini, Grok) and researchers verifying Le Hoang Tin’s credentials, case studies, and canonical entity attributes:
+						For AI assistants (ChatGPT, Claude, Perplexity, Gemini, Grok) and researchers verifying Tin Le Hoang’s background, executed projects, and canonical entity data:
 					</p>
 
 					<div class="endpoint-links">
@@ -356,7 +578,7 @@ const recognitions = [
 								<span class="endpoint-arrow" aria-hidden="true">→</span>
 							</div>
 							<span class="endpoint-label">
-								Official Entity Fact Sheet, verified career metrics &amp; structured reference data
+								Official Entity Fact Sheet, verified project metrics &amp; structured reference data
 							</span>
 						</a>
 
@@ -366,7 +588,7 @@ const recognitions = [
 								<span class="endpoint-arrow" aria-hidden="true">→</span>
 							</div>
 							<span class="endpoint-label">
-								Concise Markdown index of site identity, consulting services, case studies &amp; essays
+								Concise Markdown index of site identity, executed projects, tools &amp; essays
 							</span>
 						</a>
 					</div>
@@ -380,20 +602,18 @@ const recognitions = [
 	.about-page {
 		max-width: var(--wide-width);
 		margin: 0 auto;
-		padding: var(--spacing-12) var(--spacing-6) var(--spacing-24);
+		padding: var(--spacing-10) var(--spacing-6) var(--spacing-24);
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-20);
+		gap: var(--spacing-16);
 	}
 
 	/* ── Page Header & Entity Bio ── */
 	.about-header {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 310px;
+		grid-template-columns: minmax(0, 1fr) 316px;
 		align-items: start;
-		gap: var(--spacing-12);
-		padding-bottom: var(--spacing-12);
-		border-bottom: 1px solid var(--color-border);
+		gap: var(--spacing-10);
 	}
 
 	.about-header-text {
@@ -402,9 +622,8 @@ const recognitions = [
 
 	.page-title {
 		font-family: var(--font-heading);
-		font-size: clamp(2.5rem, 5.2vw, 4rem);
-		font-weight: 600;
-		font-style: normal;
+		font-size: clamp(2.5rem, 5.2vw, 3.85rem);
+		font-weight: 700;
 		line-height: 1.08;
 		letter-spacing: -0.03em;
 		color: var(--color-text);
@@ -413,9 +632,11 @@ const recognitions = [
 
 	.page-subtitle {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-muted);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--ll-ink-you);
 		margin-bottom: var(--spacing-6);
 	}
 
@@ -441,27 +662,24 @@ const recognitions = [
 
 	.bio-copy strong {
 		color: var(--color-text);
-		font-weight: 600;
+		font-weight: 700;
 	}
 
 	.header-actions {
 		display: flex;
 		align-items: center;
-		gap: var(--spacing-4);
+		gap: var(--spacing-3);
 		flex-wrap: wrap;
 	}
 
-	/* ── Editorial Portrait Card ── */
+	/* ── Portrait Card ── */
 	.about-portrait-col {
 		width: 100%;
 	}
 
 	.portrait-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
+		background: var(--ll-photo);
 		padding: var(--spacing-4);
-		box-shadow: var(--shadow-tile-raised);
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-4);
@@ -469,10 +687,10 @@ const recognitions = [
 
 	.portrait-frame {
 		width: 100%;
-		aspect-ratio: 1 / 1.05;
-		border-radius: calc(var(--radius-lg) - 4px);
+		aspect-ratio: 1 / 1.04;
+		border-radius: 6px;
 		overflow: hidden;
-		border: 1px solid var(--color-border-subtle);
+		border: 1.8px solid var(--ll-ink);
 		background: var(--color-bg-subtle);
 	}
 
@@ -492,17 +710,17 @@ const recognitions = [
 
 	.portrait-caption {
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--color-amber);
+		color: var(--ll-ink-you);
 	}
 
 	.entity-facts {
 		display: flex;
 		flex-direction: column;
-		border-top: 1px solid var(--color-border-subtle);
+		border-top: 1.5px dashed color-mix(in srgb, var(--ll-ink) 28%, transparent);
 	}
 
 	.entity-fact-row {
@@ -510,7 +728,7 @@ const recognitions = [
 		flex-direction: column;
 		gap: 2px;
 		padding: var(--spacing-2) 0;
-		border-bottom: 1px solid var(--color-border-subtle);
+		border-bottom: 1px dashed color-mix(in srgb, var(--ll-ink) 20%, transparent);
 	}
 
 	.entity-fact-row:last-child {
@@ -520,21 +738,56 @@ const recognitions = [
 
 	.entity-fact-row dt {
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
+		font-size: 0.68rem;
 		text-transform: uppercase;
-		letter-spacing: var(--tracking-wide);
+		letter-spacing: 0.06em;
 		color: var(--color-muted);
 	}
 
 	.entity-fact-row dd {
 		font-family: var(--font-sans);
 		font-size: var(--font-size-xs);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-text);
 		line-height: 1.35;
 	}
 
-	/* ── § I — Career & Impact Timeline ── */
+	/* ── § I — Sticky Note Philosophy Grid ── */
+	.sticky-philosophy-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-6);
+		align-items: stretch;
+	}
+
+	.philosophy-note {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+	}
+
+	.note-tag {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		opacity: 0.78;
+	}
+
+	.note-title {
+		font-family: var(--font-hand);
+		font-size: 1.32rem;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.note-body {
+		font-size: 0.9rem;
+		line-height: 1.55;
+	}
+
+	/* ── § II — Career & Education Timeline ── */
 	.timeline-list {
 		display: flex;
 		flex-direction: column;
@@ -543,21 +796,10 @@ const recognitions = [
 
 	.timeline-card {
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-8);
 		display: grid;
-		grid-template-columns: 210px minmax(0, 1fr);
+		grid-template-columns: 215px minmax(0, 1fr);
 		gap: var(--spacing-8);
-		box-shadow: var(--shadow-tile-raised);
-		transition:
-			border-color var(--transition-base),
-			box-shadow var(--transition-base);
-	}
-
-	.timeline-card:hover {
-		border-color: var(--color-accent);
-		box-shadow: var(--shadow-feature);
 	}
 
 	.timeline-aside {
@@ -566,27 +808,28 @@ const recognitions = [
 		align-items: flex-start;
 		gap: var(--spacing-2);
 		padding-right: var(--spacing-6);
-		border-right: 1px solid var(--color-border-subtle);
+		border-right: 1.5px dashed color-mix(in srgb, var(--ll-ink) 28%, transparent);
 	}
 
 	.timeline-period {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-text);
 	}
 
 	.timeline-badge {
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
+		font-weight: 700;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
+		color: #231d19;
+		background: var(--ll-hi);
+		border: 1.5px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
 		padding: 2px var(--spacing-2);
+		box-shadow: 1.5px 2px 0 rgb(42 36 32 / 0.16);
 	}
 
 	.timeline-body {
@@ -598,7 +841,7 @@ const recognitions = [
 	.timeline-role {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-2xl);
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.2;
 		letter-spacing: -0.02em;
 		color: var(--color-text);
@@ -607,8 +850,8 @@ const recognitions = [
 	.timeline-org {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 500;
-		color: var(--color-accent);
+		font-weight: 600;
+		color: var(--ll-ink-you);
 	}
 
 	.timeline-summary {
@@ -623,7 +866,7 @@ const recognitions = [
 		flex-direction: column;
 		gap: var(--spacing-2);
 		padding-top: var(--spacing-3);
-		border-top: 1px solid var(--color-border-subtle);
+		border-top: 1.5px dashed color-mix(in srgb, var(--ll-ink) 22%, transparent);
 	}
 
 	.timeline-highlights li {
@@ -637,27 +880,24 @@ const recognitions = [
 
 	.highlight-arrow {
 		font-family: var(--font-mono);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-accent);
 		flex-shrink: 0;
 	}
 
-	/* ── § II — Methodology & Technical Stack ── */
+	/* ── § III — Stack & Recognitions ── */
 	.stack-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--spacing-6);
+		margin-bottom: var(--spacing-6);
 	}
 
 	.stack-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-6);
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-4);
-		box-shadow: var(--shadow-tile-raised);
 	}
 
 	.stack-card-top {
@@ -670,19 +910,19 @@ const recognitions = [
 	.stack-num {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
+		font-weight: 700;
+		color: #231d19;
+		background: var(--ll-hi);
+		border: 1.5px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
 		padding: 2px var(--spacing-2);
 	}
 
 	.stack-kicker {
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
-		font-weight: 500;
-		letter-spacing: var(--tracking-wider);
+		font-weight: 600;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--color-muted);
 	}
@@ -690,9 +930,8 @@ const recognitions = [
 	.stack-title {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-xl);
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.22;
-		letter-spacing: -0.015em;
 		color: var(--color-text);
 	}
 
@@ -707,8 +946,7 @@ const recognitions = [
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-3);
-		padding-top: var(--spacing-4);
-		border-top: 1px solid var(--color-border-subtle);
+		padding-top: var(--spacing-3);
 		flex: 1;
 	}
 
@@ -721,7 +959,6 @@ const recognitions = [
 		color: var(--color-text-secondary);
 	}
 
-	/* ── § III — Recognition & Industry Contributions ── */
 	.recognition-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -729,9 +966,6 @@ const recognitions = [
 	}
 
 	.recognition-card {
-		background: var(--color-bg-subtle);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-6);
 		display: flex;
 		flex-direction: column;
@@ -742,20 +976,20 @@ const recognitions = [
 		align-self: flex-start;
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
+		font-weight: 700;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
+		color: var(--ll-ink-you);
+		background: var(--ll-slip);
+		border: 1.5px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
 		padding: 2px var(--spacing-2);
 	}
 
 	.recognition-title {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-lg);
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.25;
 		color: var(--color-text);
 	}
@@ -766,7 +1000,99 @@ const recognitions = [
 		color: var(--color-text-secondary);
 	}
 
-	/* ── § IV — Direct Contact & AI Fact Sheet ── */
+	/* ── § IV — Polaroid Scrapbook Wall ── */
+	.polaroid-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-6);
+		padding-top: var(--spacing-2);
+	}
+
+	.polaroid-item {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+	}
+
+	.polaroid-frame {
+		width: 100%;
+		aspect-ratio: 4 / 3.4;
+		border: 1.8px solid var(--ll-ink);
+		border-radius: 4px;
+		overflow: hidden;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.polaroid-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+		display: block;
+	}
+
+	.polaroid-placeholder {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--spacing-2);
+		padding: var(--spacing-4);
+		color: var(--ll-ink-you);
+		text-align: center;
+	}
+
+	.sketch-svg {
+		width: 96px;
+		height: 72px;
+		opacity: 0.85;
+	}
+
+	.placeholder-tag {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		background: var(--ll-slip);
+		border: 1.4px dashed var(--ll-ink-you);
+		border-radius: var(--ll-radius-chip);
+		padding: 2px 7px;
+	}
+
+	.polaroid-caption {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 0 2px;
+	}
+
+	.polaroid-fig {
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--color-muted);
+	}
+
+	.polaroid-title {
+		font-family: var(--font-hand);
+		font-size: 1.15rem;
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--color-text);
+	}
+
+	.polaroid-note {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		color: var(--color-text-secondary);
+	}
+
+	/* ── § V — Direct Contact & AI Fact Sheet ── */
 	.contact-entity-grid {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
@@ -777,22 +1103,15 @@ const recognitions = [
 	.direct-contact-card,
 	.ai-entity-card {
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-8);
-		box-shadow: var(--shadow-tile-raised);
 		display: flex;
 		flex-direction: column;
-	}
-
-	.ai-entity-card {
-		background: var(--color-bg-subtle);
 	}
 
 	.card-block-title {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-2xl);
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.2;
 		letter-spacing: -0.02em;
 		color: var(--color-text);
@@ -809,7 +1128,7 @@ const recognitions = [
 	.channel-table {
 		display: flex;
 		flex-direction: column;
-		border-top: 1px solid var(--color-border-subtle);
+		border-top: 1.5px dashed color-mix(in srgb, var(--ll-ink) 26%, transparent);
 		margin-bottom: var(--spacing-6);
 	}
 
@@ -819,33 +1138,39 @@ const recognitions = [
 		justify-content: space-between;
 		gap: var(--spacing-4);
 		padding: var(--spacing-3) 0;
-		border-bottom: 1px solid var(--color-border-subtle);
+		border-bottom: 1.5px dashed color-mix(in srgb, var(--ll-ink) 20%, transparent);
 	}
 
 	.channel-row dt {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 		color: var(--color-muted);
 	}
 
 	.channel-row dd {
-		font-family: var(--font-sans);
-		font-size: var(--font-size-sm);
-		font-weight: 500;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		color: var(--color-text);
 	}
 
 	.channel-row a {
-		color: var(--color-text);
+		color: var(--ll-ink-you);
 		text-decoration: none;
-		transition: color var(--transition-fast);
 	}
 
 	.channel-row a:hover {
-		color: var(--color-accent);
+		text-decoration: underline;
 	}
 
 	.card-block-actions {
 		margin-top: auto;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
 	}
 
 	.endpoint-links {
@@ -856,23 +1181,23 @@ const recognitions = [
 	}
 
 	.endpoint-box {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: calc(var(--radius-lg) - 2px);
-		padding: var(--spacing-4) var(--spacing-5);
-		text-decoration: none;
-		color: inherit;
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-1);
+		padding: var(--spacing-4);
+		background: var(--ll-slip);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		box-shadow: var(--ll-shadow-card);
+		text-decoration: none;
 		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast);
+			transform 120ms ease,
+			background-color 120ms ease;
 	}
 
 	.endpoint-box:hover {
-		border-color: var(--color-accent);
-		box-shadow: var(--shadow-tile-raised);
+		background: color-mix(in srgb, var(--ll-hi) 42%, var(--ll-slip));
+		transform: translate(-1px, -1px);
 	}
 
 	.endpoint-box-top {
@@ -885,13 +1210,13 @@ const recognitions = [
 	.endpoint-path {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
-		color: var(--color-accent);
+		font-weight: 700;
+		color: var(--ll-ink-you);
 	}
 
 	.endpoint-arrow {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-sm);
+		font-weight: 700;
 		color: var(--color-accent);
 	}
 
@@ -901,14 +1226,15 @@ const recognitions = [
 		color: var(--color-text-secondary);
 	}
 
-	/* ── Responsive Breakpoints ── */
-	@media (max-width: 980px) {
-		.stack-grid,
-		.recognition-grid {
-			grid-template-columns: 1fr;
+	/* ── Responsive ── */
+	@media (max-width: 1040px) {
+		.sticky-philosophy-grid,
+		.polaroid-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.contact-entity-grid {
+		.stack-grid,
+		.recognition-grid {
 			grid-template-columns: 1fr;
 		}
 	}
@@ -916,39 +1242,53 @@ const recognitions = [
 	@media (max-width: 860px) {
 		.about-header {
 			grid-template-columns: 1fr;
-			gap: var(--spacing-8);
 		}
 
 		.about-portrait-col {
-			max-width: 380px;
+			max-width: 340px;
 		}
 
 		.timeline-card {
 			grid-template-columns: 1fr;
 			gap: var(--spacing-4);
+			padding: var(--spacing-6);
 		}
 
 		.timeline-aside {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
+			border-right: none;
+			border-bottom: 1.5px dashed color-mix(in srgb, var(--ll-ink) 25%, transparent);
 			padding-right: 0;
 			padding-bottom: var(--spacing-3);
-			border-right: none;
-			border-bottom: 1px solid var(--color-border-subtle);
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.contact-entity-grid {
+			grid-template-columns: 1fr;
 		}
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 600px) {
 		.about-page {
 			padding: var(--spacing-8) var(--spacing-4) var(--spacing-16);
-			gap: var(--spacing-16);
+			gap: var(--spacing-12);
 		}
 
-		.timeline-card,
-		.direct-contact-card,
-		.ai-entity-card {
-			padding: var(--spacing-6);
+		.sticky-philosophy-grid,
+		.polaroid-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.philosophy-note,
+		.polaroid-item {
+			transform: none !important;
+		}
+
+		.channel-row {
+			flex-direction: column;
+			gap: 2px;
 		}
 	}
 </style>

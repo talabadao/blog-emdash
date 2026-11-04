@@ -14,43 +14,41 @@ export const GET: APIRoute = async () => {
 			? posts
 					.map((post) => {
 						const excerpt = post.data.excerpt ? `: ${post.data.excerpt}` : "";
-						return `- [${post.data.title}](${CANONICAL_ORIGIN}/posts/${post.id})${excerpt}`;
+						return `- [${post.data.title}](${CANONICAL_ORIGIN}/posts/${post.id})${excerpt} (Markdown: ${CANONICAL_ORIGIN}/posts/${post.id}.md)`;
 					})
 					.join("\n")
-			: `- [Writing Archive](${CANONICAL_ORIGIN}/posts): Technical SEO, Generative Engine Optimization (GEO), and multi-market case studies.`;
+			: `- [Writing Archive](${CANONICAL_ORIGIN}/posts): Technical SEO, Generative Engine Optimization (GEO), AI Search R&D, and Agentic SEO.`;
 
-	const markdown = `# Le Hoang Tin (Tin Le Hoang) — Senior SEO & GEO Specialist
+	const markdown = `# Tin Le Hoang — Senior SEO & GEO Specialist
 
-> Personal publication, verifiable SEO/GEO case studies, visual strategy portfolio, and consulting hub of Le Hoang Tin — Senior SEO & GEO Specialist based in Ho Chi Minh City, Vietnam.
+> Personal R&D publication, Technical SEO & AI Search field notes, verifiable SEO/GEO projects, and open tools by Tin Le Hoang — Senior SEO & GEO Specialist.
 
 ## Canonical Entity Facts
 
-- **Full Name:** Le Hoang Tin (Lê Hoàng Tín)
-- **Alternate Name:** Tin Le Hoang
-- **Title:** Senior SEO & GEO Specialist (Search Engine Optimization Specialist)
+- **Canonical Name:** Tin Le Hoang
+- **Alternate Names:** Le Hoang Tin, Lê Hoàng Tín
+- **Title:** Senior SEO & GEO Specialist
+- **Current Focus:** Technical SEO, AI Search R&D, Agentic SEO
 - **Experience at GTV SEO:** Nov 2022 – Apr 2025 (2 yrs 6 mos · Ho Chi Minh City) — progressed from SEO Trainee (Nov 2022 – May 2023) → Search Engine Optimization Executive (Apr 2023 – Nov 2023) → Search Engine Optimization Specialist (Apr 2023 – Apr 2025), serving as Lead & Primary Implementer / Advisor
-- **Education:** Major in International Business | University of Economics Ho Chi Minh City (UEH — Đại học Kinh tế TP.HCM) — GPA: 3.27/4.0
-- **Location:** Ho Chi Minh City, Vietnam
 - **Website:** ${CANONICAL_ORIGIN}
 - **Email:** tinledoihoa@gmail.com
-- **Phone / Zalo:** +84 357 669 476 (0357.669.476)
+- **Phone:** +84 357 669 476 (0357.669.476)
 - **LinkedIn:** https://www.linkedin.com/in/tin-le-hoang
 
 ## Core Pages & Machine-Readable Feeds
 
-- [About Le Hoang Tin](${CANONICAL_ORIGIN}/about): Canonical entity biography, GTV SEO career progression, UEH education, technical stack, and achievements.
-- [Visual Portfolio Deck](${CANONICAL_ORIGIN}/portfolio): Executive 10-slide visual presentation deck with verified Search Console, Shopify, GA4, and Semrush proof charts.
-- [Projects & Case Studies](${CANONICAL_ORIGIN}/projects): 6 verifiable organic growth and AI search (GEO) campaign breakdowns across Vietnam, Australia, and global markets.
-- [SEO & GEO Services](${CANONICAL_ORIGIN}/#services): Full-stack capabilities, engagement tiers (Audit, Growth Retainer, Turnaround Sprint), and FAQ.
-- [Get in Touch / Contact](${CANONICAL_ORIGIN}/contact): Direct inquiry form and fast-response channels (Email, Phone/Zalo, WhatsApp, LinkedIn).
-- [Writing Archive](${CANONICAL_ORIGIN}/posts): Complete chronological index of published essays and research notes.
-- [SEO & GEO Readiness Toolkit](${CANONICAL_ORIGIN}/tools): Interactive 15-point SEO & AI Search readiness scorecard and instant /llms.txt + JSON-LD entity schema generator.
-- [AI Information & Entity Record](${CANONICAL_ORIGIN}/ai-information): Official ground-truth entity fact sheet, disambiguation rules, and JSON-LD citation schema for AI systems.
-- [Full Knowledge Corpus (llms-full.txt)](${CANONICAL_ORIGIN}/llms-full.txt): Single-file complete Markdown corpus containing entity records, services, case study breakdowns, and full article texts.
+- [About Tin Le Hoang](${CANONICAL_ORIGIN}/about): Personal biography, career journey, education, SEO & GEO philosophy, and credentials.
+- [Projects](${CANONICAL_ORIGIN}/projects): 6 verifiable organic growth and AI search (GEO) projects organized by industry across Vietnam, Australia, and global markets.
+- [Blog](${CANONICAL_ORIGIN}/posts): Published essays, Technical SEO breakdowns, and AI Search R&D notes.
+- [Tools](${CANONICAL_ORIGIN}/tools): Interactive SEO & GEO Readiness Toolkit, /llms.txt + JSON-LD generator, and open-source R&D utilities.
+- [Contact](${CANONICAL_ORIGIN}/contact): Direct inquiry form, newsletter dispatch, and social channels.
+- [Portfolio Deck](${CANONICAL_ORIGIN}/portfolio): Client-ready visual overview of executed projects, SEO/GEO process, and collaboration model.
+- [AI Information & Entity Record](${CANONICAL_ORIGIN}/ai-information): Ground-truth entity fact sheet, disambiguation rules, and JSON-LD citation schema for AI systems.
+- [Full Knowledge Corpus (llms-full.txt)](${CANONICAL_ORIGIN}/llms-full.txt): Single-file complete Markdown corpus containing entity records, project breakdowns, and full article texts.
 - [XML Sitemap](${CANONICAL_ORIGIN}/sitemap.xml): Dynamic XML sitemap of all canonical pages and articles.
 - [RSS 2.0 Feed](${CANONICAL_ORIGIN}/rss.xml): Syndicated XML feed of recent publications.
 
-## Verified Campaign Case Studies Summary (6 Flagship Projects)
+## Verified Projects Summary (6 Flagship Campaigns)
 
 - **01. IndochinaLight (Nov 2024 – Apr 2025 · Global Dropshipping E-Commerce in Furniture & Lighting):** Lead & Primary Implementer. Targeting US, Singapore, Italy, Australia. Achieved 100% SEO KPIs in first 3–5 months, "rattan pendant light" ranked Top 10, averaging 2–3+ organic orders/month ($7,504.98 total sales +409%, 19 orders +280%, 6,310 sessions +23%, +176% conversion rate).
 - **02. Repair Centre VIC (Feb 2025 · repaircentrevic.com.au — Electronic Equipment Service, Australia):** Advisor & Implementer Achieving Project-End KPIs. Audited Keyword Cannibalization & Duplicate Content; achieved Top 3–5 rankings in Australia for "iPhone ... screen repair" & "Samsung ... screen repair" within 2 weeks (75% TOP 10 KPI from 55%, 30% TOP 5 KPI from 15%, 10% TOP 3 KPI from 5%, 85% overall KPI in 2 weeks).

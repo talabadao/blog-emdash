@@ -1,108 +1,225 @@
 ---
 import Base from "../layouts/Base.astro";
+import NewsletterBox from "../components/NewsletterBox.astro";
 
-const directChannels = [
-	{
-		id: "zalo",
-		badge: "FASTEST IN VIETNAM",
-		label: "Zalo Direct",
-		value: "0357.669.476",
-		href: "https://zalo.me/0357669476",
-		cta: "Message on Zalo ↗",
-		external: true,
-	},
-	{
-		id: "whatsapp",
-		badge: "INTERNATIONAL",
-		label: "WhatsApp",
-		value: "+84 357 669 476",
-		href: "https://wa.me/84357669476",
-		cta: "Chat on WhatsApp ↗",
-		external: true,
-	},
-	{
-		id: "email",
-		badge: "DETAILED BRIEFS",
-		label: "Direct Email",
-		value: "tinledoihoa@gmail.com",
-		href: "mailto:tinledoihoa@gmail.com",
-		cta: "Send email →",
-		external: false,
-	},
+// Social Directory: Paste your profile URL into `href` whenever ready — cards with a non-empty `href` automatically become live links!
+const socialChannels: Array<{
+	id: string;
+	name: string;
+	handle: string;
+	note: string;
+	href: string;
+}> = [
 	{
 		id: "linkedin",
-		badge: "PROFESSIONAL NETWORK",
-		label: "LinkedIn",
-		value: "linkedin.com/in/tin-le-hoang",
+		name: "LinkedIn",
+		handle: "in/tin-le-hoang",
+		note: "Primary professional profile & SEO notes",
 		href: "https://www.linkedin.com/in/tin-le-hoang",
-		cta: "Connect on LinkedIn ↗",
-		external: true,
-	},
-];
-
-const nextSteps = [
-	{
-		num: "01",
-		title: "Initial Domain Review",
-		description:
-			"Before we speak, I inspect your domain's indexation footprint, core keyword rankings, and current AI assistant citation status across ChatGPT, Claude, and Perplexity.",
 	},
 	{
-		num: "02",
-		title: "Diagnostic Call & Scope",
-		description:
-			"A focused 30-minute working session to align on commercial KPIs, technical bottlenecks, and whether an Audit, Sprint, or Growth Retainer fits your team best.",
+		id: "github",
+		name: "GitHub",
+		handle: "@tinlehoang",
+		note: "Agentic SEO scripts & open-source tools",
+		href: "",
 	},
 	{
-		num: "03",
-		title: "Roadmap & Kickoff",
-		description:
-			"You receive a transparent scope with prioritized deliverables, sprint milestones, and target KPI benchmarks ready for immediate execution.",
+		id: "x",
+		name: "X (Twitter)",
+		handle: "@tinlehoang",
+		note: "Short-form AI Search R&D & SERP tests",
+		href: "",
+	},
+	{
+		id: "youtube",
+		name: "YouTube",
+		handle: "Tin Le Hoang",
+		note: "Technical SEO walkthroughs & breakdowns",
+		href: "",
+	},
+	{
+		id: "facebook",
+		name: "Facebook",
+		handle: "Tin Le Hoang",
+		note: "Personal updates & Vietnam SEO community",
+		href: "",
+	},
+	{
+		id: "reddit",
+		name: "Reddit",
+		handle: "u/tinlehoang",
+		note: "Technical SEO & LLM retrieval discussions",
+		href: "",
+	},
+	{
+		id: "threads",
+		name: "Threads",
+		handle: "@tinlehoang",
+		note: "Daily search notes & quick experiments",
+		href: "",
+	},
+	{
+		id: "instagram",
+		name: "Instagram",
+		handle: "@tinlehoang",
+		note: "Desk setup, books & off-screen moments",
+		href: "",
 	},
 ];
 ---
 
 <Base
-	title="Contact & Consulting Inquiry"
-	description="Start an SEO or Generative Engine Optimization (GEO) engagement with Le Hoang Tin — technical SEO audits, AI citation sprints, and organic growth retainers."
+	title="Contact — Tin Le Hoang"
+	description="Get in touch with Tin Le Hoang — direct email, phone, social channels, newsletter updates, and project or collaboration inquiries."
 >
 	<div class="contact-page">
-		<!-- ── Page Header ── -->
-		<header class="page-header">
-			<span class="editorial-kicker">DIRECT INQUIRY &amp; CONSULTATION</span>
-			<h1 class="page-title">Start an SEO or GEO Engagement</h1>
+		<!-- ── Page Header & Direct Contact Strip ── -->
+		<header class="page-header ll-tape-top">
+			<span class="editorial-kicker">CONTACT &amp; DIRECTORY</span>
+			<h1 class="page-title">Get in Touch</h1>
 			<p class="page-lead">
-				Available for technical SEO audits, Generative Engine Optimization (GEO) citation sprints, and ongoing organic growth retainers across Vietnam, Australia, and global markets.
+				Whether you want to discuss a Technical SEO or GEO project, compare notes on AI Search R&amp;D and Agentic SEO, or just say hello — drop a message below or reach out directly.
 			</p>
-			<div class="status-pill">
-				<span class="status-dot" aria-hidden="true"></span>
-				<span>Typical response time: Under 24 hours · HCMC (GMT+7)</span>
+
+			<div class="direct-strip">
+				<a href="mailto:tinledoihoa@gmail.com" class="direct-pill">
+					<span class="pill-key">EMAIL</span>
+					<span class="pill-val">tinledoihoa@gmail.com</span>
+				</a>
+				<a href="tel:+84357669476" class="direct-pill">
+					<span class="pill-key">PHONE</span>
+					<span class="pill-val">0357.669.476</span>
+				</a>
+				<div class="direct-pill is-static">
+					<span class="status-dot" aria-hidden="true"></span>
+					<span class="pill-val">Ho Chi Minh City · GMT+7</span>
+				</div>
 			</div>
 		</header>
 
-		<!-- ── Two-Column Layout (§ I & § II) ── -->
-		<div class="contact-grid">
-			<!-- Left Column: § I — Inquiry Brief -->
-			<section class="inquiry-column" aria-labelledby="section-inquiry-brief">
-				<div class="section-index-header">
-					<span class="section-index-badge">§ I</span>
-					<h2 class="section-index-title" id="section-inquiry-brief">
-						Inquiry Brief
-					</h2>
-					<span class="section-index-rule" aria-hidden="true"></span>
-				</div>
+		<!-- ── § I — Social & Community Directory ── -->
+		<section class="social-section" aria-labelledby="section-social">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ I</span>
+				<h2 class="section-index-title" id="section-social">
+					Social &amp; Community Channels
+				</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
 
-				<div class="inquiry-card">
+			<div class="social-grid">
+				{
+					socialChannels.map((ch) => {
+						const isLive = Boolean(ch.href && ch.href.trim().length > 0);
+						const Tag = isLive ? "a" : "div";
+						return (
+							<Tag
+								href={isLive ? ch.href : undefined}
+								target={isLive ? "_blank" : undefined}
+								rel={isLive ? "noopener noreferrer" : undefined}
+								aria-disabled={!isLive ? "true" : undefined}
+								class:list={["channel-card", { "is-live": isLive, "is-placeholder": !isLive }]}
+							>
+								<div class="channel-card-top">
+									<span class="channel-icon" aria-hidden="true">
+										{ch.id === "linkedin" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<rect x="3" y="3" width="18" height="18" rx="3" />
+												<line x1="8" y1="11" x2="8" y2="16" />
+												<line x1="8" y1="8" x2="8.01" y2="8" />
+												<path d="M12 16v-5" />
+												<path d="M16 16v-3a2 2 0 0 0-4 0" />
+											</svg>
+										)}
+										{ch.id === "github" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+												<path d="M9 18c-4.51 2-5-2-7-2" />
+											</svg>
+										)}
+										{ch.id === "x" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M4 4l16 16" />
+												<path d="M20 4L4 20" />
+											</svg>
+										)}
+										{ch.id === "youtube" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<rect x="2" y="5" width="20" height="14" rx="4" />
+												<polygon points="10 9 15 12 10 15 10 9" />
+											</svg>
+										)}
+										{ch.id === "facebook" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+											</svg>
+										)}
+										{ch.id === "reddit" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<circle cx="12" cy="13" r="7" />
+												<circle cx="9.5" cy="12" r="1" />
+												<circle cx="14.5" cy="12" r="1" />
+												<path d="M9.5 15.5c1.5 1 3.5 1 5 0" />
+												<path d="M12 6l2-3 3 1" />
+											</svg>
+										)}
+										{ch.id === "threads" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<circle cx="12" cy="12" r="9" />
+												<path d="M15.5 12a3.5 3.5 0 1 1-3.5-3.5c2 0 3.5 1.2 3.5 3.5v1.5a2 2 0 0 0 4 0V12" />
+											</svg>
+										)}
+										{ch.id === "instagram" && (
+											<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+												<rect x="3" y="3" width="18" height="18" rx="5" />
+												<circle cx="12" cy="12" r="4" />
+												<line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+											</svg>
+										)}
+									</span>
+
+									<span class:list={["channel-status", { "is-active": isLive }]}>
+										{isLive ? "Connect ↗" : "Updating Soon"}
+									</span>
+								</div>
+
+								<div class="channel-body">
+									<h3 class="channel-name">{ch.name}</h3>
+									<span class="channel-handle">{ch.handle}</span>
+									<p class="channel-note">{ch.note}</p>
+								</div>
+							</Tag>
+						);
+					})
+				}
+			</div>
+		</section>
+
+		<!-- ── § II — Direct Message Form (Saved to EmDash + Gmail Notification) ── -->
+		<section class="message-section" aria-labelledby="section-message">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ II</span>
+				<h2 class="section-index-title" id="section-message">
+					Send a Direct Message
+				</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+
+			<div class="message-layout">
+				<div class="inquiry-card ll-index-paper">
 					<div id="prefill-context-banner" class="prefill-banner" hidden>
-						<span class="prefill-kicker">CONTEXT PRE-LOADED</span>
+						<span class="prefill-kicker">CONTEXT ATTACHED</span>
 						<p id="prefill-context-text" class="prefill-text"></p>
 					</div>
 
-					<form id="consulting-inquiry-form" class="inquiry-form">
+					<form id="contact-inquiry-form" class="inquiry-form" novalidate>
+						<input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
 						<div class="form-row-two">
 							<div class="form-field">
 								<label for="inquiry-name" class="field-label">
-									Full Name <span class="required-mark" aria-hidden="true">*</span>
+									Your Name <span class="required-mark" aria-hidden="true">*</span>
 								</label>
 								<input
 									type="text"
@@ -117,7 +234,7 @@ const nextSteps = [
 
 							<div class="form-field">
 								<label for="inquiry-email" class="field-label">
-									Work Email <span class="required-mark" aria-hidden="true">*</span>
+									Email Address <span class="required-mark" aria-hidden="true">*</span>
 								</label>
 								<input
 									type="email"
@@ -134,7 +251,7 @@ const nextSteps = [
 						<div class="form-row-two">
 							<div class="form-field">
 								<label for="inquiry-phone" class="field-label">
-									Phone / Zalo / WhatsApp
+									Phone (Optional)
 								</label>
 								<input
 									type="tel"
@@ -148,12 +265,12 @@ const nextSteps = [
 
 							<div class="form-field">
 								<label for="inquiry-website" class="field-label">
-									Website / Domain URL
+									Website / Project URL (Optional)
 								</label>
 								<input
 									type="text"
 									id="inquiry-website"
-									name="domain"
+									name="company"
 									class="field-input"
 									placeholder="https://yourdomain.com"
 									autocomplete="url"
@@ -162,422 +279,249 @@ const nextSteps = [
 						</div>
 
 						<div class="form-field">
-							<label for="inquiry-model" class="field-label">
-								Service / Engagement Topic
+							<label for="inquiry-topic" class="field-label">
+								Topic
 							</label>
-							<select id="inquiry-model" name="engagement" class="field-select">
-								<option value="Growth Retainer (Ongoing SEO & GEO)">
-									Growth Retainer (Ongoing SEO &amp; GEO)
+							<select id="inquiry-topic" name="goal" class="field-select">
+								<option value="Technical SEO & Organic Growth">
+									Technical SEO &amp; Organic Growth
 								</option>
-								<option value="SEO & GEO Technical Audit">
-									SEO &amp; GEO Technical Audit
+								<option value="AI Search / GEO & Brand Citations">
+									AI Search / GEO &amp; Brand Citations
 								</option>
-								<option value="Project-Based Sprint">
-									Project-Based Sprint
+								<option value="Agentic SEO / Tooling R&D">
+									Agentic SEO / Tooling R&amp;D
 								</option>
-								<option value="AI Search / Citation Consulting">
-									AI Search / Citation Consulting
+								<option value="Role / Team Collaboration">
+									Role / Team Collaboration
 								</option>
-								<option value="Senior SEO & GEO Role / Hiring">
-									Senior SEO &amp; GEO Role / Hiring
-								</option>
-								<option value="General Inquiry">
-									General Inquiry
+								<option value="General Hello">
+									General Hello
 								</option>
 							</select>
 						</div>
 
 						<div class="form-field">
-							<label for="inquiry-goals" class="field-label">
-								Project Goals &amp; Timeline
+							<label for="inquiry-message" class="field-label">
+								Message <span class="required-mark" aria-hidden="true">*</span>
 							</label>
 							<textarea
-								id="inquiry-goals"
-								name="goals"
+								id="inquiry-message"
+								name="message"
 								class="field-textarea"
 								rows="5"
-								placeholder="Share your target market (VN, AU, Global), current organic or AI search bottlenecks, and desired timeline..."
+								required
+								placeholder="Share what you are working on, your website or question, and how we can collaborate..."
 							></textarea>
 						</div>
 
 						<div class="form-actions">
 							<button type="submit" id="contact-submit-btn" class="btn-primary submit-btn">
-								Get in Touch →
+								Send Message →
 							</button>
 							<p class="form-footnote">
-								Delivers your message directly to <span class="mono-inline">tinledoihoa@gmail.com</span> with an instant <span class="mono-inline">mailto:</span> and one-click copy backup.
+								Saved directly to the site inbox and forwarded to <span class="mono-inline">tinledoihoa@gmail.com</span>. Typical reply within 24 hours.
 							</p>
 						</div>
+
+						<div
+							id="contact-feedback"
+							class="form-feedback"
+							role="status"
+							aria-live="polite"
+							hidden
+						></div>
 					</form>
-
-					<!-- Inline Confirmation & Fallback Banner -->
-					<div
-						id="inquiry-confirmation"
-						class="confirmation-banner"
-						role="status"
-						aria-live="polite"
-						hidden
-					>
-						<div class="confirmation-header">
-							<span class="confirmation-kicker">BRIEF PREPARED · READY TO SEND</span>
-							<h3 class="confirmation-title">
-								Your inquiry details have been formatted
-							</h3>
-							<p class="confirmation-desc">
-								If your email client did not open automatically, copy your formatted brief below or send it directly via Zalo or WhatsApp for the fastest response.
-							</p>
-						</div>
-
-						<pre id="inquiry-preview-box" class="confirmation-preview"></pre>
-
-						<div class="confirmation-actions">
-							<button
-								type="button"
-								id="copy-inquiry-btn"
-								class="btn-primary copy-btn"
-							>
-								Copy inquiry details →
-							</button>
-							<a
-								id="direct-mailto-fallback"
-								href="mailto:tinledoihoa@gmail.com"
-								class="btn-secondary"
-							>
-								Open email app →
-							</a>
-							<a
-								href="https://zalo.me/0357669476"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="btn-secondary"
-							>
-								Message on Zalo ↗
-							</a>
-							<a
-								href="https://wa.me/84357669476"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="btn-secondary"
-							>
-								Chat on WhatsApp ↗
-							</a>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- Right Column: § II — Instant Channels -->
-			<section class="channels-column" aria-labelledby="section-instant-channels">
-				<div class="section-index-header">
-					<span class="section-index-badge">§ II</span>
-					<h2 class="section-index-title" id="section-instant-channels">
-						Instant Channels
-					</h2>
-					<span class="section-index-rule" aria-hidden="true"></span>
 				</div>
 
-				<div class="channels-stack">
-					<div class="channel-cards-grid">
-						{
-							directChannels.map((channel) => (
-								<a
-									href={channel.href}
-									class="channel-card"
-									target={channel.external ? "_blank" : undefined}
-									rel={channel.external ? "noopener noreferrer" : undefined}
-								>
-									<div class="channel-card-top">
-										<span class="channel-badge">{channel.badge}</span>
-										<span class="channel-cta">{channel.cta}</span>
-									</div>
-									<span class="channel-label">{channel.label}</span>
-									<span class="channel-value">{channel.value}</span>
-								</a>
-							))
-						}
+				<!-- Side Note Pad -->
+				<aside class="contact-side-notes">
+					<div class="ll-sticky ll-sticky-yellow side-sticky" style="transform: rotate(-1.3deg);">
+						<span class="sticky-kicker">QUICK NOTE · RESPONSE</span>
+						<h3 class="sticky-heading">Direct practitioner inbox</h3>
+						<p class="sticky-copy">
+							Every note here goes straight to <strong>Tin Le Hoang</strong> — no account managers, automated sales funnels, or newsletter opt-in tricks.
+						</p>
 					</div>
 
-					<!-- What Happens Next 3-Step Card -->
-					<div class="process-card">
-						<span class="editorial-kicker">ENGAGEMENT WORKFLOW</span>
-						<h3 class="process-title">What happens next</h3>
-						<ol class="process-steps">
-							{
-								nextSteps.map((step) => (
-									<li class="process-step">
-										<span class="step-num">{step.num}</span>
-										<div class="step-body">
-											<h4 class="step-heading">{step.title}</h4>
-											<p class="step-desc">{step.description}</p>
-										</div>
-									</li>
-								))
-							}
-						</ol>
+					<div class="ll-sticky ll-sticky-green side-sticky" style="transform: rotate(1.2deg);">
+						<span class="sticky-kicker">EXPLORE FIRST</span>
+						<h3 class="sticky-heading">Looking for proofs or tools?</h3>
+						<p class="sticky-copy">
+							Browse the 6 executed campaigns on <a href="/projects">Projects</a> or run a free check in the <a href="/tools">SEO &amp; GEO Tools Lab</a>.
+						</p>
 					</div>
-				</div>
-			</section>
-		</div>
+				</aside>
+			</div>
+		</section>
+
+		<!-- ── § III — Newsletter Dispatch ── -->
+		<section class="newsletter-section" aria-labelledby="section-newsletter">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ III</span>
+				<h2 class="section-index-title" id="section-newsletter">
+					Email Dispatch
+				</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+
+			<NewsletterBox source="contact" />
+		</section>
 	</div>
 </Base>
 
 <script>
-	const form = document.getElementById("consulting-inquiry-form") as HTMLFormElement | null;
-	const nameInput = document.getElementById("inquiry-name") as HTMLInputElement | null;
-	const emailInput = document.getElementById("inquiry-email") as HTMLInputElement | null;
-	const phoneInput = document.getElementById("inquiry-phone") as HTMLInputElement | null;
-	const domainInput = (document.getElementById("inquiry-website") ||
-		document.getElementById("inquiry-domain")) as HTMLInputElement | null;
-	const modelSelect = document.getElementById("inquiry-model") as HTMLSelectElement | null;
-	const goalsTextarea = document.getElementById("inquiry-goals") as HTMLTextAreaElement | null;
-	const submitBtn = document.getElementById("contact-submit-btn") as HTMLButtonElement | null;
+	function setupContactPage() {
+		const form = document.getElementById("contact-inquiry-form") as HTMLFormElement | null;
+		if (!form || form.dataset.bound === "1") return;
+		form.dataset.bound = "1";
 
-	const prefillBanner = document.getElementById("prefill-context-banner");
-	const prefillText = document.getElementById("prefill-context-text");
+		const websiteInput = document.getElementById("inquiry-website") as HTMLInputElement | null;
+		const topicSelect = document.getElementById("inquiry-topic") as HTMLSelectElement | null;
+		const messageTextarea = document.getElementById("inquiry-message") as HTMLTextAreaElement | null;
+		const submitBtn = document.getElementById("contact-submit-btn") as HTMLButtonElement | null;
+		const feedback = document.getElementById("contact-feedback") as HTMLElement | null;
+		const prefillBanner = document.getElementById("prefill-context-banner") as HTMLElement | null;
+		const prefillText = document.getElementById("prefill-context-text") as HTMLElement | null;
 
-	const confirmationBanner = document.getElementById("inquiry-confirmation");
-	const previewBox = document.getElementById("inquiry-preview-box");
-	const copyBtn = document.getElementById("copy-inquiry-btn") as HTMLButtonElement | null;
-	const mailtoFallback = document.getElementById("direct-mailto-fallback") as HTMLAnchorElement | null;
+		const projectLabels: Record<string, string> = {
+			indochinalight: "IndochinaLight (Global E-Commerce SEO)",
+			"furniture-global": "IndochinaLight (Global E-Commerce SEO)",
+			"repair-au": "Repair Centre VIC (Australia Local SEO)",
+			"gtv-agency": "GTV SEO (B2B & AI Search Citations)",
+			vinamilk: "Vinamilk (Healthcare & Nutrition SEO)",
+			"shadow-vn": "Shadow Vietnam (E-Commerce & CRO)",
+			flashlight: "Shadow Vietnam (E-Commerce & CRO)",
+			eurotravel: "EuroTravel (Hospitality & Travel SEO)",
+		};
 
-	const modelMap: Record<
-		string,
-		{ optionValue: string; banner: string; template: string }
-	> = {
-		audit: {
-			optionValue: "SEO & GEO Technical Audit",
-			banner: "Selected Tier 01: SEO & GEO Technical Audit (2–3 Weeks Delivery).",
-			template:
-				"Scope interest: SEO & GEO Technical Audit (crawl diagnostics, cannibalization analysis, and AI citation benchmark).\n\nTarget market & timeline:\n- ",
-		},
-		retainer: {
-			optionValue: "Growth Retainer (Ongoing SEO & GEO)",
-			banner: "Selected Tier 02: Ongoing Growth Retainer (SEO & GEO Leadership).",
-			template:
-				"Scope interest: Monthly Growth Retainer (technical governance, semantic content clusters, and continuous GEO citation tracking).\n\nTarget market & monthly goals:\n- ",
-		},
-		sprint: {
-			optionValue: "Project-Based Sprint",
-			banner: "Selected Tier 03: Project-Based Sprint (4–8 Weeks Fixed Scope).",
-			template:
-				"Scope interest: Project-Based Sprint (ranking turnaround, site migration, or structured data & topical cluster launch).\n\nKey milestone & timeline:\n- ",
-		},
-	};
-
-	const projectMap: Record<
-		string,
-		{ optionValue: string; banner: string; template: string }
-	> = {
-		"indochinalight": {
-			optionValue: "Growth Retainer (Ongoing SEO & GEO)",
-			banner: "Reference Campaign: IndochinaLight (100% KPI in 3–5 mos · +409% Sales · Global E-Commerce).",
-			template:
-				"Reference Case Study: IndochinaLight (Global dropshipping e-commerce SEO across US, SG, IT, AU).\n\nWe are scaling an international storefront and need SEO/GEO leadership. Our goals:\n- ",
-		},
-		"furniture-global": {
-			optionValue: "Growth Retainer (Ongoing SEO & GEO)",
-			banner: "Reference Campaign: IndochinaLight (100% KPI in 3–5 mos · +409% Sales · Global E-Commerce).",
-			template:
-				"Reference Case Study: IndochinaLight (Global dropshipping e-commerce SEO across US, SG, IT, AU).\n\nWe are scaling an international storefront and need SEO/GEO leadership. Our goals:\n- ",
-		},
-		"repair-au": {
-			optionValue: "Project-Based Sprint",
-			banner: "Reference Campaign: Repair Centre VIC (Top 3–5 Google AU in 2 Weeks · 85% KPI).",
-			template:
-				"Reference Case Study: Repair Centre VIC (Keyword cannibalization & duplicate content cleanup in Australia).\n\nWe need a technical turnaround sprint for our domain. Current bottleneck & timeline:\n- ",
-		},
-		"gtv-agency": {
-			optionValue: "AI Search / Citation Consulting",
-			banner: "Reference Campaign: GTV SEO (#1 ChatGPT, Grok & Claude Citations · 40 AI Articles/Mo).",
-			template:
-				"Reference Case Study: GTV SEO (Entity engineering, #1 AI assistant citation visibility & Top 1–3 Google rankings).\n\nWe want to improve our brand citations in ChatGPT/Claude/Perplexity alongside Google rankings. Our goals:\n- ",
-		},
-		"vinamilk": {
-			optionValue: "Growth Retainer (Ongoing SEO & GEO)",
-			banner: "Reference Campaign: Vinamilk (300,000 clicks/month · 320,000 monthly traffic · 100% KPI).",
-			template:
-				"Reference Case Study: Vinamilk (Technical Audit, UI-UX, Topical Map & Onpage Checklist).\n\nWe are looking for a comparable strategy for our domain. Our primary goals & timeline:\n- ",
-		},
-		"shadow-vn": {
-			optionValue: "Growth Retainer (Ongoing SEO & GEO)",
-			banner: "Reference Campaign: Shadow Vietnam (+25% MoM Revenue · 100% KPI · Military Supply Contract).",
-			template:
-				"Reference Case Study: Shadow Vietnam (Quarterly audits, Product Page Views & Time Onsite CRO).\n\nWe want to grow commercial e-commerce traffic and conversion rates. Our goals & timeline:\n- ",
-		},
-		"flashlight": {
-			optionValue: "Growth Retainer (Ongoing SEO & GEO)",
-			banner: "Reference Campaign: Shadow Vietnam (+25% MoM Revenue · 100% KPI · Military Supply Contract).",
-			template:
-				"Reference Case Study: Shadow Vietnam (Quarterly audits, Product Page Views & Time Onsite CRO).\n\nWe want to grow commercial e-commerce traffic and conversion rates. Our goals & timeline:\n- ",
-		},
-		"eurotravel": {
-			optionValue: "Growth Retainer (Ongoing SEO & GEO)",
-			banner: "Reference Campaign: EuroTravel (100,000 monthly traffic · 80,000 GSC clicks/mo · 120% KPI).",
-			template:
-				"Reference Case Study: EuroTravel (European tour topical clusters & commercial route rankings).\n\nWe are looking to scale organic traffic and commercial conversions. Our goals & timeline:\n- ",
-		},
-	};
-
-	function initUrlPrefill() {
 		const params = new URLSearchParams(window.location.search);
-		const modelKey = (params.get("model") || "").toLowerCase().trim();
 		const projectKey = (params.get("project") || "").toLowerCase().trim();
 		const domainParam = (params.get("domain") || "").trim();
 		const scoreParam = (params.get("score") || "").trim();
 
-		const matched = projectMap[projectKey] || modelMap[modelKey];
-		const bannerParts: string[] = [];
+		const contextNotes: string[] = [];
 
-		if (matched) {
-			if (modelSelect) {
-				modelSelect.value = matched.optionValue;
+		if (projectKey && projectLabels[projectKey]) {
+			contextNotes.push(`Reference Project: ${projectLabels[projectKey]}`);
+			if (projectKey === "gtv-agency" && topicSelect) {
+				topicSelect.value = "AI Search / GEO & Brand Citations";
 			}
-			if (goalsTextarea && !goalsTextarea.value.trim()) {
-				goalsTextarea.value = matched.template;
-			}
-			bannerParts.push(matched.banner);
 		}
 
-		if (domainParam && domainInput) {
-			domainInput.value = domainParam;
-			bannerParts.push(`Target Domain: ${domainParam}`);
+		if (domainParam && websiteInput) {
+			websiteInput.value = domainParam;
+			contextNotes.push(`Domain: ${domainParam}`);
 		}
 
-		if (scoreParam && goalsTextarea) {
-			const scoreContext = `Completed the SEO & GEO Readiness Scorecard (Score: ${scoreParam}/100)`;
-			if (!goalsTextarea.value.includes("Completed the SEO & GEO Readiness Scorecard")) {
-				const existing = goalsTextarea.value.trim();
-				goalsTextarea.value = existing
-					? `${existing}\n\n${scoreContext}`
-					: `${scoreContext}\n\nPrimary goals & timeline:\n- `;
+		if (scoreParam && messageTextarea) {
+			const scoreLine = `Completed the SEO & GEO Readiness Scorecard (Score: ${scoreParam}/100).`;
+			if (!messageTextarea.value.includes(scoreLine)) {
+				messageTextarea.value = `${scoreLine}\n\n`;
 			}
-			bannerParts.push(`Diagnostic Score: ${scoreParam}/100`);
+			contextNotes.push(`Readiness Score: ${scoreParam}/100`);
 		}
 
-		if (bannerParts.length > 0 && prefillBanner && prefillText) {
-			prefillText.textContent = bannerParts.join(" · ");
+		if (contextNotes.length > 0 && prefillBanner && prefillText) {
+			prefillText.textContent = contextNotes.join(" · ");
 			prefillBanner.hidden = false;
 		}
+
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			if (!submitBtn || !feedback) return;
+
+			const fd = new FormData(form);
+			const name = String(fd.get("name") || "").trim();
+			const email = String(fd.get("email") || "").trim();
+			const phone = String(fd.get("phone") || "").trim();
+			const company = String(fd.get("company") || "").trim();
+			const goal = String(fd.get("goal") || "").trim();
+			const message = String(fd.get("message") || "").trim();
+			const _hp = String(fd.get("_hp") || "").trim();
+
+			if (!name || !email || !email.includes("@") || !message) {
+				feedback.hidden = false;
+				feedback.className = "form-feedback is-error";
+				feedback.textContent = "Please fill in your name, a valid email address, and your message.";
+				return;
+			}
+
+			const originalText = submitBtn.textContent || "Send Message →";
+			submitBtn.disabled = true;
+			submitBtn.textContent = "Sending message...";
+			feedback.hidden = true;
+
+			try {
+				const res = await fetch("/_emdash/api/plugins/tin-newsletter/inquiry", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({
+						name,
+						email,
+						phone,
+						company,
+						goal,
+						message,
+						source: "contact",
+						_hp,
+					}),
+				});
+
+				const data = (await res.json()) as {
+					success?: boolean;
+					message?: string;
+					error?: string;
+				};
+
+				if (res.ok && data.success) {
+					feedback.hidden = false;
+					feedback.className = "form-feedback is-success";
+					feedback.textContent =
+						data.message ||
+						"Thanks! Your message has been saved and sent directly to Tin Le Hoang.";
+					form.reset();
+				} else {
+					feedback.hidden = false;
+					feedback.className = "form-feedback is-error";
+					feedback.textContent =
+						data.error || "Could not send right now. Please email tinledoihoa@gmail.com directly.";
+				}
+			} catch {
+				feedback.hidden = false;
+				feedback.className = "form-feedback is-error";
+				feedback.textContent =
+					"Network error while sending. Please email tinledoihoa@gmail.com directly.";
+			} finally {
+				submitBtn.disabled = false;
+				submitBtn.textContent = originalText;
+			}
+		});
 	}
 
-	initUrlPrefill();
-
-	let latestFormattedBrief = "";
-
-	form?.addEventListener("submit", async (event) => {
-		event.preventDefault();
-
-		const name = nameInput?.value.trim() || "Prospective Client";
-		const email = emailInput?.value.trim() || "";
-		const phone = phoneInput?.value.trim() || "Not specified";
-		const domain = domainInput?.value.trim() || "Not specified";
-		const engagement =
-			modelSelect?.value || "Growth Retainer (Ongoing SEO & GEO)";
-		const goals =
-			goalsTextarea?.value.trim() ||
-			"Let's discuss scope, goals, and timeline on an initial call.";
-
-		const subject = `[SEO/GEO Inquiry] ${engagement} — ${domain !== "Not specified" ? domain : name}`;
-		const bodyLines = [
-			"Hi Tin,",
-			"",
-			"I would like to discuss an SEO / GEO engagement.",
-			"",
-			"--- INQUIRY BRIEF ---",
-			`Name: ${name}`,
-			`Work Email: ${email}`,
-			`Phone / Zalo: ${phone}`,
-			`Website / Domain: ${domain}`,
-			`Service / Topic: ${engagement}`,
-			"",
-			"Project Goals & Timeline:",
-			goals,
-			"---------------------",
-		];
-
-		latestFormattedBrief = bodyLines.join("\n");
-		const mailtoHref = `mailto:tinledoihoa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(latestFormattedBrief)}`;
-
-		if (submitBtn) {
-			submitBtn.disabled = true;
-			submitBtn.textContent = "Sending to tinledoihoa@gmail.com...";
-		}
-
-		try {
-			await fetch("https://formsubmit.co/ajax/tinledoihoa@gmail.com", {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-					Accept: "application/json",
-				},
-				body: JSON.stringify({
-					_subject: subject,
-					name,
-					email,
-					phone,
-					website: domain,
-					service: engagement,
-					message: goals,
-				}),
-			});
-		} catch {
-			// Fallback to mailto/copy preview below if offline or blocked
-		}
-
-		if (submitBtn) {
-			submitBtn.disabled = false;
-			submitBtn.textContent = "Inquiry Sent — Send Another →";
-		}
-
-		if (previewBox) {
-			previewBox.textContent = latestFormattedBrief;
-		}
-		if (mailtoFallback) {
-			mailtoFallback.href = mailtoHref;
-		}
-		if (confirmationBanner) {
-			confirmationBanner.hidden = false;
-			confirmationBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
-		}
-	});
-
-	copyBtn?.addEventListener("click", async () => {
-		if (!latestFormattedBrief) return;
-		try {
-			await navigator.clipboard.writeText(latestFormattedBrief);
-			const originalText = copyBtn.textContent;
-			copyBtn.textContent = "Copied inquiry details ✓";
-			setTimeout(() => {
-				copyBtn.textContent = originalText || "Copy inquiry details →";
-			}, 2500);
-		} catch {
-			// Fallback selection if clipboard permission is denied
-			if (previewBox) {
-				const range = document.createRange();
-				range.selectNodeContents(previewBox);
-				const selection = window.getSelection();
-				selection?.removeAllRanges();
-				selection?.addRange(range);
-			}
-		}
-	});
+	setupContactPage();
+	document.addEventListener("astro:page-load", setupContactPage);
 </script>
 
 <style>
 	.contact-page {
 		max-width: var(--wide-width);
 		margin: 0 auto;
-		padding: var(--spacing-12) var(--spacing-6) var(--spacing-24);
+		padding: var(--spacing-10) var(--spacing-6) var(--spacing-24);
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-14, 3.5rem);
+		gap: var(--spacing-16);
 	}
 
-	/* ── Page Header ── */
+	.hp-field {
+		position: absolute;
+		left: -9999px;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	/* ── Page Header & Direct Strip ── */
 	.page-header {
-		max-width: 780px;
-		padding-bottom: var(--spacing-10);
-		border-bottom: 1px solid var(--color-border);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -585,37 +529,62 @@ const nextSteps = [
 
 	.page-title {
 		font-family: var(--font-heading);
-		font-size: clamp(2.25rem, 4.8vw, 3.5rem);
-		font-weight: 600;
-		font-style: normal;
-		line-height: 1.1;
+		font-size: clamp(2.35rem, 4.8vw, 3.6rem);
+		font-weight: 700;
+		line-height: 1.08;
 		letter-spacing: -0.03em;
 		color: var(--color-text);
-		margin-bottom: var(--spacing-4);
+		margin-bottom: var(--spacing-3);
 	}
 
 	.page-lead {
-		font-family: var(--font-body);
 		font-size: var(--font-size-lg);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
-		max-width: 64ch;
+		max-width: 66ch;
 		margin-bottom: var(--spacing-6);
 	}
 
-	.status-pill {
+	.direct-strip {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-3);
+	}
+
+	.direct-pill {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--spacing-2);
-		padding: 6px var(--spacing-4);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-full);
+		padding: 0.45rem 0.85rem;
+		background: var(--ll-slip);
+		border: 1.6px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		box-shadow: 1.5px 2px 0 rgb(42 36 32 / 0.18);
+		text-decoration: none;
+		color: var(--color-text);
+		transition:
+			transform 120ms ease,
+			background-color 120ms ease;
+	}
+
+	a.direct-pill:hover {
+		background: color-mix(in srgb, var(--ll-hi) 46%, var(--ll-slip));
+		transform: translate(-1px, -1px);
+	}
+
+	.pill-key {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--ll-ink-you);
+	}
+
+	.pill-val {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 500;
-		color: var(--color-text-secondary);
-		box-shadow: var(--shadow-tile-raised);
+		font-weight: 600;
+		color: var(--color-text);
 	}
 
 	.status-dot {
@@ -627,50 +596,147 @@ const nextSteps = [
 		flex-shrink: 0;
 	}
 
-	/* ── Two-Column Grid ── */
-	.contact-grid {
+	/* ── § I — Social & Community Directory ── */
+	.social-grid {
 		display: grid;
-		grid-template-columns: 1.25fr 0.95fr;
-		gap: var(--spacing-10);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-5);
+	}
+
+	.channel-card {
+		background: var(--color-surface);
+		padding: var(--spacing-5);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		text-decoration: none;
+		color: var(--color-text);
+		transition:
+			transform 140ms ease,
+			background-color 140ms ease;
+	}
+
+	.channel-card.is-live:hover {
+		background: color-mix(in srgb, var(--ll-hi) 28%, var(--color-surface));
+		transform: translate(-2px, -2px) rotate(-0.4deg);
+	}
+
+	.channel-card.is-placeholder {
+		background: color-mix(in srgb, var(--color-surface) 78%, var(--color-bg-subtle));
+		border-style: dashed !important;
+	}
+
+	.channel-card-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-2);
+	}
+
+	.channel-icon {
+		width: 36px;
+		height: 36px;
+		border-radius: var(--ll-radius-chip);
+		border: 1.6px solid var(--ll-ink);
+		background: var(--ll-slip);
+		color: var(--ll-ink);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: 1.5px 2px 0 rgb(42 36 32 / 0.14);
+	}
+
+	.channel-icon svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.channel-status {
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		padding: 2px 7px;
+		border-radius: var(--ll-radius-chip);
+		border: 1.4px dashed color-mix(in srgb, var(--ll-ink) 45%, transparent);
+		color: var(--color-muted);
+		background: var(--ll-slip);
+	}
+
+	.channel-status.is-active {
+		border-style: solid;
+		border-color: var(--ll-ink);
+		background: var(--ll-hi);
+		color: #231d19;
+	}
+
+	.channel-body {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+	}
+
+	.channel-name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-lg);
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--color-text);
+	}
+
+	.channel-handle {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		color: var(--ll-ink-you);
+	}
+
+	.channel-note {
+		font-size: var(--font-size-xs);
+		line-height: 1.45;
+		color: var(--color-text-secondary);
+		margin-top: 4px;
+	}
+
+	/* ── § II — Message Form + Sticky Notes ── */
+	.message-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr);
+		gap: var(--spacing-8);
 		align-items: start;
 	}
 
-	/* ── Left Column: Inquiry Card & Form ── */
 	.inquiry-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-8);
-		box-shadow: var(--shadow-tile-raised);
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-6);
+		gap: var(--spacing-5);
 	}
 
 	.prefill-banner {
-		background: color-mix(in srgb, var(--color-amber) 10%, var(--color-bg-subtle));
-		border: 1px solid color-mix(in srgb, var(--color-amber) 35%, var(--color-border));
-		border-radius: 8px;
+		background: var(--ll-sticky-yellow);
+		border: 1.6px solid #2a2420;
+		border-radius: var(--ll-radius-chip);
 		padding: var(--spacing-3) var(--spacing-4);
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
+		color: #26201b;
 	}
 
 	.prefill-kicker {
+		display: block;
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--color-amber);
+		color: #26201b;
 	}
 
 	.prefill-text {
-		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-text);
+		font-weight: 600;
+		color: #26201b;
 	}
 
 	.inquiry-form {
@@ -694,8 +760,8 @@ const nextSteps = [
 	.field-label {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 600;
-		letter-spacing: var(--tracking-wide);
+		font-weight: 700;
+		letter-spacing: 0.05em;
 		text-transform: uppercase;
 		color: var(--color-text);
 	}
@@ -708,47 +774,17 @@ const nextSteps = [
 	.field-select {
 		height: 44px;
 		padding: 0 var(--spacing-4);
-		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
-		color: var(--color-text);
-		background: var(--color-bg);
-		border: 1px solid var(--color-border);
-		border-radius: 8px;
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast),
-			background-color var(--transition-fast);
+		width: 100%;
 	}
 
 	.field-textarea {
 		padding: var(--spacing-3) var(--spacing-4);
-		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
-		color: var(--color-text);
-		background: var(--color-bg);
-		border: 1px solid var(--color-border);
-		border-radius: 8px;
 		resize: vertical;
 		min-height: 132px;
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.field-input::placeholder,
-	.field-textarea::placeholder {
-		color: var(--color-muted);
-	}
-
-	.field-input:focus,
-	.field-select:focus,
-	.field-textarea:focus {
-		outline: none;
-		border-color: var(--color-accent);
-		box-shadow: 0 0 0 3px var(--color-accent-ring);
-		background: var(--color-surface);
+		width: 100%;
 	}
 
 	.form-actions {
@@ -756,7 +792,6 @@ const nextSteps = [
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--spacing-3);
-		padding-top: var(--spacing-2);
 	}
 
 	.submit-btn {
@@ -765,9 +800,8 @@ const nextSteps = [
 	}
 
 	.form-footnote {
-		font-family: var(--font-sans);
 		font-size: var(--font-size-xs);
-		line-height: var(--leading-normal);
+		line-height: 1.45;
 		color: var(--color-muted);
 	}
 
@@ -776,236 +810,97 @@ const nextSteps = [
 		color: var(--color-text-secondary);
 	}
 
-	/* ── Inline Confirmation Banner ── */
-	.confirmation-banner {
-		margin-top: var(--spacing-2);
-		padding: var(--spacing-6);
-		background: var(--color-bg-subtle);
-		border: 1px solid var(--color-accent);
-		border-radius: var(--radius-lg);
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-4);
-	}
-
-	.confirmation-header {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-1);
-	}
-
-	.confirmation-kicker {
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
+	.form-feedback {
+		padding: 0.75rem 1rem;
+		border-radius: var(--ll-radius-chip);
+		border: 1.8px solid var(--ll-ink);
+		font-size: 0.9rem;
 		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
-		text-transform: uppercase;
-		color: var(--color-accent);
 	}
 
-	.confirmation-title {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-lg);
-		font-weight: 600;
-		color: var(--color-text);
+	.form-feedback.is-success {
+		background: var(--ll-sticky-green);
+		color: #1f2a1c;
 	}
 
-	.confirmation-desc {
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-normal);
-		color: var(--color-text-secondary);
+	.form-feedback.is-error {
+		background: var(--ll-sticky-pink);
+		color: #2b1816;
 	}
 
-	.confirmation-preview {
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		line-height: 1.55;
-		color: var(--color-text);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: 8px;
-		padding: var(--spacing-4);
-		white-space: pre-wrap;
-		word-break: break-word;
-		max-height: 220px;
-		overflow-y: auto;
-	}
-
-	.confirmation-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-3);
-	}
-
-	/* ── Right Column: Direct Channels & Process ── */
-	.channels-stack {
+	.contact-side-notes {
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-6);
 	}
 
-	.channel-cards-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: var(--spacing-4);
-	}
-
-	.channel-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		padding: var(--spacing-5);
-		text-decoration: none;
-		color: inherit;
+	.side-sticky {
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-1);
-		box-shadow: var(--shadow-tile-raised);
-		transition:
-			border-color var(--transition-base),
-			box-shadow var(--transition-base),
-			transform var(--transition-fast);
-	}
-
-	.channel-card:hover {
-		border-color: var(--color-accent);
-		box-shadow: var(--shadow-feature);
-	}
-
-	.channel-card-top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
 		gap: var(--spacing-2);
-		margin-bottom: var(--spacing-2);
 	}
 
-	.channel-badge {
+	.sticky-kicker {
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--color-amber);
+		opacity: 0.78;
 	}
 
-	.channel-cta {
-		font-family: var(--font-sans);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-accent);
-		white-space: nowrap;
-	}
-
-	.channel-label {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.channel-value {
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		color: var(--color-text-secondary);
-		word-break: break-all;
-	}
-
-	/* ── 3-Step Process Card ── */
-	.process-card {
-		background: var(--color-bg-subtle);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		padding: var(--spacing-6);
-		display: flex;
-		flex-direction: column;
-	}
-
-	.process-title {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-xl);
-		font-weight: 600;
+	.sticky-heading {
+		font-family: var(--font-hand);
+		font-size: 1.32rem;
+		font-weight: 700;
 		line-height: 1.2;
-		letter-spacing: -0.015em;
-		color: var(--color-text);
-		margin-bottom: var(--spacing-5);
 	}
 
-	.process-steps {
-		list-style: none;
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-5);
+	.sticky-copy {
+		font-size: 0.9rem;
+		line-height: 1.55;
 	}
 
-	.process-step {
-		display: grid;
-		grid-template-columns: 2.25rem minmax(0, 1fr);
-		gap: var(--spacing-3);
-		align-items: start;
-		padding-bottom: var(--spacing-5);
-		border-bottom: 1px solid var(--color-border-subtle);
-	}
-
-	.process-step:last-child {
-		padding-bottom: 0;
-		border-bottom: none;
-	}
-
-	.step-num {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
-		padding: 2px var(--spacing-2);
-	}
-
-	.step-body {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-1);
-	}
-
-	.step-heading {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.step-desc {
-		font-family: var(--font-body);
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
+	.sticky-copy a {
+		color: #1f3b7a;
+		font-weight: 700;
+		text-decoration: underline;
 	}
 
 	/* ── Responsive ── */
-	@media (max-width: 960px) {
-		.contact-grid {
+	@media (max-width: 1040px) {
+		.social-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.message-layout {
 			grid-template-columns: 1fr;
-			gap: var(--spacing-12);
+		}
+
+		.contact-side-notes {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 
 	@media (max-width: 640px) {
 		.contact-page {
 			padding: var(--spacing-8) var(--spacing-4) var(--spacing-16);
+			gap: var(--spacing-12);
+		}
+
+		.social-grid,
+		.form-row-two,
+		.contact-side-notes {
+			grid-template-columns: 1fr;
 		}
 
 		.inquiry-card {
-			padding: var(--spacing-6);
+			padding: var(--spacing-5);
 		}
 
-		.form-row-two,
-		.channel-cards-grid {
-			grid-template-columns: 1fr;
+		.side-sticky {
+			transform: none !important;
 		}
 	}
 </style>

@@ -142,7 +142,7 @@ const auditPillars: AuditPillar[] = [
 				pillarId: "geo",
 				points: 6,
 				label: "Machine-readable /llms.txt index deployed at root domain",
-				detail: "Provides AI agents with a curated Markdown map of your core pages, services, and case studies.",
+				detail: "Provides AI agents with a curated Markdown map of your core pages, tools, and projects.",
 				remediation: "Deploy a concise /llms.txt file at your root domain indexing canonical entity facts and priority URLs.",
 			},
 			{
@@ -194,7 +194,7 @@ const toolkitSchema = {
 	applicationCategory: "BusinessApplication",
 	operatingSystem: "All",
 	description:
-		"Interactive 15-point SEO & Generative Engine Optimization (GEO) readiness scorecard and instant /llms.txt + JSON-LD entity schema generator by Le Hoang Tin.",
+		"Interactive 15-point SEO & Generative Engine Optimization (GEO) readiness scorecard and instant /llms.txt + JSON-LD entity schema generator by Tin Le Hoang.",
 	author: {
 		"@id": "https://tinlehoang.info.vn/#person",
 	},
@@ -856,7 +856,7 @@ const toolkitSchema = {
 			priorityLines,
 			``,
 			`---`,
-			`Generated via Le Hoang Tin's SEO & GEO Readiness Toolkit (https://tinlehoang.info.vn/tools)`,
+			`Generated via Tin Le Hoang's SEO & GEO Readiness Toolkit (https://tinlehoang.info.vn/tools)`,
 		].join("\n");
 	}
 
@@ -986,7 +986,7 @@ const toolkitSchema = {
 			``,
 			`- [About & Entity Profile](${origin}/about): Canonical background, credentials, and disambiguation facts.`,
 			`- [Services & Solutions](${origin}/services): Core offerings, deliverables, and engagement models.`,
-			`- [Case Studies & Proof](${origin}/projects): Verified client outcomes and benchmark metrics.`,
+			`- [Projects & Proof](${origin}/projects): Verified client outcomes and benchmark metrics.`,
 			`- [Research & Articles](${origin}/posts): In-depth playbooks, methodology, and industry analysis.`,
 			`- [Contact & Inquiry](${origin}/contact): Direct consultation and partnership channels.`,
 			``,
@@ -1078,7 +1078,7 @@ const toolkitSchema = {
 
 	genLoadSampleBtn?.addEventListener("click", () => {
 		if (genEntityType) genEntityType.value = "Person";
-		if (genEntityName) genEntityName.value = "Le Hoang Tin";
+		if (genEntityName) genEntityName.value = "Tin Le Hoang";
 		if (genWebsiteUrl) genWebsiteUrl.value = "https://tinlehoang.info.vn";
 		if (genPositioning) {
 			genPositioning.value =

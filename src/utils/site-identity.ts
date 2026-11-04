@@ -12,15 +12,23 @@ export interface BlogSiteIdentitySettings {
 	favicon?: MediaReference;
 }
 
-const DEFAULT_SITE_TITLE = "Le Hoang Tin";
-const DEFAULT_SITE_TAGLINE = "Senior SEO & GEO Specialist · Ho Chi Minh City";
+const DEFAULT_SITE_TITLE = "Tin Le Hoang";
+const DEFAULT_SITE_TAGLINE = "Senior SEO & GEO Specialist";
 
-const LEGACY_TEMPLATE_TITLES = new Set(["My Blog", "EmDash", "EmDash Blog"]);
+const LEGACY_TEMPLATE_TITLES = new Set([
+	"My Blog",
+	"EmDash",
+	"EmDash Blog",
+	"TLH",
+	"Le Hoang Tin",
+]);
 const LEGACY_TEMPLATE_TAGLINES = new Set([
 	"Thoughts, stories, and ideas.",
 	"Thoughts on building for the web",
 	"Thoughts on building for the web.",
 	"SEO Specialist from Ho Chi Minh City.",
+	"Senior SEO & GEO Specialist from Ho Chi Minh City.",
+	"Senior SEO & GEO Specialist · Ho Chi Minh City",
 ]);
 
 export function resolveBlogSiteIdentity(settings?: BlogSiteIdentitySettings) {

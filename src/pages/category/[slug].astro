@@ -33,11 +33,16 @@ const filteredPosts = posts.map((post) => ({
 	post,
 	tags: tagsByEntry.get(post.data.id) ?? [],
 }));
+
+const displayTermLabel =
+	term.slug === "case-study" || term.label.toLowerCase() === "case study"
+		? "Projects"
+		: term.label;
 ---
 
 <Base
-	title={`${term.label} — Category Archive`}
-	description={`Published essays and case studies in ${term.label} by Le Hoang Tin — Senior SEO & GEO Specialist.`}
+	title={`${displayTermLabel} — Category Archive`}
+	description={`Published essays and field notes in ${displayTermLabel} by Tin Le Hoang — Senior SEO & GEO Specialist.`}
 >
 	<div class="taxonomy-page">
 		<header class="archive-header">
@@ -52,7 +57,7 @@ const filteredPosts = posts.map((post) => ({
 
 			<span class="editorial-kicker">TOPIC TAXONOMY · CATEGORY ARCHIVE</span>
 			<div class="title-row">
-				<h1 class="archive-title">{term.label}</h1>
+				<h1 class="archive-title">{displayTermLabel}</h1>
 				<span class="essay-count-badge">
 					{filteredPosts.length}{" "}
 					{filteredPosts.length === 1 ? "essay" : "essays"}
@@ -60,7 +65,7 @@ const filteredPosts = posts.map((post) => ({
 			</div>
 			<p class="archive-lead">
 				Curated essays, field notes, and technical breakdowns filed under{" "}
-				<strong>{term.label}</strong>.
+				<strong>{displayTermLabel}</strong>.
 			</p>
 		</header>
 
@@ -68,7 +73,7 @@ const filteredPosts = posts.map((post) => ({
 			<div class="section-index-header">
 				<span class="section-index-badge">§ I</span>
 				<h2 class="section-index-title" id="category-entries-heading">
-					Published Entries · {term.label}
+					Published Entries · {displayTermLabel}
 				</h2>
 				<span class="section-index-rule" aria-hidden="true"></span>
 				<a href="/search" class="section-index-link">

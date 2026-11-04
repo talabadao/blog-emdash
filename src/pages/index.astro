@@ -5,7 +5,9 @@ import {
 	getSiteSettings,
 } from "emdash";
 import Base from "../layouts/Base.astro";
+import NewsletterBox from "../components/NewsletterBox.astro";
 import { getReadingTime } from "../utils/reading-time";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const [{ entries: posts, cacheHint }, settings] = await Promise.all([
 	getEmDashCollection("posts", {
@@ -16,6 +18,8 @@ const [{ entries: posts, cacheHint }, settings] = await Promise.all([
 ]);
 
 Astro.cache.set(cacheHint);
+
+const { siteTitle } = resolveBlogSiteIdentity(settings);
 
 // Batch-fetch categories using database ULID (post.data.id)
 const postIds = posts.map((p) => p.data.id);
@@ -47,19 +51,23 @@ function formatIssueNumber(
 
 const proofStats = [
 	{
-		value: "Nearly 3 Yrs",
-		label: "Leading SEO projects at GTV SEO (Nov 2022 – Apr 2025)",
-	},
-	{
-		value: "#1 AI Cited",
-		label: 'Top 1 on ChatGPT, Grok & Claude for "seo agency hcm" & "công ty seo hcm"',
-	},
-	{
 		value: "300K+",
+		tally: 5,
 		label: "Monthly GSC clicks (826K+ total clicks) scaled for Vinamilk",
 	},
 	{
+		value: "#1 AI Cited",
+		tally: 5,
+		label: 'Top 1 on ChatGPT, Claude & Grok for "seo agency hcm" & "công ty seo hcm"',
+	},
+	{
+		value: "+409%",
+		tally: 4,
+		label: "Global Shopify organic sales growth & Top 10 US/AU rankings",
+	},
+	{
 		value: "100%–120%",
+		tally: 5,
 		label: "SEO KPI delivery across 6 flagship multi-market campaigns",
 	},
 ];
@@ -71,15 +79,15 @@ const marqueeBrands = [
 		sub: "gtvseo.com · B2B SEO Agency",
 		metric: "#1 ChatGPT / Grok / Claude",
 		logo: "/logos/gtv-seo.png",
-		href: "#cases",
+		href: "#projects",
 	},
 	{
 		id: "vinamilk",
 		name: "Vinamilk",
-		sub: "vinamilk.com.vn · Enterprise FMCG",
+		sub: "vinamilk.com.vn · Nutrition & FMCG",
 		metric: "300K Clicks/Mo (GSC)",
 		logo: "/logos/vinamilk.png",
-		href: "#cases",
+		href: "#projects",
 	},
 	{
 		id: "indochina",
@@ -87,7 +95,7 @@ const marqueeBrands = [
 		sub: "Global E-Commerce · US, SG, IT, AU",
 		metric: "+409% Sales · 100% KPI",
 		logo: "/logos/indochinalight.png",
-		href: "#cases",
+		href: "#projects",
 	},
 	{
 		id: "repair",
@@ -95,15 +103,15 @@ const marqueeBrands = [
 		sub: "repaircentrevic.com.au · Australia",
 		metric: "Top 3–5 in 2 Weeks",
 		logo: "/logos/repair-centre-vic.png",
-		href: "#cases",
+		href: "#projects",
 	},
 	{
 		id: "shadow",
 		name: "Shadow Vietnam",
-		sub: "shadow.vn · Flashlight E-Commerce",
+		sub: "shadow.vn · Retail E-Commerce",
 		metric: "+25% MoM Revenue",
 		logo: "/logos/shadow-vn.png",
-		href: "#cases",
+		href: "#projects",
 	},
 	{
 		id: "eurotravel",
@@ -111,365 +119,252 @@ const marqueeBrands = [
 		sub: "eurotravel.com.vn · European Travel",
 		metric: "100K Traffic · 120% KPI",
 		logo: "/logos/eurotravel.png",
-		href: "#cases",
+		href: "#projects",
 	},
 ];
 
-const gtvProgression = [
-	{
-		role: "Search Engine Optimization Specialist",
-		period: "Apr 2023 – Apr 2025",
-		badge: "Lead & Primary Implementer / Advisor",
-		detail:
-			"Led end-to-end SEO & GEO execution for IndochinaLight, Repair Centre VIC, GTV SEO, and Vinamilk.",
-	},
-	{
-		role: "Search Engine Optimization Executive",
-		period: "Apr 2023 – Nov 2023 · 8 mos",
-		badge: "Lead & Primary Implementer",
-		detail:
-			"Executed quarterly technical audits and on-page CRO for Shadow Vietnam, boosting revenue +25% MoM.",
-	},
-	{
-		role: "SEO Trainee",
-		period: "Nov 2022 – May 2023 · 7 mos",
-		badge: "Lead & Primary Implementer",
-		detail:
-			"Planned and executed GTV's SEO process for EuroTravel, reaching 100,000 monthly traffic and 120% KPI.",
-	},
-];
-
-const cvSkills = [
-	"Proficient in ChatGPT, Claude & Perplexity APIs to analyze, outline, and write SEO-standard content optimized for AI Search",
-	"Proficient in Google Search Console & Screaming Frog to audit technical websites",
-	"Proficient in SEMrush & Ahrefs to research keywords and analyze SEO competitors",
-	"Familiar with Google Analytics 4 & Google Tag Manager to attach conversion tracking",
-	"SEO Project Management: Manage & operate SEO projects to achieve KPI and on schedule",
-];
-
-const cvAchievements = [
-	{
-		kicker: "COMPETITION AWARD",
-		title: "3rd Prize — AI Application for SEO",
-		desc: "Awarded in the internal AI Application for SEO competition organized by GTV SEO.",
-	},
-	{
-		kicker: "TRAINING & CURRICULUM",
-		title: "Author of Documents & E-Books",
-		desc: "Authored official documents and e-books for GTV SEO courses and internal training materials.",
-	},
-	{
-		kicker: "NEW BUSINESS STRATEGY",
-		title: "Planner for 10+ Winning Projects",
-		desc: "Planned 10+ SEO proposals helping GTV SEO bid and win new clients successfully (Local & Global).",
-	},
-];
-
-const flagshipCases = [
+const highlightedProjects = [
 	{
 		number: "01",
+		industry: "E-Commerce · Global",
 		name: "IndochinaLight",
-		subtitle: "Global Dropshipping E-Commerce Project",
-		timeline: "Nov 2024 – Apr 2025 · 6 mos",
-		market: "Global (US, SG, IT, AU)",
-		role: "Lead & Primary Implementer (SEO Specialist)",
+		domain: "US, Singapore, Italy & Australia",
 		logo: "/logos/indochinalight.png",
-		metrics: [
-			{ value: "100%", label: "KPIs in 3–5 Mos" },
+		kpis: [
+			{ value: "+409%", label: "$7,504.98 Organic Sales" },
 			{ value: "Top 10", label: '"rattan pendant light"' },
-			{ value: "+409%", label: "$7,504.98 Sales (19 Orders)" },
 		],
-		task: "Analyzed the Website (Entity, Technical, Content) & market overview; developed an overall SEO strategy for a new-domain dropshipping e-commerce store.",
-		result:
-			'Achieved 100% SEO KPIs in the first 3–5 months, main keyword "rattan pendant light" ranked in Top 10, and achieved an average of 2–3+ organic orders/month ($7,504.98 total sales +409%, 19 orders +280%, 6,310 sessions +23%, +176% conversion rate).',
+		summary:
+			"Built entity, technical, and collection architecture from scratch for a new global lighting store — hitting 100% SEO KPIs in 3–5 months and 19 organic orders (+280%).",
 		proofImg: "/proof/furniture-shopify-conversions.png",
-		proofAlt: "IndochinaLight Shopify organic sales and conversion chart",
-		href: "/portfolio#slide-indochinalight",
-		cta: "Inspect proof slide →",
+		proofAlt: "IndochinaLight Shopify organic conversion growth chart",
+		href: "/projects#project-indochinalight",
+		cta: "View project proof →",
 	},
 	{
 		number: "02",
-		name: "Repair Centre VIC",
-		subtitle: "Electronic Equipment Service Project (repaircentrevic.com.au)",
-		timeline: "Feb 2025 · 1 mo",
-		market: "Australia",
-		role: "Advisor & Implementer Achieving Project-End KPIs (SEO Specialist)",
-		logo: "/logos/repair-centre-vic.png",
-		metrics: [
-			{ value: "Top 3–5", label: "AU Rankings in 2 Wks" },
-			{ value: "85%", label: "Overall KPI in 2 Wks" },
-			{ value: "75%", label: "TOP 10 KPI (from 55%)" },
+		industry: "Healthcare & Nutrition",
+		name: "Vinamilk",
+		domain: "vinamilk.com.vn · Enterprise FMCG",
+		logo: "/logos/vinamilk.png",
+		kpis: [
+			{ value: "300K/mo", label: "GSC Clicks (826K+ Total)" },
+			{ value: "100%", label: "SEO KPIs in 5 Months" },
 		],
-		task: "Audited Website, identified Keyword Cannibalization and Duplicate Content. Strategized optimization for final project month to hit KPIs.",
-		result:
-			'Achieved Top 3–5 rankings for "iPhone ... screen repair", "Samsung ... screen repair" in the Australian market within 2 weeks. Achieved 75% TOP 10 KPI (from 55%), 30% TOP 5 KPI (from 15%), 10% TOP 3 KPI (from 5%), and 85% overall KPI after 2 weeks of Content & Onsite Audit.',
-		proofImg: null,
-		href: "/posts/top-3-rankings-in-two-weeks",
-		cta: "Read case study →",
+		summary:
+			"Led technical audit, topical map architecture, and on-page hubs — scaling to 320,000 monthly visits, 15.9M GSC impressions, and Top 1–3 rankings across nutrition clusters.",
+		proofImg: "/proof/vinamilk-gsc-826k-clicks.png",
+		proofAlt: "Vinamilk Google Search Console 826K clicks chart",
+		href: "/posts/scaling-vinamilk-to-300k-monthly-organic-clicks",
+		cta: "Read breakdown →",
 	},
 	{
 		number: "03",
-		name: "GTV SEO Project",
-		subtitle: "Vietnam B2B SEO Agency (gtvseo.com)",
-		timeline: "Apr 2023 – Dec 2024 · 1 yr 9 mos",
-		market: "Vietnam · B2B",
-		role: "Lead & Primary Implementer (SEO Specialist)",
+		industry: "B2B & AI Search",
+		name: "GTV SEO",
+		domain: "gtvseo.com · B2B SEO Agency",
 		logo: "/logos/gtv-seo.png",
-		metrics: [
-			{ value: "Top 1", label: "ChatGPT / Grok / Claude" },
-			{ value: "Top 1–3", label: '"báo giá seo", "khóa học seo"' },
-			{ value: "40/mo", label: "AI Quality Articles" },
+		kpis: [
+			{ value: "#1 Cited", label: "ChatGPT, Claude & Grok" },
+			{ value: "Top 1–3", label: "Commercial SEO SERPs" },
 		],
-		task: "Executed tasks per plan (Schema, Content Audit, balanced Internal Linking, Crawl optimization, Cloud Stack, Guest Posts, PR articles, User Traffic, etc.). Applied AI to write and publish 40 quality articles/month for the website.",
-		result:
-			'Achieved Top 1 recommendation for "seo agency hcm" & "công ty seo hcm" on AI search engines (ChatGPT, Grok, Claude). Achieved stable Top 1–3 rankings for "báo giá seo", "khóa học seo", "seo agency", "thiết kế website chuẩn seo". Maintained stable Top 5–7 rankings for "dịch vụ seo hcm", "đào tạo seo" in 6 months using White Hat SEO methods in a Black Hat-dominated industry.',
+		summary:
+			'Engineered entity schema, internal link graphs, and a 40-article/month AI editorial workflow — earning #1 AI recommendations for "seo agency hcm" & "công ty seo hcm".',
 		proofImg: null,
+		proofStamp: "100% WHITE HAT · AI ENTITY CITATION",
 		href: "/posts/geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok",
 		cta: "Read GEO playbook →",
 	},
 	{
 		number: "04",
-		name: "Vinamilk",
-		subtitle: "Nutrition E-Commerce Project (vinamilk.com.vn)",
-		timeline: "Nov 2023 – Mar 2024 · 5 mos",
-		market: "Vietnam · FMCG",
-		role: "Lead & Primary Implementer (SEO Specialist)",
-		logo: "/logos/vinamilk.png",
-		metrics: [
-			{ value: "300K/mo", label: "GSC Clicks (826K+ Total)" },
-			{ value: "320K/mo", label: "Monthly Traffic" },
-			{ value: "100%", label: "SEO KPIs After 5 Mos" },
+		industry: "Local Services · AU",
+		name: "Repair Centre VIC",
+		domain: "repaircentrevic.com.au · Australia",
+		logo: "/logos/repair-centre-vic.png",
+		kpis: [
+			{ value: "Top 3–5", label: "AU Rankings in 2 Weeks" },
+			{ value: "85%", label: "Overall KPI Achieved" },
 		],
-		task: "Executed tasks (Technical Audit, UI-UX optimization, Keyword grouping, Topical Map, Content Outlines, Onpage Checklist).",
-		result:
-			"Reached 300,000 clicks/month (GSC) and 320,000 monthly traffic (826,000+ total clicks & 15.9M impressions in GSC), hitting 100% of SEO KPIs after 5 months. Achieved Top 1–3 rankings for mom & baby nutrition, baby cereal, baby milk, and recipes.",
-		proofImg: "/proof/vinamilk-gsc-826k-clicks.png",
-		proofAlt: "Vinamilk GSC 826,000+ clicks proof chart",
-		href: "/posts/scaling-vinamilk-to-300k-monthly-organic-clicks",
-		cta: "Read case study →",
+		summary:
+			"Resolved severe keyword cannibalization and duplicate URLs across Australian repair landing pages — jumping from 55% to 75% Top 10 KPI within 14 days.",
+		proofImg: null,
+		proofStamp: "14-DAY CANNIBALIZATION TURNAROUND",
+		href: "/posts/top-3-rankings-in-two-weeks",
+		cta: "Read turnaround note →",
 	},
 	{
 		number: "05",
+		industry: "E-Commerce · Retail",
 		name: "Shadow Vietnam",
-		subtitle: "Flashlight E-Commerce Project (shadow.vn)",
-		timeline: "Apr 2023 – Nov 2023 · 8 mos",
-		market: "Vietnam · Retail & B2G",
-		role: "Lead & Primary Implementer (SEO Executive)",
+		domain: "shadow.vn · Tactical Lighting",
 		logo: "/logos/shadow-vn.png",
-		metrics: [
-			{ value: "+25% MoM", label: "Revenue (+26.81%)" },
-			{ value: "100%", label: "SEO KPI Delivered" },
-			{ value: "+25% YoY", label: "Q4 Revenue + Military Contract" },
+		kpis: [
+			{ value: "+26.8%", label: "Verified MoM Revenue" },
+			{ value: "+25% YoY", label: "Q4 Sales + B2G Contract" },
 		],
-		task: "Audited website quarterly, optimized Product Page Views and Time Onsite, boosting website revenue by 25% month-over-month (+26.81% verified revenue growth to 225,246,800 VND & 57,311 users / 71,291 sessions).",
-		result:
-			'Achieved 100% SEO KPI, maintained traffic and TOP rankings ("địa điểm cắm trại", "đèn pin cắm trại", "đèn pin siêu sáng"). Q4/2023 revenue increased 25% YoY, secured a flashlight supply contract with the military, and renewed the SEO contract with GTV.',
+		summary:
+			"Combined quarterly technical audits with money-page UX & CRO — lifting revenue +25% MoM (71,291 sessions) and helping secure a military flashlight supply contract.",
 		proofImg: "/proof/flashlight-revenue-growth.png",
-		proofAlt: "Shadow Vietnam GA4 revenue growth chart",
-		href: "/portfolio#slide-shadow-vietnam",
-		cta: "Inspect proof slide →",
+		proofAlt: "Shadow Vietnam GA4 organic revenue growth chart",
+		href: "/projects#project-shadow-vietnam",
+		cta: "View project proof →",
 	},
 	{
 		number: "06",
+		industry: "Hospitality & Travel",
 		name: "EuroTravel",
-		subtitle: "European Travel Project (eurotravel.com.vn)",
-		timeline: "Nov 2022 – May 2023 · 7 mos",
-		market: "Vietnam · Tourism",
-		role: "Lead & Primary Implementer (SEO Trainee)",
+		domain: "eurotravel.com.vn · Luxury Tours",
 		logo: "/logos/eurotravel.png",
-		metrics: [
-			{ value: "100K/mo", label: "Monthly Traffic (102.5K Peak)" },
-			{ value: "80K/mo", label: "GSC Clicks (20K Guides)" },
+		kpis: [
+			{ value: "102.5K", label: "Peak Monthly Traffic" },
 			{ value: "120%", label: "TOP KPI in 6 Months" },
 		],
-		task: "Planned and executed tasks per GTV's SEO process, achieving 100,000 monthly traffic (102,544 peak organic traffic in Semrush) and 120% TOP KPI targets in 6 months.",
-		result:
-			"Reached 80,000 clicks/month (GSC), including 20,000 from travel guides across Europe, Australia, and New Zealand. Ranked Top 1 for European tours by country, luxury European travel, and Tet Europe tours; Top 3 by travel route.",
+		summary:
+			"Scaled organic search to 80,000 GSC clicks/month (including 20K from Europe/AU/NZ guides), capturing Top 1 rankings for luxury and country-specific European tour terms.",
 		proofImg: "/proof/eurotravel-semrush-traffic.png",
 		proofAlt: "EuroTravel Semrush 102,544 organic traffic chart",
-		href: "/portfolio#slide-eurotravel",
-		cta: "Inspect proof slide →",
+		href: "/projects#project-eurotravel",
+		cta: "View project proof →",
 	},
 ];
 
-const servicesList = [
+const focusPillars = [
 	{
 		index: "01",
-		kicker: "ChatGPT, Claude, Grok & Perplexity",
-		title: "Generative Engine Optimization (GEO) & AI Search Citation",
+		kicker: "Crawl, Indexation & Rendering",
+		title: "Technical SEO Architecture",
 		description:
-			"Entity salience engineering, Organization/Person/FAQPage JSON-LD schema graphs, /llms.txt architecture, and brand co-occurrence signals that get your business recommended #1 by AI assistants.",
-		deliverables: "Entity Schema · /llms.txt · AI Prompt Citation Audits",
+			"Auditing crawl budget waste, index bloat, keyword cannibalization, and internal link equity so Googlebot and AI retrieval crawlers parse clean site hierarchies.",
+		deliverables: "GSC & Log Diagnostics · Cannibalization Fixes · Schema Graphs",
 	},
 	{
 		index: "02",
-		kicker: "GSC & Screaming Frog Diagnostics",
-		title: "Technical SEO Audits & Site Architecture",
+		kicker: "ChatGPT, Claude, Perplexity & Grok",
+		title: "AI Search R&D & GEO",
 		description:
-			"Comprehensive technical audits to eliminate crawl waste, duplicate content, indexation bloat, and rendering bottlenecks while structuring clean internal linking and crawl hierarchies.",
-		deliverables: "Technical Audit · Crawl Optimization · Internal Linking Matrix",
+			"Researching how generative engines retrieve, ground, and cite entities — structuring /llms.txt endpoints, JSON-LD knowledge graphs, and high-salience brand signals.",
+		deliverables: "Entity Salience · /llms.txt · LLM Citation Experiments",
 	},
 	{
 		index: "03",
-		kicker: "SEMrush, Ahrefs & LLM Workflows",
-		title: "Topical Maps, Content Outlines & AI Content Workflows",
+		kicker: "Automation, Claude Skills & Vibe Coding",
+		title: "Agentic SEO & Custom Tooling",
 		description:
-			"Full-funnel keyword grouping, semantic Topical Maps, E-E-A-T Content Outlines, Onpage Checklists, and ChatGPT/Claude/Perplexity API workflows capable of scaling 40+ quality articles/month.",
-		deliverables: "Topical Maps · Content Outlines · AI Editorial SOPs",
+			"Building custom AI workflows, Claude Skills, and lightweight web tools that automate technical diagnostics, semantic brief generation, and structured entity validation.",
+		deliverables: "Claude Skills · LLM API Pipelines · Free Web Utilities",
 	},
 	{
 		index: "04",
-		kicker: "US, Singapore, Italy, Australia & VN",
-		title: "E-Commerce & Global Dropshipping SEO",
+		kicker: "Topical Authority & Commercial Intent",
+		title: "Semantic Content & Revenue CRO",
 		description:
-			"Zero-to-one entity, technical, and collection/product SEO strategies for Shopify and enterprise e-commerce stores — driving high-intent organic orders and sustainable revenue growth.",
-		deliverables: "Collection & Product SEO · Merchant Schema · Global SERP Strategy",
-	},
-	{
-		index: "05",
-		kicker: "Rapid 2-Week Ranking Recovery",
-		title: "Local SEO & Cannibalization Turnarounds",
-		description:
-			"Pinpointing keyword cannibalization and duplicate service URLs, consolidating authority, and aligning local landing pages to unlock Top 3–5 rankings in competitive local markets.",
-		deliverables: "Cannibalization Cleanup · Onpage Audit · LocalBusiness Schema",
-	},
-	{
-		index: "06",
-		kicker: "GA4, GTM & KPI Governance",
-		title: "GA4 Conversion Rate Optimization (CRO) & Project Management",
-		description:
-			"Attaching GA4 & Google Tag Manager conversion tracking, optimizing Product Page Views and Time Onsite, and managing end-to-end SEO roadmaps to hit 100%–120% KPIs on schedule.",
-		deliverables: "GA4 & GTM Tracking · Money-Page CRO · End-to-End KPI Management",
+			"Mapping full-funnel topical clusters, E-E-A-T editorial systems, and GA4/GTM conversion tracking so organic rankings translate into measurable orders and pipeline.",
+		deliverables: "Topical Maps · Editorial SOPs · GA4 Revenue Attribution",
 	},
 ];
 
-const engagementTiers = [
+const seoPhilosophyNotes = [
 	{
-		tier: "Tier 01 · Technical & GEO Audit",
-		timeline: "2–3 Weeks Delivery",
-		blurb:
-			"Complete technical crawl (Screaming Frog & GSC), keyword cannibalization & duplicate content audit, AI search citation benchmark, and prioritized 90-day roadmap.",
-		features: [
-			"Entity, Technical & Content audit across your domain",
-			"Keyword Cannibalization & Duplicate Content resolution plan",
-			"ChatGPT, Claude, Perplexity & Grok citation benchmark",
-			"Prioritized Onpage Checklist & Schema implementation blueprint",
-		],
-		serviceValue: "Tier 01 · Technical & GEO Audit",
-		featured: false,
+		code: "NOTE 01 · OUTCOMES",
+		title: "Revenue Over Vanity Traffic",
+		body: "Ten thousand zero-intent sessions lose to fifty commercial clicks that close orders. Every technical fix and content cluster must tie back to pipeline or sales.",
+		colorClass: "ll-sticky-yellow",
+		tilt: "-1.3deg",
 	},
 	{
-		tier: "Tier 02 · Monthly SEO & GEO Growth Retainer (Recommended)",
-		timeline: "3–6+ Months Partnership",
-		badge: "Recommended",
-		blurb:
-			"End-to-end SEO & GEO project leadership: Topical Maps, AI-assisted content production, internal linking, off-page authority, and GA4 CRO to achieve 100%+ KPIs.",
-		features: [
-			"Full Topical Map, Keyword Grouping & E-E-A-T Content Outlines",
-			"AI-assisted SEO-standard content workflows & Onpage QA",
-			"Schema, balanced Internal Linking, Cloud Stack & PR execution",
-			"GA4/GTM conversion tracking, CRO & monthly KPI reporting",
-		],
-		serviceValue: "Tier 02 · Monthly SEO & GEO Growth Retainer",
-		featured: true,
+		code: "NOTE 02 · SEMANTICS",
+		title: "Entities Beat Isolated Keywords",
+		body: "Modern search engines and LLMs reason over entities, attributes, and relationships — not keyword stuffing. Build unmistakable topical depth and structured proof.",
+		colorClass: "ll-sticky-green",
+		tilt: "1.1deg",
 	},
 	{
-		tier: "Tier 03 · High-Velocity Turnaround Sprint",
-		timeline: "2–6 Weeks Fixed Sprint",
-		blurb:
-			"Focused diagnostic and execution sprint modeled after our 2-week Australian turnaround — built to resolve ranking bottlenecks and hit project-end KPIs fast.",
-		features: [
-			"Rapid Content & Onsite Audit for stalled commercial pages",
-			"URL consolidation, 301 redirects & canonical cleanup",
-			"New-domain launch architecture or international market entry",
-			"Direct execution handoff with your dev & content team",
-		],
-		serviceValue: "Tier 03 · High-Velocity Turnaround Sprint",
-		featured: false,
+		code: "NOTE 03 · AI SEARCH",
+		title: "LLMs Cite Proof, Not Fluff",
+		body: "Generative engines reward primary metrics, clear entity disambiguation, and machine-readable context (/llms.txt + JSON-LD) — never generic AI-generated filler.",
+		colorClass: "ll-sticky-orange",
+		tilt: "-0.9deg",
+	},
+	{
+		code: "NOTE 04 · R&D CRAFT",
+		title: "Ship Tools & Test Firsthand",
+		body: "Theory goes stale fast. Build custom scripts, ship real sites, test retrieval behavior across Google and AI assistants firsthand, and publish the field notes.",
+		colorClass: "ll-sticky-blue",
+		tilt: "1.4deg",
 	},
 ];
 
-const faqs = [
+const toolsPreview = [
 	{
-		q: "What industries and markets have you delivered verified SEO & GEO results in?",
-		a: "During nearly 3 years at GTV SEO (Nov 2022 – Apr 2025), I served as Lead & Primary Implementer and Advisor across 6 flagship campaigns spanning Global Dropshipping E-Commerce in the US, Singapore, Italy, and Australia (IndochinaLight), Australian Electronic Equipment Repair (Repair Centre VIC), Vietnam B2B SEO Agency (GTV SEO), Enterprise FMCG Nutrition (Vinamilk), Tactical Flashlight E-Commerce (Shadow Vietnam), and European Travel (EuroTravel).",
+		status: "LIVE WEB TOOL",
+		isLive: true,
+		title: "15-Point SEO & AI Search Readiness Scorecard",
+		desc: "Interactive browser diagnostic scoring your Technical SEO, Entity Schema, Content E-E-A-T, and GEO citation readiness with prioritized action items.",
+		href: "/tools#scorecard-section",
+		cta: "Run Scorecard →",
 	},
 	{
-		q: "How did you rank GTV SEO #1 on ChatGPT, Grok, and Claude while holding Top 1–3 on Google?",
-		a: "On gtvseo.com (Apr 2023 – Dec 2024), we combined comprehensive Schema markup, Content Audits, balanced Internal Linking, Crawl optimization, Cloud Stack, Guest Posts, PR articles, and User Traffic with an AI-assisted editorial workflow publishing 40 high-quality SEO-standard articles per month. This 100% White Hat approach secured Top 1 AI recommendations for 'seo agency hcm' and 'công ty seo hcm' and stable Top 1–3 Google rankings for 'báo giá seo', 'khóa học seo', 'seo agency', and 'thiết kế website chuẩn seo'.",
+		status: "LIVE WEB TOOL",
+		isLive: true,
+		title: "Instant /llms.txt & Entity JSON-LD Generator",
+		desc: "Generate clean, standards-aligned /llms.txt markdown files and Organization/Person JSON-LD schema markup for AI crawlers in under 30 seconds.",
+		href: "/tools#generator-section",
+		cta: "Open Generator →",
 	},
 	{
-		q: "How fast can a technical & content turnaround impact rankings?",
-		a: "It depends on existing domain authority and technical debt. For Repair Centre VIC (repaircentrevic.com.au) in February 2025, auditing and fixing Keyword Cannibalization and Duplicate Content propelled 'iPhone ... screen repair' and 'Samsung ... screen repair' into Google Australia's Top 3–5 within 2 weeks — lifting TOP 10 KPI from 55% to 75% and hitting 85% overall project KPI. For new domains like IndochinaLight, we achieved 100% of SEO KPIs and recurring organic orders within the first 3–5 months.",
+		status: "GITHUB R&D · IN PROGRESS",
+		isLive: false,
+		title: "Claude Agentic SEO & GEO Audit Skill",
+		desc: "Open-source skill pack for Claude Code & AI agents to automate technical SEO checks, cannibalization detection, and entity salience audits.",
+		href: "/tools",
+		cta: "Explore Tools Lab →",
 	},
 	{
-		q: "How do you use ChatGPT, Claude, and Perplexity APIs in your SEO workflow?",
-		a: "I use ChatGPT, Claude, and Perplexity APIs to analyze user search intent, extract competitor entity coverage, structure semantic Content Outlines, and accelerate SEO-standard content production without sacrificing factual depth or E-E-A-T. This workflow earned 3rd Prize in GTV SEO's internal AI Application for SEO competition and enabled publishing 40 quality articles/month.",
-	},
-	{
-		q: "How do you connect SEO traffic to actual business revenue and conversions?",
-		a: "Trained in International Business at the University of Economics Ho Chi Minh City (UEH, GPA 3.27/4.0), I align every Topical Map with commercial buyer intent and track results via Google Analytics 4 (GA4) and Google Tag Manager (GTM). For Shadow Vietnam, optimizing Product Page Views and Time Onsite boosted website revenue by 25%+ month-over-month (+26.81% verified growth) and helped secure a military flashlight supply contract.",
-	},
-	{
-		q: "Are you available for SEO/GEO consulting retainers as well as Senior SEO & GEO Specialist roles?",
-		a: "Yes. You can review my 10-slide Visual Strategy Portfolio at /portfolio and reach out via the Get in Touch form below, email (tinledoihoa@gmail.com), or Phone/Zalo (0357.669.476) for consulting audits, monthly retainers, or senior in-house/agency leadership roles.",
+		status: "R&D PROTOTYPE · BUILDING",
+		isLive: false,
+		title: "AI Visibility & Brand Mention Tracker",
+		desc: "Lightweight R&D utility to benchmark how ChatGPT, Claude, Perplexity, and Grok recommend and cite brands across commercial prompt sets.",
+		href: "/tools",
+		cta: "Explore Tools Lab →",
 	},
 ];
-
-const homeFaqJsonLd = {
-	"@context": "https://schema.org",
-	"@type": "FAQPage",
-	mainEntity: faqs.map((item) => ({
-		"@type": "Question",
-		name: item.q,
-		acceptedAnswer: {
-			"@type": "Answer",
-			text: item.a,
-		},
-	})),
-};
 ---
 
 <Base
-	title={settings.title ?? "Le Hoang Tin — Senior SEO & GEO Specialist"}
-	description="Le Hoang Tin — Senior SEO & GEO Specialist in Ho Chi Minh City, Vietnam. Nearly 3 years leading SEO projects at GTV SEO (Vinamilk, IndochinaLight, Repair Centre VIC, GTV SEO, Shadow Vietnam, EuroTravel). UEH International Business (GPA 3.27/4.0)."
-	jsonLd={homeFaqJsonLd}
+	title={`${siteTitle} — Senior SEO & GEO Specialist`}
+	description="Tin Le Hoang — Senior SEO & GEO Specialist focusing on Technical SEO, AI Search R&D (GEO), and Agentic SEO. Executed campaigns across Vinamilk, IndochinaLight, GTV SEO, Repair Centre VIC, Shadow Vietnam, and EuroTravel."
 >
 	<div class="home">
 		<!-- ── 1. Hero Section ── -->
 		<section class="hero">
 			<div class="hero-masthead">
-				<span class="vol-badge">VOL. I — 2026 · HO CHI MINH CITY, VN</span>
+				<span class="vol-badge">VOL. I — 2026 · FIELD NOTES &amp; R&amp;D</span>
 				<span class="masthead-rule" aria-hidden="true"></span>
-				<span class="city-label">UEH INTERNATIONAL BUSINESS · GPA 3.27/4.0</span>
+				<span class="city-label">TECHNICAL SEO · AI SEARCH R&amp;D · AGENTIC SEO</span>
 			</div>
 
 			<div class="hero-inner">
 				<div class="hero-text">
 					<span class="editorial-kicker">SENIOR SEO &amp; GEO SPECIALIST</span>
 
-					<h1 class="hero-name">Le Hoang Tin</h1>
+					<h1 class="hero-name">Tin Le Hoang</h1>
 
 					<p class="hero-positioning">
-						Data-driven SEO &amp; Generative Engine Optimization (GEO) strategies that rank brands{" "}
+						I engineer{" "}
 						<span class="ll-marker-underline">
-							Top 1–3 on Google
+							Technical SEO systems
 							<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
 								<path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" />
 							</svg>
-						</span>, win <mark>#1 citations on ChatGPT, Claude &amp; Grok</mark>, and convert organic traffic into measurable revenue.
-					</p>
-
-					<p class="hero-bio">
-						Nearly 3 years of hands-on experience leading SEO projects at <strong>GTV SEO</strong> across healthcare/nutrition, e-commerce, tourism, B2B agency, and local services — from Vietnamese businesses (<strong>Vinamilk</strong>, <strong>EuroTravel</strong>, <strong>Shadow Vietnam</strong>, <strong>GTV SEO</strong>) to international markets in the US, Singapore, Italy, and Australia (<strong>IndochinaLight</strong>, <strong>Repair Centre VIC</strong>).
+						</span>, run <mark>AI Search (GEO) R&amp;D</mark>, and build agentic workflows that rank brands Top 1–3 on Google, earn #1 citations on ChatGPT, Claude &amp; Grok, and compound organic revenue.
 					</p>
 
 					<div class="hero-ctas">
 						<a href="#get-in-touch" class="btn-primary">
 							Get in Touch →
 						</a>
-						<a href="/portfolio" class="btn-secondary">
-							Visual Portfolio Deck →
+						<a href="/projects" class="btn-secondary">
+							Explore Projects →
 						</a>
 					</div>
 
@@ -477,7 +372,7 @@ const homeFaqJsonLd = {
 						featuredPost && (
 							<div class="hero-latest-row">
 								<a href={`/posts/${featuredPost.id}`} class="hero-latest-link">
-									<span class="hero-latest-prefix">Latest essay:</span>
+									<span class="hero-latest-prefix">Latest field note:</span>
 									<span class="hero-latest-title">{featuredPost.data.title} →</span>
 								</a>
 							</div>
@@ -490,7 +385,7 @@ const homeFaqJsonLd = {
 						<div class="portrait-frame">
 							<img
 								src="/tin_le_hoang.jpg"
-								alt="Le Hoang Tin — Senior SEO & GEO Specialist in Ho Chi Minh City"
+								alt="Tin Le Hoang — Senior SEO & GEO Specialist"
 								class="portrait-img"
 								width="240"
 								height="260"
@@ -498,10 +393,10 @@ const homeFaqJsonLd = {
 							/>
 						</div>
 						<div class="portrait-meta">
-							<p class="portrait-caption">FIG. 01 — LE HOANG TIN · HCMC, VN</p>
+							<p class="portrait-caption">FIG. 01 — TIN LE HOANG · HCMC, VN</p>
 							<div class="status-pill">
 								<span class="status-dot" aria-hidden="true"></span>
-								<span>Available for SEO/GEO projects &amp; leadership</span>
+								<span>Technical SEO · AI Search R&amp;D · Agentic SEO</span>
 							</div>
 						</div>
 					</div>
@@ -509,12 +404,30 @@ const homeFaqJsonLd = {
 			</div>
 		</section>
 
-		<!-- ── 2. Proof Metrics & Auto-Scrolling Brand Logo Marquee Moving Right ── -->
+		<!-- ── 2. Quad-Graph Impact Cards (with Hand-Drawn Tally Marks) & Brand Marquee ── -->
 		<section class="proof-strip" aria-label="Verified SEO and GEO impact metrics">
 			<div class="proof-grid">
 				{
 					proofStats.map((stat, idx) => (
 						<div class:list={["proof-item", "ll-graph-paper", { "ll-tape-top": idx % 2 === 0 }]}>
+							<div class="proof-top-bar">
+								<span class="proof-index">0{idx + 1}</span>
+								<svg
+									class="ll-tally"
+									viewBox="0 0 46 22"
+									width="42"
+									height="20"
+									aria-hidden="true"
+								>
+									<path d="M6 3L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+									<path d="M14 2.5L13.5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+									<path d="M22 3L21.2 18.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+									<path d="M30 2.8L29.4 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+									{stat.tally >= 5 && (
+										<path d="M2 16L35 5" stroke="var(--ll-marker)" stroke-width="2.2" stroke-linecap="round" />
+									)}
+								</svg>
+							</div>
 							<span class="proof-value">{stat.value}</span>
 							<span class="proof-label">{stat.label}</span>
 						</div>
@@ -525,16 +438,16 @@ const homeFaqJsonLd = {
 			<div class="marquee-section">
 				<div class="marquee-header">
 					<span class="brand-strip-label">
-						6 FLAGSHIP CAMPAIGNS LED AT GTV SEO (NOV 2022 – APR 2025)
+						SELECTED BRANDS &amp; EXECUTED CAMPAIGNS (VN · US · AU · SG · EU)
 					</span>
-					<a href="/portfolio" class="marquee-deck-link">
-						Open 10-Slide Visual Portfolio Deck →
+					<a href="/projects" class="marquee-deck-link">
+						Explore All 6 Projects →
 					</a>
 				</div>
 
 				<div
 					class="brand-marquee-viewport"
-					aria-label="Flagship brands and projects marquee"
+					aria-label="Executed brands and projects marquee"
 				>
 					<div class="brand-marquee-track">
 						{
@@ -571,195 +484,79 @@ const homeFaqJsonLd = {
 		</section>
 
 		<div class="main-sections">
-			<!-- ── 3. § I — Who I Am & Experience (id="about-me") ── -->
+			<!-- ── 3. § I — Highlighted Projects (id="projects") ── -->
 			<section
-				id="about-me"
-				class="about-home-section"
-				aria-labelledby="section-about-title"
-			>
-				<div class="section-index-header">
-					<span class="section-index-badge">§ I</span>
-					<h2 class="section-index-title" id="section-about-title">
-						Who I Am &amp; Experience · Verified CV Ground Truth
-					</h2>
-					<span class="section-index-rule" aria-hidden="true"></span>
-					<a href="/about" class="section-index-link">Full entity bio →</a>
-				</div>
-
-				<div class="about-home-grid">
-					<!-- Left Column: Profile, GTV SEO Progression & UEH Education -->
-					<div class="about-col-left">
-						<div class="about-summary-card">
-							<span class="editorial-kicker">CAREER PROGRESSION · NOV 2022 – APR 2025 (2 YRS 6 MOS)</span>
-							<h3 class="about-card-heading">
-								Leading Multi-Market SEO &amp; GEO at GTV SEO
-							</h3>
-							<p class="about-card-copy">
-								With nearly 3 years of hands-on experience leading SEO projects at <strong>GTV SEO</strong> (Ho Chi Minh City), I have planned and executed organic growth systems across healthcare/nutrition, e-commerce, tourism, B2B agency, and local services — from Vietnamese category leaders to global enterprises.
-							</p>
-							<p class="about-card-copy">
-								My work centers on data-driven SEO strategies aligned with commercial marketing objectives, Conversion Rate Optimization (CRO), and R&amp;D on user search intent across both Google and AI-driven channels (<strong>ChatGPT, Claude, Perplexity, Grok</strong>).
-							</p>
-
-							<div class="progression-timeline">
-								{
-									gtvProgression.map((step) => (
-										<div class="progression-item">
-											<div class="progression-top">
-												<span class="progression-role">{step.role}</span>
-												<span class="progression-period">{step.period}</span>
-											</div>
-											<span class="progression-badge">GTV SEO · {step.badge}</span>
-											<p class="progression-detail">{step.detail}</p>
-										</div>
-									))
-								}
-							</div>
-
-							<!-- UEH Education Block -->
-							<div class="education-callout ll-pad-paper">
-								<div class="edu-header">
-									<span class="edu-kicker">ACADEMIC EDUCATION</span>
-									<div class="ll-stamp edu-stamp">
-										<span class="ll-stamp-main">GPA 3.27 / 4.0</span>
-										<span class="ll-stamp-sub">UEH · Int’l Business</span>
-									</div>
-								</div>
-								<h4 class="edu-degree">
-									Major in International Business
-								</h4>
-								<p class="edu-school">
-									University of Economics Ho Chi Minh City (UEH — Đại học Kinh tế TP.HCM)
-								</p>
-							</div>
-						</div>
-					</div>
-
-					<!-- Right Column: 5 Core Skills & 3 Achievements -->
-					<div class="about-col-right">
-						<div class="skills-card">
-							<span class="editorial-kicker">CORE TECHNICAL STACK &amp; CAPABILITIES</span>
-							<h3 class="about-card-heading">5 Core SEO &amp; GEO Skills</h3>
-							<ul class="cv-skills-list">
-								{
-									cvSkills.map((skill) => (
-										<li>
-											<span class="skill-arrow" aria-hidden="true">→</span>
-											<span>{skill}</span>
-										</li>
-									))
-								}
-							</ul>
-						</div>
-
-						<div class="achievements-card">
-							<span class="editorial-kicker">RECOGNITION &amp; TRACK RECORD AT GTV SEO</span>
-							<h3 class="about-card-heading">3 Key Achievements</h3>
-							<div class="achievements-stack">
-								{
-									cvAchievements.map((ach) => (
-										<div class="achievement-row">
-											<span class="ach-kicker">{ach.kicker}</span>
-											<h4 class="ach-title">{ach.title}</h4>
-											<p class="ach-desc">{ach.desc}</p>
-										</div>
-									))
-								}
-							</div>
-
-							<div class="about-card-actions">
-								<a href="/about" class="btn-secondary">
-									More about my background →
-								</a>
-								<a href="/portfolio" class="btn-primary">
-									Visual Portfolio Deck →
-								</a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<!-- ── 4. § II — Case Studies & Projects Implemented (id="cases") ── -->
-			<section
-				id="cases"
+				id="projects"
 				class="work-section"
 				aria-labelledby="section-work-title"
 			>
 				<div class="section-index-header">
-					<span class="section-index-badge">§ II</span>
+					<span class="section-index-badge">§ I</span>
 					<h2 class="section-index-title" id="section-work-title">
-						6 Flagship Case Studies · Verified Metrics &amp; Proof
+						Highlighted Projects · Verified Search &amp; Revenue Proof
 					</h2>
 					<span class="section-index-rule" aria-hidden="true"></span>
-					<a href="/projects" class="section-index-link">Full case archive →</a>
+					<a href="/projects" class="section-index-link">All 6 projects →</a>
 				</div>
 
-				<div class="cases-grid-six">
+				<div class="projects-highlight-grid">
 					{
-						flagshipCases.map((study) => (
-							<article class="case-card">
-								<div class="case-card-top">
-									<div class="case-badge-row">
-										<span class="case-num">№ {study.number}</span>
-										<span class="case-market-tag">{study.market}</span>
-										<span class="case-timeline-mono">{study.timeline}</span>
+						highlightedProjects.map((proj) => (
+							<article class="case-card project-highlight-card">
+								<div class="ph-top">
+									<div class="ph-meta-row">
+										<span class="case-num">№ {proj.number}</span>
+										<span class="case-market-tag">{proj.industry}</span>
 									</div>
-									<div class="case-title-row">
-										<div class="case-title-text">
-											<h3 class="case-title">{study.name}</h3>
-											<span class="case-subtitle">{study.subtitle}</span>
+									<div class="ph-brand-row">
+										<div class="ph-title-group">
+											<h3 class="ph-title">{proj.name}</h3>
+											<span class="ph-domain">{proj.domain}</span>
 										</div>
-										<span class="case-logo-badge">
+										<span class="ph-logo-box">
 											<img
-												src={study.logo}
-												alt={`${study.name} logo`}
-												class="case-logo-img"
-												width="110"
-												height="44"
+												src={proj.logo}
+												alt={`${proj.name} logo`}
+												class="ph-logo-img"
+												width="96"
+												height="38"
 												loading="lazy"
 											/>
 										</span>
 									</div>
-									<span class="case-role-badge">{study.role}</span>
 								</div>
 
-								<div class="case-metrics-three">
-									{study.metrics.map((metric) => (
-										<div class="case-metric-box">
-											<span class="case-metric-value">{metric.value}</span>
-											<span class="case-metric-label">{metric.label}</span>
+								<div class="ph-kpi-pair">
+									{proj.kpis.map((kpi) => (
+										<div class="case-metric-box ph-kpi-box">
+											<span class="ph-kpi-val">{kpi.value}</span>
+											<span class="ph-kpi-lbl">{kpi.label}</span>
 										</div>
 									))}
 								</div>
 
-								<div class="case-task-result">
-									<p class="case-line">
-										<strong>Task:</strong> {study.task}
-									</p>
-									<p class="case-line">
-										<strong>Result:</strong> {study.result}
-									</p>
-								</div>
+								<p class="ph-summary">{proj.summary}</p>
 
-								{study.proofImg && (
-									<a href={study.href} class="case-proof-preview">
+								{proj.proofImg ? (
+									<a href={proj.href} class="ph-proof-thumb">
 										<img
-											src={study.proofImg}
-											alt={study.proofAlt || study.name}
-											class="case-proof-img"
+											src={proj.proofImg}
+											alt={proj.proofAlt || proj.name}
+											class="ph-proof-img"
 											loading="lazy"
 										/>
-										<span class="case-proof-badge">Verified Analytics Screenshot →</span>
+										<span class="ph-proof-caption">Verified GSC / GA4 / Shopify Proof →</span>
 									</a>
+								) : (
+									<div class="ph-stamp-strip ll-pad-paper">
+										<span class="ph-stamp-dot" aria-hidden="true"></span>
+										<span class="ph-stamp-text">{proj.proofStamp}</span>
+									</div>
 								)}
 
-								<div class="case-card-footer">
-									<a href={study.href} class="case-link">
-										{study.cta}
-									</a>
-									<a href="/portfolio" class="case-deck-link">
-										Deck slide →
+								<div class="ph-footer">
+									<a href={proj.href} class="ph-cta-link">
+										{proj.cta}
 									</a>
 								</div>
 							</article>
@@ -769,33 +566,30 @@ const homeFaqJsonLd = {
 
 				<div class="section-bottom-bar">
 					<a href="/projects" class="btn-secondary">
-						Explore Filterable Case Study Archive (/projects) →
-					</a>
-					<a href="/portfolio" class="btn-primary">
-						Open Widescreen Visual Portfolio Deck (/portfolio) →
+						Filter Projects by Industry (/projects) →
 					</a>
 				</div>
 			</section>
 
-			<!-- ── 5. § III — SEO & GEO Services & Engagement Models (id="services") ── -->
+			<!-- ── 4. § II — What I Do & SEO Philosophy (id="services" kept for /services redirect) ── -->
 			<section
 				id="services"
 				class="services-home-section"
 				aria-labelledby="section-capabilities-title"
 			>
 				<div class="section-index-header">
-					<span class="section-index-badge">§ III</span>
+					<span class="section-index-badge">§ II</span>
 					<h2 class="section-index-title" id="section-capabilities-title">
-						SEO &amp; GEO Services &amp; Engagement Models
+						What I Do · Core Focus &amp; SEO Philosophy
 					</h2>
 					<span class="section-index-rule" aria-hidden="true"></span>
-					<a href="#get-in-touch" class="section-index-link">Get in Touch →</a>
+					<a href="/about" class="section-index-link">More on /about →</a>
 				</div>
 
 				<div class="capabilities-grid">
 					{
-						servicesList.map((cap, idx) => (
-							<article class="capability-card ll-index-paper" data-flag={idx % 6}>
+						focusPillars.map((cap, idx) => (
+							<article class="capability-card ll-index-paper" data-flag={idx % 4}>
 								<div class="capability-header">
 									<span class="capability-num">{cap.index}</span>
 									<span class="capability-kicker">{cap.kicker}</span>
@@ -810,45 +604,23 @@ const homeFaqJsonLd = {
 					}
 				</div>
 
-				<!-- 3 Engagement Tiers -->
-				<div class="tiers-subblock">
-					<div class="tiers-subheader">
-						<span class="editorial-kicker">ENGAGEMENT MODELS · HOW WE WORK TOGETHER</span>
-						<h3 class="tiers-heading">Select an Engagement Scope</h3>
+				<!-- Looseleaf Sticky Notes: SEO & GEO Philosophy -->
+				<div class="philosophy-board">
+					<div class="philosophy-header">
+						<span class="editorial-kicker">FIELD PRINCIPLES · SEARCH IN THE AI ERA</span>
+						<h3 class="philosophy-heading">How I Think About SEO &amp; AI Search</h3>
 					</div>
 
-					<div class="tiers-grid">
+					<div class="sticky-notes-grid">
 						{
-							engagementTiers.map((tier) => (
+							seoPhilosophyNotes.map((note) => (
 								<article
-									class:list={["tier-card", { featured: tier.featured, "ll-tape-top": tier.featured }]}
+									class:list={["ll-sticky", note.colorClass, "philosophy-sticky"]}
+									style={`transform: rotate(${note.tilt});`}
 								>
-									{tier.badge && <span class="tier-rec-badge">{tier.badge}</span>}
-									<div class="tier-head">
-										<span class="tier-timeline">{tier.timeline}</span>
-										<h4 class="tier-title">{tier.tier}</h4>
-									</div>
-									<p class="tier-blurb">{tier.blurb}</p>
-									<ul class="tier-features">
-										{tier.features.map((feat) => (
-											<li>
-												<span class="skill-arrow" aria-hidden="true">→</span>
-												<span>{feat}</span>
-											</li>
-										))}
-									</ul>
-									<div class="tier-foot">
-										<a
-											href="#get-in-touch"
-											data-select-service={tier.serviceValue}
-											class:list={[
-												tier.featured ? "btn-primary" : "btn-secondary",
-												"tier-cta-btn",
-											]}
-										>
-											Get in Touch →
-										</a>
-									</div>
+									<span class="sticky-code">{note.code}</span>
+									<h4 class="sticky-title">{note.title}</h4>
+									<p class="sticky-body">{note.body}</p>
 								</article>
 							))
 						}
@@ -856,7 +628,52 @@ const homeFaqJsonLd = {
 				</div>
 			</section>
 
-			<!-- ── 6. § IV — Writing & Research (id="writing") ── -->
+			<!-- ── 5. § III — Free Tools & Open-Source R&D (id="tools-preview") ── -->
+			<section
+				id="tools-preview"
+				class="tools-home-section"
+				aria-labelledby="section-tools-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ III</span>
+					<h2 class="section-index-title" id="section-tools-title">
+						Tools &amp; R&amp;D Lab · Free Checklists, Generators &amp; Agents
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+					<a href="/tools" class="section-index-link">Open Tools Lab →</a>
+				</div>
+
+				<div class="tools-preview-grid">
+					{
+						toolsPreview.map((tool, idx) => (
+							<article
+								class:list={[
+									"pillar-card",
+									"tool-preview-card",
+									tool.isLive ? "ll-graph-paper" : "ll-pad-paper",
+									{ "ll-tape-top": idx === 0 },
+								]}
+							>
+								<div class="tool-card-top">
+									<span class:list={["tool-status-chip", { "is-live": tool.isLive }]}>
+										<span class="tool-status-dot" aria-hidden="true"></span>
+										{tool.status}
+									</span>
+								</div>
+								<h3 class="tool-preview-title">{tool.title}</h3>
+								<p class="tool-preview-desc">{tool.desc}</p>
+								<div class="tool-preview-foot">
+									<a href={tool.href} class="tool-preview-link">
+										{tool.cta}
+									</a>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- ── 6. § IV — Writing & Field Notes (id="writing") ── -->
 			<section
 				id="writing"
 				class="writing-section"
@@ -865,11 +682,11 @@ const homeFaqJsonLd = {
 				<div class="section-index-header">
 					<span class="section-index-badge">§ IV</span>
 					<h2 class="section-index-title" id="section-writing-title">
-						Writing &amp; Research · SEO, AI Search &amp; Toolkit
+						Latest Writing · Technical SEO, GEO &amp; Experiments
 					</h2>
 					<span class="section-index-rule" aria-hidden="true"></span>
 					<a href="/posts" class="section-index-link">
-						Full archive ({posts.length}+) →
+						All articles ({posts.length}+) →
 					</a>
 				</div>
 
@@ -903,7 +720,7 @@ const homeFaqJsonLd = {
 									</div>
 
 									<div class="featured-card-body">
-										<span class="featured-eyebrow">Featured Essay</span>
+										<span class="featured-eyebrow">Featured Field Note</span>
 										<h3 class="featured-card-title">
 											{featuredPost.data.title}
 										</h3>
@@ -955,10 +772,10 @@ const homeFaqJsonLd = {
 
 									<div class="see-all-row">
 										<a href="/posts" class="see-all-link">
-											Browse all articles (/posts) →
+											Browse visual blog archive (/posts) →
 										</a>
 										<a href="/tools" class="see-all-link">
-											Resources &amp; Interactive SEO/GEO Toolkit (/tools) →
+											Try free SEO &amp; GEO tools (/tools) →
 										</a>
 									</div>
 								</div>
@@ -975,61 +792,33 @@ const homeFaqJsonLd = {
 				}
 			</section>
 
-			<!-- ── 7. § V — Frequently Asked Questions (id="faq") ── -->
-			<section
-				id="faq"
-				class="faq-home-section"
-				aria-labelledby="section-faq-title"
-			>
-				<div class="section-index-header">
-					<span class="section-index-badge">§ V</span>
-					<h2 class="section-index-title" id="section-faq-title">
-						Frequently Asked Questions · SEO, GEO &amp; Collaboration
-					</h2>
-					<span class="section-index-rule" aria-hidden="true"></span>
-					<a href="/ai-information" class="section-index-link">AI Fact Sheet →</a>
-				</div>
-
-				<div class="faq-list">
-					{
-						faqs.map((item, idx) => (
-							<details class="faq-item" open={idx === 0}>
-								<summary class="faq-question">
-									<span class="faq-num">0{idx + 1}</span>
-									<span class="faq-question-text">{item.q}</span>
-									<span class="faq-icon" aria-hidden="true"></span>
-								</summary>
-								<div class="faq-answer-wrap">
-									<p class="faq-answer">{item.a}</p>
-								</div>
-							</details>
-						))
-					}
-				</div>
+			<!-- ── 7. Newsletter Dispatch Box ── -->
+			<section class="newsletter-home-section" aria-label="Newsletter signup">
+				<NewsletterBox source="homepage" />
 			</section>
 
-			<!-- ── 8. § VI — Get in Touch (Interactive Contact Form — id="get-in-touch") ── -->
+			<!-- ── 8. § V — Get in Touch (id="get-in-touch") ── -->
 			<section
 				id="get-in-touch"
 				class="get-in-touch-section"
 				aria-labelledby="section-contact-title"
 			>
 				<div class="section-index-header">
-					<span class="section-index-badge">§ VI</span>
+					<span class="section-index-badge">§ V</span>
 					<h2 class="section-index-title" id="section-contact-title">
-						Get in Touch · Start an SEO / GEO Project or Conversation
+						Get in Touch · Connect, Collaborate or Discuss Search
 					</h2>
 					<span class="section-index-rule" aria-hidden="true"></span>
-					<a href="/contact" class="section-index-link">Standalone contact page →</a>
+					<a href="/contact" class="section-index-link">Contact &amp; socials →</a>
 				</div>
 
 				<div class="get-in-touch-grid">
-					<!-- Left Column: Direct Channels & Availability -->
+					<!-- Left Column: Direct Desk Card -->
 					<div class="touch-left-card ll-pad-paper">
 						<span class="editorial-kicker">DIRECT CHANNELS · HO CHI MINH CITY (GMT+7)</span>
-						<h3 class="touch-heading">Let’s discuss your organic &amp; AI search growth</h3>
+						<h3 class="touch-heading">Say hello or share what you are building</h3>
 						<p class="touch-desc">
-							Whether you need a Technical &amp; GEO Audit, an ongoing monthly SEO &amp; GEO retainer, a rapid ranking turnaround sprint, or a Senior SEO &amp; GEO Specialist to lead your brand — reach out directly or submit the brief on the right.
+							Whether you want to compare notes on Technical SEO and AI Search R&amp;D, collaborate on agentic tooling, discuss an organic growth challenge, or explore a Senior SEO &amp; GEO leadership opportunity — drop a note here. Every message saves directly to my inbox and notifies my Gmail immediately.
 						</p>
 
 						<dl class="touch-channel-list">
@@ -1040,17 +829,9 @@ const homeFaqJsonLd = {
 								</dd>
 							</div>
 							<div class="touch-channel-item">
-								<dt>Phone / Zalo / WhatsApp</dt>
+								<dt>Phone</dt>
 								<dd>
 									<a href="tel:+84357669476">0357.669.476</a>
-									<span class="channel-sep">·</span>
-									<a href="https://zalo.me/0357669476" target="_blank" rel="noopener noreferrer">
-										Zalo ↗
-									</a>
-									<span class="channel-sep">·</span>
-									<a href="https://wa.me/84357669476" target="_blank" rel="noopener noreferrer">
-										WhatsApp ↗
-									</a>
 								</dd>
 							</div>
 							<div class="touch-channel-item">
@@ -1066,33 +847,34 @@ const homeFaqJsonLd = {
 								</dd>
 							</div>
 							<div class="touch-channel-item">
-								<dt>Education &amp; Credentials</dt>
+								<dt>Current Focus</dt>
 								<dd>
-									<span>UEH — International Business (GPA: 3.27/4.0) · GTV SEO (Nov 2022 – Apr 2025)</span>
+									<span>Technical SEO · AI Search R&amp;D · Agentic SEO</span>
 								</dd>
 							</div>
 						</dl>
 
 						<div class="touch-left-actions">
-							<a href="/portfolio" class="btn-secondary">
-								View Visual Portfolio Deck (/portfolio) →
+							<a href="/projects" class="btn-secondary">
+								Explore Executed Projects (/projects) →
 							</a>
 							<a href="/tools" class="btn-secondary">
-								Run 15-Point SEO/GEO Scorecard →
+								Run 15-Point SEO/GEO Scorecard (/tools) →
 							</a>
 						</div>
 					</div>
 
-					<!-- Right Column: Interactive Get in Touch Form -->
+					<!-- Right Column: Native Inquiry Form -->
 					<div class="touch-form-card ll-tape-top">
-						<span class="editorial-kicker">SEND A MESSAGE DIRECTLY TO TINLEDOIHOA@GMAIL.COM</span>
-						<h3 class="touch-form-title">Get in Touch</h3>
+						<span class="editorial-kicker">DIRECT DISPATCH · SAVED &amp; EMAILED TO TINLEDOIHOA@GMAIL.COM</span>
+						<h3 class="touch-form-title">Send a Message</h3>
 
-						<form id="home-get-in-touch-form" class="touch-form">
+						<form id="home-get-in-touch-form" class="touch-form" novalidate>
+							<input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 							<div class="touch-row-two">
 								<div class="touch-field">
 									<label for="home-name" class="touch-label">
-										Full Name <span class="req-star">*</span>
+										Your Name <span class="req-star">*</span>
 									</label>
 									<input
 										type="text"
@@ -1123,7 +905,7 @@ const homeFaqJsonLd = {
 							<div class="touch-row-two">
 								<div class="touch-field">
 									<label for="home-phone" class="touch-label">
-										Phone / Zalo
+										Phone (Optional)
 									</label>
 									<input
 										type="tel"
@@ -1136,12 +918,12 @@ const homeFaqJsonLd = {
 								</div>
 								<div class="touch-field">
 									<label for="home-website" class="touch-label">
-										Website URL
+										Website or Project URL
 									</label>
 									<input
 										type="text"
 										id="home-website"
-										name="website"
+										name="company"
 										class="touch-input"
 										placeholder="https://yourdomain.com"
 										autocomplete="url"
@@ -1150,34 +932,34 @@ const homeFaqJsonLd = {
 							</div>
 
 							<div class="touch-field">
-								<label for="home-service" class="touch-label">
-									Service / Topic
+								<label for="home-topic" class="touch-label">
+									Topic
 								</label>
-								<select id="home-service" name="service" class="touch-select">
-									<option value="Tier 02 · Monthly SEO & GEO Growth Retainer">
-										Tier 02 · Monthly SEO &amp; GEO Growth Retainer (Recommended)
+								<select id="home-topic" name="goal" class="touch-select">
+									<option value="Technical SEO & Site Architecture">
+										Technical SEO &amp; Site Architecture
 									</option>
-									<option value="Tier 01 · Technical & GEO Audit">
-										Tier 01 · Technical &amp; GEO Audit (2–3 Weeks)
+									<option value="AI Search (GEO) & Entity R&D">
+										AI Search (GEO) &amp; Entity R&amp;D
 									</option>
-									<option value="Tier 03 · High-Velocity Turnaround Sprint">
-										Tier 03 · High-Velocity Turnaround Sprint
+									<option value="Agentic SEO / Tool Collaboration">
+										Agentic SEO / Tool Collaboration
 									</option>
-									<option value="Generative Engine Optimization (GEO) & AI Search">
-										Generative Engine Optimization (GEO) &amp; AI Search Citation
+									<option value="Organic Growth Advisory / Project">
+										Organic Growth Advisory / Project
 									</option>
-									<option value="E-Commerce & Global Dropshipping SEO">
-										E-Commerce &amp; Global Dropshipping SEO
+									<option value="Senior SEO & GEO Leadership / Hiring">
+										Senior SEO &amp; GEO Leadership / Hiring
 									</option>
-									<option value="Senior SEO & GEO Role / Hiring Opportunity">
-										Senior SEO &amp; GEO Role / Hiring Opportunity
+									<option value="General Hello">
+										General Hello
 									</option>
 								</select>
 							</div>
 
 							<div class="touch-field">
 								<label for="home-message" class="touch-label">
-									Message / Project Goals <span class="req-star">*</span>
+									Message <span class="req-star">*</span>
 								</label>
 								<textarea
 									id="home-message"
@@ -1185,9 +967,11 @@ const homeFaqJsonLd = {
 									class="touch-textarea"
 									rows="4"
 									required
-									placeholder="Share your website, target market (Vietnam, Australia, US, Global), and what you want to achieve..."
+									placeholder="Share context on your site, R&D idea, or question..."
 								></textarea>
 							</div>
+
+							<div id="home-form-error" class="touch-error" hidden role="alert"></div>
 
 							<button type="submit" id="home-submit-btn" class="btn-primary touch-submit-btn">
 								Get in Touch →
@@ -1201,21 +985,21 @@ const homeFaqJsonLd = {
 							aria-live="polite"
 							hidden
 						>
-							<span class="editorial-kicker">MESSAGE DISPATCHED · READY</span>
+							<span class="editorial-kicker">MESSAGE SAVED &amp; DISPATCHED</span>
 							<h4 class="touch-conf-title">
-								Thank you! Your message has been sent to tinledoihoa@gmail.com.
+								Thank you! Your message is saved and sent directly to tinledoihoa@gmail.com.
 							</h4>
 							<p class="touch-conf-desc">
-								You can also open this pre-filled message in your email app or copy it for Zalo / WhatsApp:
+								A copy of your note is shown below if you also want to keep it for reference:
 							</p>
 							<pre id="home-form-preview" class="touch-conf-preview"></pre>
 							<div class="touch-conf-actions">
 								<a
 									id="home-mailto-link"
 									href="mailto:tinledoihoa@gmail.com"
-									class="btn-primary"
+									class="btn-secondary"
 								>
-									Open in Email App (mailto:tinledoihoa@gmail.com) →
+									Open in Email App →
 								</a>
 								<button
 									type="button"
@@ -1234,132 +1018,155 @@ const homeFaqJsonLd = {
 </Base>
 
 <script>
-	// Pre-select service when clicking Engagement Tier "Get in Touch" buttons
-	const serviceSelect = document.getElementById("home-service") as HTMLSelectElement | null;
-	const messageInput = document.getElementById("home-message") as HTMLTextAreaElement | null;
-	const tierButtons = document.querySelectorAll<HTMLAnchorElement>("[data-select-service]");
+	function initHomeInquiryForm() {
+		const homeForm = document.getElementById("home-get-in-touch-form") as HTMLFormElement | null;
+		if (!homeForm || homeForm.dataset.bound === "1") return;
+		homeForm.dataset.bound = "1";
 
-	tierButtons.forEach((btn) => {
-		btn.addEventListener("click", () => {
-			const val = btn.dataset.selectService;
-			if (val && serviceSelect) {
-				serviceSelect.value = val;
+		const submitBtn = document.getElementById("home-submit-btn") as HTMLButtonElement | null;
+		const errorBox = document.getElementById("home-form-error");
+		const confBox = document.getElementById("home-form-confirmation");
+		const previewPre = document.getElementById("home-form-preview");
+		const mailtoLink = document.getElementById("home-mailto-link") as HTMLAnchorElement | null;
+		const copyMsgBtn = document.getElementById("home-copy-msg-btn") as HTMLButtonElement | null;
+
+		let formattedMessageText = "";
+
+		homeForm.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			if (errorBox) errorBox.hidden = true;
+
+			const fd = new FormData(homeForm);
+			const name = String(fd.get("name") || "").trim();
+			const email = String(fd.get("email") || "").trim();
+			const phone = String(fd.get("phone") || "").trim();
+			const company = String(fd.get("company") || "").trim();
+			const goal = String(fd.get("goal") || "General Hello").trim();
+			const message = String(fd.get("message") || "").trim();
+			const _hp = String(fd.get("_hp") || "").trim();
+
+			if (!name || !email || !email.includes("@") || !message) {
+				if (errorBox) {
+					errorBox.hidden = false;
+					errorBox.textContent = "Please fill in your name, a valid email address, and your message.";
+				}
+				return;
 			}
-			setTimeout(() => {
-				messageInput?.focus();
-			}, 350);
+
+			const subject = `[tinlehoang.info.vn] ${goal} — ${name}`;
+			formattedMessageText = [
+				"Hi Tin,",
+				"",
+				`Name: ${name}`,
+				`Email: ${email}`,
+				`Phone: ${phone || "Not provided"}`,
+				`Website / URL: ${company || "Not provided"}`,
+				`Topic: ${goal}`,
+				"",
+				"Message:",
+				message,
+			].join("\n");
+
+			const mailtoUrl = `mailto:tinledoihoa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedMessageText)}`;
+
+			if (submitBtn) {
+				submitBtn.disabled = true;
+				submitBtn.textContent = "Sending message...";
+			}
+
+			try {
+				const res = await fetch("/_emdash/api/plugins/tin-newsletter/inquiry", {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({
+						name,
+						email,
+						phone,
+						company,
+						goal,
+						message,
+						source: "homepage",
+						_hp,
+					}),
+				});
+				const data = (await res.json()) as { success?: boolean; error?: string };
+				if (!res.ok || !data.success) {
+					throw new Error(data.error || "Submission failed");
+				}
+				homeForm.reset();
+			} catch {
+				// Fallback to FormSubmit AJAX if plugin endpoint is unreachable
+				try {
+					await fetch("https://formsubmit.co/ajax/tinledoihoa@gmail.com", {
+						method: "POST",
+						headers: {
+							"Content-Type": "application/json",
+							Accept: "application/json",
+						},
+						body: JSON.stringify({
+							_subject: subject,
+							name,
+							email,
+							phone,
+							company,
+							topic: goal,
+							message,
+						}),
+					});
+					homeForm.reset();
+				} catch {
+					// Mailto fallback remains available below
+				}
+			}
+
+			if (submitBtn) {
+				submitBtn.disabled = false;
+				submitBtn.textContent = "Message Sent — Send Another →";
+			}
+
+			if (previewPre) previewPre.textContent = formattedMessageText;
+			if (mailtoLink) mailtoLink.href = mailtoUrl;
+			if (confBox) {
+				confBox.hidden = false;
+				confBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+			}
 		});
-	});
 
-	// Interactive Get in Touch Form submission (AJAX to formsubmit.co + mailto/copy fallback)
-	const homeForm = document.getElementById("home-get-in-touch-form") as HTMLFormElement | null;
-	const nameEl = document.getElementById("home-name") as HTMLInputElement | null;
-	const emailEl = document.getElementById("home-email") as HTMLInputElement | null;
-	const phoneEl = document.getElementById("home-phone") as HTMLInputElement | null;
-	const websiteEl = document.getElementById("home-website") as HTMLInputElement | null;
-	const submitBtn = document.getElementById("home-submit-btn") as HTMLButtonElement | null;
-	const confBox = document.getElementById("home-form-confirmation");
-	const previewPre = document.getElementById("home-form-preview");
-	const mailtoLink = document.getElementById("home-mailto-link") as HTMLAnchorElement | null;
-	const copyMsgBtn = document.getElementById("home-copy-msg-btn") as HTMLButtonElement | null;
+		copyMsgBtn?.addEventListener("click", async () => {
+			if (!formattedMessageText) return;
+			try {
+				await navigator.clipboard.writeText(formattedMessageText);
+				const orig = copyMsgBtn.textContent;
+				copyMsgBtn.textContent = "Copied to clipboard";
+				setTimeout(() => {
+					copyMsgBtn.textContent = orig || "Copy Message →";
+				}, 2200);
+			} catch {
+				// Ignore clipboard error
+			}
+		});
+	}
 
-	let formattedMessageText = "";
-
-	homeForm?.addEventListener("submit", async (e) => {
-		e.preventDefault();
-
-		const name = nameEl?.value.trim() || "Prospective Client";
-		const email = emailEl?.value.trim() || "";
-		const phone = phoneEl?.value.trim() || "Not specified";
-		const website = websiteEl?.value.trim() || "Not specified";
-		const service = serviceSelect?.value || "SEO & GEO Inquiry";
-		const message = messageInput?.value.trim() || "";
-
-		const subject = `[Get in Touch — tinlehoang.info.vn] ${service} — ${name}`;
-		formattedMessageText = [
-			"Hi Tin,",
-			"",
-			`Name: ${name}`,
-			`Email: ${email}`,
-			`Phone / Zalo: ${phone}`,
-			`Website URL: ${website}`,
-			`Service / Topic: ${service}`,
-			"",
-			"Message:",
-			message,
-		].join("\n");
-
-		const mailtoUrl = `mailto:tinledoihoa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedMessageText)}`;
-
-		if (submitBtn) {
-			submitBtn.disabled = true;
-			submitBtn.textContent = "Sending to tinledoihoa@gmail.com...";
-		}
-
-		try {
-			await fetch("https://formsubmit.co/ajax/tinledoihoa@gmail.com", {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-					Accept: "application/json",
-				},
-				body: JSON.stringify({
-					_subject: subject,
-					name,
-					email,
-					phone,
-					website,
-					service,
-					message,
-				}),
-			});
-		} catch {
-			// Offline or blocked; inline confirmation & mailto fallback still available
-		}
-
-		if (submitBtn) {
-			submitBtn.disabled = false;
-			submitBtn.textContent = "Message Sent — Send Another →";
-		}
-
-		if (previewPre) {
-			previewPre.textContent = formattedMessageText;
-		}
-		if (mailtoLink) {
-			mailtoLink.href = mailtoUrl;
-		}
-		if (confBox) {
-			confBox.hidden = false;
-			confBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
-		}
-	});
-
-	copyMsgBtn?.addEventListener("click", async () => {
-		if (!formattedMessageText) return;
-		try {
-			await navigator.clipboard.writeText(formattedMessageText);
-			const orig = copyMsgBtn.textContent;
-			copyMsgBtn.textContent = "Copied to clipboard ✓";
-			setTimeout(() => {
-				copyMsgBtn.textContent = orig || "Copy Message →";
-			}, 2200);
-		} catch {
-			// Ignore clipboard error
-		}
-	});
+	initHomeInquiryForm();
+	document.addEventListener("astro:page-load", initHomeInquiryForm);
 </script>
 
 <style>
-	/* ── Page Container ── */
 	.home {
 		max-width: var(--wide-width);
 		margin: 0 auto;
 	}
 
+	.hp-field {
+		position: absolute;
+		left: -9999px;
+		opacity: 0;
+		pointer-events: none;
+	}
+
 	/* ── 1. Hero Section ── */
 	.hero {
-		padding: var(--spacing-10) var(--spacing-6) var(--spacing-12);
-		border-bottom: none;
+		padding: var(--spacing-10) var(--spacing-6) var(--spacing-10);
 	}
 
 	.hero-masthead {
@@ -1385,17 +1192,20 @@ const homeFaqJsonLd = {
 		white-space: nowrap;
 	}
 
+	.city-label {
+		background: color-mix(in srgb, var(--ll-hi) 42%, var(--ll-slip));
+	}
+
 	.masthead-rule {
 		flex: 1;
 		height: 0;
-		background: transparent;
 		border-top: 2px dashed color-mix(in srgb, var(--ll-ink) 32%, transparent);
 	}
 
 	.hero-inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 290px;
-		align-items: start;
+		align-items: center;
 		gap: var(--spacing-10);
 		background: var(--ll-paper);
 		border: 2px solid var(--ll-ink);
@@ -1412,27 +1222,26 @@ const homeFaqJsonLd = {
 		font-family: var(--font-script);
 		font-size: clamp(3rem, 6.5vw, 4.85rem);
 		font-weight: 700;
-		font-style: normal;
 		line-height: 0.98;
 		letter-spacing: -0.02em;
 		color: var(--ll-ink);
-		margin-bottom: var(--spacing-4);
+		margin-bottom: var(--spacing-5);
 	}
 
 	.hero-positioning {
-		font-family: var(--font-script);
-		font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-		font-weight: 700;
-		line-height: 1.3;
-		letter-spacing: -0.01em;
+		font-family: var(--font-body);
+		font-size: clamp(1.18rem, 2vw, 1.48rem);
+		font-weight: 500;
+		line-height: 1.45;
 		color: var(--ll-ink);
-		margin-bottom: var(--spacing-5);
-		max-width: 52ch;
+		margin-bottom: var(--spacing-8);
+		max-width: 56ch;
 	}
 
 	.ll-marker-underline {
 		position: relative;
 		display: inline-block;
+		font-weight: 700;
 		white-space: nowrap;
 	}
 
@@ -1440,25 +1249,11 @@ const homeFaqJsonLd = {
 		position: absolute;
 		left: -2px;
 		right: -2px;
-		bottom: -5px;
+		bottom: -4px;
 		width: calc(100% + 4px);
 		height: 10px;
 		pointer-events: none;
 		overflow: visible;
-	}
-
-	.hero-bio {
-		font-family: var(--font-body);
-		font-size: var(--font-size-base);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-		margin-bottom: var(--spacing-8);
-		max-width: 64ch;
-	}
-
-	.hero-bio strong {
-		color: var(--color-text);
-		font-weight: 600;
 	}
 
 	.hero-ctas {
@@ -1469,9 +1264,9 @@ const homeFaqJsonLd = {
 	}
 
 	.hero-latest-row {
-		margin-top: var(--spacing-5);
+		margin-top: var(--spacing-6);
 		padding-top: var(--spacing-4);
-		border-top: 1px dashed var(--color-border);
+		border-top: 1.5px dashed var(--color-border);
 		display: inline-block;
 	}
 
@@ -1484,19 +1279,18 @@ const homeFaqJsonLd = {
 		font-size: var(--font-size-xs);
 		color: var(--color-text-secondary);
 		text-decoration: none;
-		transition: color var(--transition-fast);
 	}
 
 	.hero-latest-prefix {
 		color: var(--color-amber);
-		font-weight: 600;
+		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-wide);
 	}
 
 	.hero-latest-title {
 		color: var(--color-text);
-		font-weight: 500;
+		font-weight: 600;
 		transition: color var(--transition-fast);
 	}
 
@@ -1504,7 +1298,7 @@ const homeFaqJsonLd = {
 		color: var(--color-accent);
 	}
 
-	/* ── Portrait Column (Looseleaf Instant Photo / Polaroid) ── */
+	/* ── Portrait Polaroid ── */
 	.hero-portrait {
 		width: 100%;
 	}
@@ -1562,10 +1356,10 @@ const homeFaqJsonLd = {
 		border: 1.5px solid var(--ll-ink);
 		border-radius: var(--ll-radius-chip);
 		font-family: var(--font-sans);
-		font-size: 0.78rem;
-		font-weight: 600;
+		font-size: 0.74rem;
+		font-weight: 700;
 		color: var(--ll-ink);
-		line-height: 1.2;
+		line-height: 1.25;
 	}
 
 	.status-dot {
@@ -1578,33 +1372,46 @@ const homeFaqJsonLd = {
 		flex-shrink: 0;
 	}
 
-	/* ── 2. Proof Metrics & Auto-Scrolling Brand Marquee Moving Right ── */
+	/* ── 2. Quad-Graph Proof Strip + Tally Marks ── */
 	.proof-strip {
-		padding: var(--spacing-4) var(--spacing-6) var(--spacing-10);
-		border-bottom: none;
-		background: transparent;
+		padding: var(--spacing-2) var(--spacing-6) var(--spacing-8);
 	}
 
 	.proof-grid {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--spacing-5);
 	}
 
 	.proof-item {
-		background: var(--ll-graph);
-		border: 1.8px solid var(--ll-ink);
-		border-radius: var(--ll-radius-card);
-		padding: var(--spacing-6);
+		padding: var(--spacing-5) var(--spacing-6);
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-2);
-		box-shadow: var(--ll-shadow-card);
+	}
+
+	.proof-top-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 2px;
+	}
+
+	.proof-index {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--color-muted);
+	}
+
+	.ll-tally {
+		color: var(--ll-ink-you);
+		opacity: 0.85;
 	}
 
 	.proof-value {
 		font-family: var(--font-script);
-		font-size: clamp(2rem, 3vw, 2.65rem);
+		font-size: clamp(2rem, 3vw, 2.6rem);
 		font-weight: 700;
 		line-height: 1.02;
 		letter-spacing: -0.02em;
@@ -1618,8 +1425,9 @@ const homeFaqJsonLd = {
 		color: var(--ll-ink-soft);
 	}
 
+	/* ── Brand Marquee ── */
 	.marquee-section {
-		margin-top: var(--spacing-8);
+		margin-top: var(--spacing-7);
 		padding: var(--spacing-5) var(--spacing-6);
 		background: var(--ll-paper);
 		border: 1.8px solid var(--ll-ink);
@@ -1641,7 +1449,7 @@ const homeFaqJsonLd = {
 	.brand-strip-label {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
-		font-weight: 600;
+		font-weight: 700;
 		letter-spacing: var(--tracking-wider);
 		text-transform: uppercase;
 		color: var(--color-amber);
@@ -1650,7 +1458,7 @@ const homeFaqJsonLd = {
 	.marquee-deck-link {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-accent);
 		text-decoration: none;
 	}
@@ -1663,8 +1471,8 @@ const homeFaqJsonLd = {
 		mask-image: linear-gradient(
 			to right,
 			transparent 0%,
-			black 6%,
-			black 94%,
+			black 5%,
+			black 95%,
 			transparent 100%
 		);
 	}
@@ -1696,34 +1504,27 @@ const homeFaqJsonLd = {
 		gap: var(--spacing-3);
 		padding: var(--spacing-3) var(--spacing-5);
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		box-shadow: var(--shadow-tile-raised);
 		text-decoration: none;
 		color: inherit;
 		min-width: 280px;
-		transition:
-			border-color var(--transition-fast),
-			transform var(--transition-fast);
+		transition: transform var(--transition-fast);
 	}
 
 	.marquee-brand-card:hover {
-		border-color: var(--color-accent);
 		transform: translateY(-2px);
 	}
 
 	.marquee-brand-logo-wrap {
-		width: 112px;
-		height: 45px;
-		border-radius: 8px;
+		width: 108px;
+		height: 44px;
+		border-radius: 6px;
 		background: #ffffff;
-		border: 1px solid var(--color-border);
+		border: 1.4px solid var(--ll-ink);
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		overflow: hidden;
 		flex-shrink: 0;
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 	}
 
 	.marquee-brand-logo-img {
@@ -1751,7 +1552,7 @@ const homeFaqJsonLd = {
 	.marquee-brand-name {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-text);
 		white-space: nowrap;
 	}
@@ -1759,9 +1560,10 @@ const homeFaqJsonLd = {
 	.marquee-brand-metric {
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-accent);
-		background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+		background: color-mix(in srgb, var(--ll-hi) 45%, var(--ll-slip));
+		border: 1px solid var(--ll-ink);
 		padding: 1px 6px;
 		border-radius: 4px;
 		white-space: nowrap;
@@ -1780,771 +1582,548 @@ const homeFaqJsonLd = {
 		margin: 0 auto;
 		width: 100%;
 		overflow-x: clip;
-		padding: var(--spacing-16) var(--spacing-6) var(--spacing-24);
+		padding: var(--spacing-12) var(--spacing-6) var(--spacing-24);
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-20);
 	}
 
-	/* ── 3. § I — Who I Am & Experience ── */
-	.about-home-grid {
+	/* ── 3. § I — Highlighted Projects (Visual, Scannable 3-Col Grid) ── */
+	.projects-highlight-grid {
 		display: grid;
-		grid-template-columns: 1.15fr 0.85fr;
-		gap: var(--spacing-8);
-		align-items: start;
-	}
-
-	.about-summary-card,
-	.skills-card,
-	.achievements-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		padding: var(--spacing-8);
-		box-shadow: var(--shadow-tile-raised);
-	}
-
-	.about-col-right {
-		display: flex;
-		flex-direction: column;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--spacing-6);
 	}
 
-	.about-card-heading {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-2xl);
-		font-weight: 600;
-		line-height: 1.2;
-		letter-spacing: -0.02em;
-		color: var(--color-text);
-		margin-bottom: var(--spacing-4);
-	}
-
-	.about-card-copy {
-		font-size: var(--font-size-base);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-		margin-bottom: var(--spacing-4);
-	}
-
-	.about-card-copy strong {
-		color: var(--color-text);
-		font-weight: 600;
-	}
-
-	.progression-timeline {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-4);
-		margin-top: var(--spacing-6);
-		padding-top: var(--spacing-6);
-		border-top: 1px solid var(--color-border-subtle);
-	}
-
-	.progression-item {
-		padding: var(--spacing-4);
-		background: var(--color-bg-subtle);
-		border: 1px solid var(--color-border-subtle);
-		border-radius: 8px;
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-	}
-
-	.progression-top {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--spacing-2);
-		flex-wrap: wrap;
-	}
-
-	.progression-role {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.progression-period {
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-accent);
-	}
-
-	.progression-badge {
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wide);
-		color: var(--color-amber);
-	}
-
-	.progression-detail {
-		font-size: var(--font-size-xs);
-		line-height: 1.45;
-		color: var(--color-text-secondary);
-		margin-top: 2px;
-	}
-
-	.education-callout {
-		margin-top: var(--spacing-6);
+	.project-highlight-card {
+		background: var(--color-surface);
 		padding: var(--spacing-5);
-		border: 1.8px solid var(--ll-ink);
-		border-radius: var(--ll-radius-card);
-		box-shadow: var(--ll-shadow-slip);
 		display: flex;
 		flex-direction: column;
-		gap: 6px;
+		gap: var(--spacing-4);
+		transition: transform 140ms ease;
 	}
 
-	.edu-header {
+	.project-highlight-card:hover {
+		transform: translateY(-3px);
+	}
+
+	.ph-top {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.ph-meta-row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-2);
-		flex-wrap: wrap;
-	}
-
-	.edu-kicker {
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		color: var(--color-amber);
-	}
-
-	.edu-stamp {
-		padding: 0.22rem 0.65rem;
-	}
-
-	.edu-degree {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-lg);
-		font-weight: 600;
-		color: var(--color-text);
-	}
-
-	.edu-school {
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		color: var(--color-text-secondary);
-	}
-
-	.cv-skills-list {
-		list-style: none;
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-3);
-	}
-
-	.cv-skills-list li {
-		display: flex;
-		align-items: baseline;
-		gap: var(--spacing-3);
-		font-size: var(--font-size-sm);
-		line-height: 1.5;
-		color: var(--color-text-secondary);
-	}
-
-	.skill-arrow {
-		font-family: var(--font-mono);
-		font-weight: 600;
-		color: var(--color-accent);
-		flex-shrink: 0;
-	}
-
-	.achievements-stack {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-4);
-		margin-bottom: var(--spacing-6);
-	}
-
-	.achievement-row {
-		padding-bottom: var(--spacing-3);
-		border-bottom: 1px solid var(--color-border-subtle);
-	}
-
-	.achievement-row:last-child {
-		border-bottom: none;
-		padding-bottom: 0;
-	}
-
-	.ach-kicker {
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-amber);
-	}
-
-	.ach-title {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-text);
-		margin: 2px 0;
-	}
-
-	.ach-desc {
-		font-size: var(--font-size-xs);
-		line-height: 1.45;
-		color: var(--color-text-secondary);
-	}
-
-	.about-card-actions {
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-3);
-		flex-wrap: wrap;
-	}
-
-	/* ── 4. § II — 6 Flagship Case Studies ── */
-	.cases-grid-six {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--spacing-6);
-	}
-
-	.case-card {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		padding: var(--spacing-6);
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-4);
-		box-shadow: var(--shadow-tile-raised);
-		transition:
-			border-color var(--transition-base),
-			box-shadow var(--transition-base);
-	}
-
-	.case-card:hover {
-		border-color: var(--color-accent);
-		box-shadow: var(--shadow-feature);
-	}
-
-	.case-card-top {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-	}
-
-	.case-badge-row {
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-2);
-		flex-wrap: wrap;
-		margin-bottom: 4px;
 	}
 
 	.case-num {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
+		font-size: 0.72rem;
+		font-weight: 700;
 		color: var(--color-muted);
 	}
 
 	.case-market-tag {
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
+		font-size: 0.68rem;
+		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
-		padding: 1px 6px;
+		letter-spacing: 0.05em;
+		padding: 2px 8px;
+		background: color-mix(in srgb, var(--ll-hi) 46%, var(--ll-slip));
+		border: 1.3px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		color: var(--ll-ink);
 	}
 
-	.case-timeline-mono {
-		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		color: var(--color-muted);
-		margin-left: auto;
-	}
-
-	.case-title-row {
+	.ph-brand-row {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--spacing-3);
-		margin: 2px 0;
 	}
 
-	.case-title-text {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
+	.ph-title-group {
 		min-width: 0;
 	}
 
-	.case-logo-badge {
-		width: 115px;
-		height: 46px;
-		border-radius: 8px;
-		border: 1px solid var(--color-border);
+	.ph-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+		font-weight: 700;
+		line-height: 1.15;
+		color: var(--color-text);
+	}
+
+	.ph-domain {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		color: var(--color-muted);
+		margin-top: 2px;
+	}
+
+	.ph-logo-box {
+		width: 88px;
+		height: 36px;
+		border-radius: 6px;
 		background: #ffffff;
-		overflow: hidden;
-		flex-shrink: 0;
+		border: 1.4px solid var(--ll-ink);
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		overflow: hidden;
+		flex-shrink: 0;
 	}
 
-	.case-logo-img {
+	.ph-logo-img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 		display: block;
 	}
 
-	.case-title {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-xl);
-		font-weight: 600;
-		line-height: var(--leading-snug);
-		color: var(--color-text);
-	}
-
-	.case-subtitle {
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		color: var(--color-accent);
-	}
-
-	.case-role-badge {
-		font-family: var(--font-sans);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-text-secondary);
-	}
-
-	.case-metrics-three {
+	.ph-kpi-pair {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--spacing-2);
-		padding: var(--spacing-3);
-		background: var(--color-bg-subtle);
-		border: 1px solid var(--color-border-subtle);
-		border-radius: calc(var(--radius-lg) - 4px);
 	}
 
-	.case-metric-box {
+	.ph-kpi-box {
+		padding: var(--spacing-3);
+		border: 1.4px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
 	}
 
-	.case-metric-value {
+	.ph-kpi-val {
+		font-family: var(--font-script);
+		font-size: 1.35rem;
+		font-weight: 700;
+		line-height: 1.05;
+		color: var(--ll-ink-you);
+	}
+
+	.ph-kpi-lbl {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-base);
+		font-size: 0.66rem;
 		font-weight: 600;
-		color: var(--color-accent);
-		line-height: 1.15;
-	}
-
-	.case-metric-label {
-		font-family: var(--font-sans);
-		font-size: 0.7rem;
-		color: var(--color-text-secondary);
 		line-height: 1.25;
-	}
-
-	.case-task-result {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-2);
-		flex: 1;
-	}
-
-	.case-line {
-		font-size: var(--font-size-xs);
-		line-height: 1.55;
 		color: var(--color-text-secondary);
 	}
 
-	.case-line strong {
-		color: var(--color-text);
-		font-weight: 600;
+	.ph-summary {
+		font-size: var(--font-size-sm);
+		line-height: 1.52;
+		color: var(--color-text-secondary);
 	}
 
-	.case-proof-preview {
+	.ph-proof-thumb {
 		position: relative;
 		display: block;
-		border-radius: 8px;
+		border: 1.5px solid var(--ll-ink);
+		border-radius: 6px;
 		overflow: hidden;
-		border: 1px solid var(--color-border);
-		background: var(--color-bg-subtle);
+		background: #ffffff;
+		aspect-ratio: 16 / 9;
 		text-decoration: none;
+		margin-top: auto;
 	}
 
-	.case-proof-img {
+	.ph-proof-img {
 		width: 100%;
-		height: 130px;
+		height: 100%;
 		object-fit: cover;
-		object-position: left top;
 		display: block;
+		transition: transform 200ms ease;
 	}
 
-	.case-proof-badge {
-		display: block;
-		padding: 4px var(--spacing-3);
+	.ph-proof-thumb:hover .ph-proof-img {
+		transform: scale(1.03);
+	}
+
+	.ph-proof-caption {
+		position: absolute;
+		right: 8px;
+		bottom: 8px;
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		color: var(--color-text);
-		background: var(--color-bg-subtle);
-		border-top: 1px solid var(--color-border-subtle);
+		font-size: 0.65rem;
+		font-weight: 700;
+		background: var(--ll-hi);
+		color: #1c1917;
+		border: 1.3px solid #1c1917;
+		border-radius: 4px;
+		padding: 2px 7px;
 	}
 
-	.case-card-footer {
+	.ph-stamp-strip {
+		margin-top: auto;
+		padding: var(--spacing-3) var(--spacing-4);
+		border: 1.5px dashed var(--ll-ink);
+		border-radius: 6px;
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.ph-stamp-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--ll-ink-you);
+		flex-shrink: 0;
+	}
+
+	.ph-stamp-text {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: var(--ll-ink-you);
+	}
+
+	.ph-footer {
+		padding-top: var(--spacing-3);
+		border-top: 1px dashed var(--color-border);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding-top: var(--spacing-3);
-		border-top: 1px solid var(--color-border-subtle);
 	}
 
-	.case-link {
+	.ph-cta-link {
 		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-accent);
 		text-decoration: none;
 	}
 
-	.case-deck-link {
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-text-secondary);
-		text-decoration: none;
+	.ph-cta-link:hover {
+		text-decoration: underline;
 	}
 
 	.section-bottom-bar {
-		margin-top: var(--spacing-8);
+		margin-top: var(--spacing-6);
 		display: flex;
-		align-items: center;
 		justify-content: center;
-		gap: var(--spacing-4);
-		flex-wrap: wrap;
 	}
 
-	/* ── 5. § III — Services & Engagement Tiers ── */
+	/* ── 4. § II — Ruled Index Cards + Sticky Notes Philosophy ── */
 	.capabilities-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--spacing-6);
 	}
 
 	.capability-card {
 		position: relative;
-		background: var(--ll-card);
-		border: 1.8px solid var(--ll-ink);
-		border-radius: var(--ll-radius-card);
 		padding: var(--spacing-6);
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-4);
-		box-shadow: var(--ll-shadow-card);
+		gap: var(--spacing-3);
 		overflow: hidden;
 	}
 
-	/* Looseleaf Index Card colored corner flags */
 	.capability-card::after {
 		content: "";
 		position: absolute;
 		top: 0;
-		right: 16px;
+		right: 0;
 		width: 28px;
-		height: 9px;
-		border-left: 1.5px solid var(--ll-ink);
-		border-right: 1.5px solid var(--ll-ink);
-		border-bottom: 1.5px solid var(--ll-ink);
-		border-radius: 0 0 3px 3px;
+		height: 28px;
+		border-left: 1.6px solid var(--ll-ink);
+		border-bottom: 1.6px solid var(--ll-ink);
+		border-bottom-left-radius: 6px;
 		background: var(--ll-tomato);
 	}
-	.capability-card[data-flag="1"]::after { background: var(--ll-sky); }
-	.capability-card[data-flag="2"]::after { background: var(--ll-grass); }
-	.capability-card[data-flag="3"]::after { background: var(--ll-grape); }
-	.capability-card[data-flag="4"]::after { background: var(--ll-tangerine); }
-	.capability-card[data-flag="5"]::after { background: var(--ll-teal); }
+
+	.capability-card[data-flag="1"]::after {
+		background: var(--ll-sky);
+	}
+	.capability-card[data-flag="2"]::after {
+		background: var(--ll-grass);
+	}
+	.capability-card[data-flag="3"]::after {
+		background: var(--ll-tangerine);
+	}
 
 	.capability-header {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
 		gap: var(--spacing-3);
+		padding-right: var(--spacing-6);
 	}
 
 	.capability-num {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
-		padding: 2px var(--spacing-2);
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--ll-ink-you);
+		background: var(--ll-slip);
+		border: 1.4px solid var(--ll-ink);
+		border-radius: 4px;
+		padding: 1px 6px;
 	}
 
 	.capability-kicker {
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 500;
-		letter-spacing: var(--tracking-wider);
+		font-size: 0.72rem;
+		font-weight: 700;
 		text-transform: uppercase;
-		color: var(--color-muted);
+		letter-spacing: 0.06em;
+		color: var(--color-amber);
 	}
 
 	.capability-title {
 		font-family: var(--font-heading);
-		font-size: var(--font-size-lg);
-		font-weight: 600;
-		line-height: var(--leading-snug);
+		font-size: var(--font-size-xl);
+		font-weight: 700;
 		color: var(--color-text);
+		margin-top: var(--spacing-1);
 	}
 
 	.capability-desc {
 		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
+		line-height: 1.6;
 		color: var(--color-text-secondary);
-		flex: 1;
 	}
 
 	.capability-foot {
-		padding-top: var(--spacing-4);
-		border-top: 1px solid var(--color-border-subtle);
+		margin-top: auto;
+		padding-top: var(--spacing-3);
+		border-top: 1px dashed var(--color-border);
 	}
 
 	.capability-deliverables {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		color: var(--color-muted);
-		line-height: var(--leading-normal);
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: var(--ll-ink-you);
 	}
 
-	.tiers-subblock {
-		margin-top: var(--spacing-12);
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-6);
+	/* Sticky Notes Philosophy Board */
+	.philosophy-board {
+		margin-top: var(--spacing-10);
+		padding: var(--spacing-8);
+		background: var(--ll-paper);
+		border: 2px solid var(--ll-ink);
+		border-radius: var(--ll-radius-sheet);
+		box-shadow: var(--ll-shadow-paper);
 	}
 
-	.tiers-subheader {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
+	.philosophy-header {
+		margin-bottom: var(--spacing-6);
 	}
 
-	.tiers-heading {
+	.philosophy-heading {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-2xl);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-text);
 	}
 
-	.tiers-grid {
+	.sticky-notes-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--spacing-6);
-		align-items: stretch;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-5);
 	}
 
-	.tier-card {
-		position: relative;
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
+	.philosophy-sticky {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.sticky-code {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		opacity: 0.78;
+	}
+
+	.sticky-title {
+		font-family: var(--font-heading);
+		font-size: 1.08rem;
+		font-weight: 700;
+		line-height: 1.22;
+	}
+
+	.sticky-body {
+		font-size: 0.86rem;
+		line-height: 1.5;
+	}
+
+	/* ── 5. § III — Tools & Open-Source R&D Preview ── */
+	.tools-preview-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-6);
+	}
+
+	.tool-preview-card {
 		padding: var(--spacing-6);
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-4);
-		box-shadow: var(--shadow-tile-raised);
+		gap: var(--spacing-3);
 	}
 
-	.tier-card.featured {
-		border: 2.2px solid var(--ll-ink) !important;
-		box-shadow: var(--ll-shadow-paper) !important;
-		background: var(--ll-card);
-	}
-
-	.tier-rec-badge {
-		position: absolute;
-		top: var(--spacing-4);
-		right: var(--spacing-4);
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		background: var(--ll-hi);
-		color: #231d19;
-		border: 1.5px solid var(--ll-ink);
-		box-shadow: 1.5px 2px 0 var(--ll-ink);
-		padding: 2px 10px;
-		border-radius: var(--ll-radius-chip);
-		transform: rotate(2deg);
-	}
-
-	.tier-head {
+	.tool-card-top {
 		display: flex;
-		flex-direction: column;
-		gap: 4px;
+		align-items: center;
+		justify-content: space-between;
 	}
 
-	.tier-timeline {
+	.tool-status-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.07em;
 		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-amber);
+		padding: 3px 9px;
+		border: 1.4px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		background: var(--ll-slip);
+		color: var(--ll-ink);
 	}
 
-	.tier-title {
+	.tool-status-chip.is-live {
+		background: var(--ll-hi);
+		color: #1c1917;
+	}
+
+	.tool-status-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--ll-amber, #d97706);
+		border: 1px solid #1c1917;
+	}
+
+	.tool-status-chip.is-live .tool-status-dot {
+		background: var(--ll-green);
+	}
+
+	.tool-preview-title {
 		font-family: var(--font-heading);
-		font-size: var(--font-size-lg);
-		font-weight: 600;
-		line-height: 1.25;
+		font-size: var(--font-size-xl);
+		font-weight: 700;
+		line-height: 1.22;
 		color: var(--color-text);
 	}
 
-	.tier-blurb {
-		font-size: var(--font-size-xs);
+	.tool-preview-desc {
+		font-size: var(--font-size-sm);
 		line-height: 1.55;
 		color: var(--color-text-secondary);
 	}
 
-	.tier-features {
-		list-style: none;
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-2);
+	.tool-preview-foot {
+		margin-top: auto;
 		padding-top: var(--spacing-3);
-		border-top: 1px solid var(--color-border-subtle);
-		flex: 1;
+		border-top: 1px dashed var(--color-border);
 	}
 
-	.tier-features li {
-		display: flex;
-		align-items: baseline;
-		gap: var(--spacing-2);
-		font-size: var(--font-size-xs);
-		line-height: 1.45;
-		color: var(--color-text-secondary);
+	.tool-preview-link {
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		color: var(--color-accent);
+		text-decoration: none;
 	}
 
-	.tier-foot {
-		padding-top: var(--spacing-3);
+	.tool-preview-link:hover {
+		text-decoration: underline;
 	}
 
-	.tier-cta-btn {
-		width: 100%;
-	}
-
-	/* ── 6. § IV — Writing & Research ── */
+	/* ── 6. § IV — Writing & Field Notes ── */
 	.writing-layout {
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-10);
+		gap: var(--spacing-6);
 	}
 
 	.featured-card {
 		display: block;
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-8);
 		text-decoration: none;
 		color: inherit;
-		box-shadow: var(--shadow-tile-raised);
-		transition:
-			border-color var(--transition-base),
-			box-shadow var(--transition-base),
-			transform var(--transition-base);
+		transition: transform var(--transition-fast);
 	}
 
 	.featured-card:hover {
-		border-color: var(--color-accent);
-		box-shadow: var(--shadow-feature);
+		transform: translateY(-2px);
 	}
 
 	.featured-card-grid {
 		display: grid;
 		grid-template-columns: 200px minmax(0, 1fr);
 		gap: var(--spacing-8);
-		align-items: stretch;
 	}
 
 	.featured-card-aside {
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
-		gap: var(--spacing-4);
 		padding-right: var(--spacing-6);
-		border-right: 1px solid var(--color-border-subtle);
+		border-right: 1.5px dashed var(--color-border);
 	}
 
 	.featured-meta-top,
 	.featured-meta-bottom {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
 		gap: var(--spacing-2);
 	}
 
 	.article-num-badge {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
-		color: var(--color-text);
+		font-weight: 700;
+		color: var(--ll-ink-you);
 	}
 
 	.category-tag {
 		display: inline-block;
-		font-family: var(--font-sans);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
-		padding: 2px var(--spacing-2);
-	}
-
-	.article-date-mono {
+		width: fit-content;
 		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		color: var(--color-muted);
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		background: color-mix(in srgb, var(--ll-hi) 48%, var(--ll-slip));
+		border: 1.3px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		padding: 2px 8px;
+		color: var(--ll-ink);
 	}
 
+	.article-date-mono,
 	.article-read-time {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
 		color: var(--color-muted);
 	}
 
-	.featured-card-body {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-	}
-
 	.featured-eyebrow {
+		display: inline-block;
 		font-family: var(--font-mono);
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: var(--tracking-wider);
+		font-size: 0.72rem;
+		font-weight: 700;
 		text-transform: uppercase;
+		letter-spacing: 0.08em;
 		color: var(--color-amber);
 		margin-bottom: var(--spacing-2);
 	}
@@ -2552,12 +2131,11 @@ const homeFaqJsonLd = {
 	.featured-card-title {
 		font-family: var(--font-heading);
 		font-size: clamp(1.5rem, 2.8vw, 2.125rem);
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.18;
 		letter-spacing: -0.02em;
 		color: var(--color-text);
 		margin-bottom: var(--spacing-3);
-		transition: color var(--transition-fast);
 	}
 
 	.featured-card:hover .featured-card-title {
@@ -2575,17 +2153,13 @@ const homeFaqJsonLd = {
 	.featured-cta {
 		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-accent);
 	}
 
-	/* ── Numbered Article Index ── */
 	.articles-index {
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-2) var(--spacing-6);
-		box-shadow: var(--shadow-tile-raised);
 	}
 
 	.articles-list {
@@ -2595,14 +2169,13 @@ const homeFaqJsonLd = {
 
 	.article-row {
 		display: grid;
-		grid-template-columns: 3.75rem 7.25rem 6.5rem 1fr 4rem;
+		grid-template-columns: 3.75rem 7.25rem 7rem 1fr 4rem;
 		align-items: baseline;
 		gap: var(--spacing-4);
 		padding: var(--spacing-4) 0;
-		border-bottom: 1px solid var(--color-border-subtle);
+		border-bottom: 1px dashed var(--color-border-subtle);
 		text-decoration: none;
 		color: inherit;
-		transition: background var(--transition-fast);
 	}
 
 	.article-row:last-child {
@@ -2616,16 +2189,16 @@ const homeFaqJsonLd = {
 	.article-num {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 500;
+		font-weight: 600;
 		color: var(--color-muted);
 	}
 
 	.article-cat {
-		font-family: var(--font-sans);
+		font-family: var(--font-mono);
 		font-size: 0.6875rem;
-		font-weight: 600;
+		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
+		letter-spacing: 0.05em;
 		color: var(--color-amber);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -2635,10 +2208,9 @@ const homeFaqJsonLd = {
 	.article-title-col {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-base);
-		font-weight: 500;
+		font-weight: 600;
 		line-height: var(--leading-snug);
 		color: var(--color-text);
-		transition: color var(--transition-fast);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -2654,7 +2226,7 @@ const homeFaqJsonLd = {
 
 	.see-all-row {
 		padding: var(--spacing-4) 0 var(--spacing-2);
-		border-top: 1px solid var(--color-border-subtle);
+		border-top: 1.5px dashed var(--color-border);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -2665,83 +2237,12 @@ const homeFaqJsonLd = {
 	.see-all-link {
 		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-accent);
 		text-decoration: none;
 	}
 
-	/* ── 7. § V — FAQ Accordion ── */
-	.faq-list {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-3);
-	}
-
-	.faq-item {
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		box-shadow: var(--shadow-tile-raised);
-		overflow: hidden;
-	}
-
-	.faq-item[open] {
-		border-color: var(--color-accent);
-	}
-
-	.faq-question {
-		list-style: none;
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-4);
-		padding: var(--spacing-5) var(--spacing-6);
-		cursor: pointer;
-		user-select: none;
-	}
-
-	.faq-question::-webkit-details-marker {
-		display: none;
-	}
-
-	.faq-num {
-		font-family: var(--font-mono);
-		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-amber);
-		flex-shrink: 0;
-	}
-
-	.faq-question-text {
-		font-family: var(--font-heading);
-		font-size: var(--font-size-base);
-		font-weight: 600;
-		color: var(--color-text);
-		flex: 1;
-	}
-
-	.faq-icon::before {
-		content: "+";
-		font-family: var(--font-mono);
-		font-size: var(--font-size-lg);
-		font-weight: 600;
-		color: var(--color-accent);
-	}
-
-	.faq-item[open] .faq-icon::before {
-		content: "−";
-	}
-
-	.faq-answer-wrap {
-		padding: 0 var(--spacing-6) var(--spacing-5) calc(var(--spacing-6) + 2rem);
-	}
-
-	.faq-answer {
-		font-size: var(--font-size-sm);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	/* ── 8. § VI — Get in Touch ── */
+	/* ── 8. § V — Get in Touch ── */
 	.get-in-touch-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -2752,23 +2253,16 @@ const homeFaqJsonLd = {
 	.touch-left-card,
 	.touch-form-card {
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-8);
-		box-shadow: var(--shadow-tile-raised);
 		display: flex;
 		flex-direction: column;
-	}
-
-	.touch-left-card {
-		background: var(--color-bg-subtle);
 	}
 
 	.touch-heading,
 	.touch-form-title {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-2xl);
-		font-weight: 600;
+		font-weight: 700;
 		line-height: 1.2;
 		color: var(--color-text);
 		margin-bottom: var(--spacing-3);
@@ -2784,7 +2278,7 @@ const homeFaqJsonLd = {
 	.touch-channel-list {
 		display: flex;
 		flex-direction: column;
-		border-top: 1px solid var(--color-border);
+		border-top: 1.5px dashed var(--color-border);
 		margin-bottom: var(--spacing-6);
 	}
 
@@ -2793,13 +2287,13 @@ const homeFaqJsonLd = {
 		flex-direction: column;
 		gap: 2px;
 		padding: var(--spacing-3) 0;
-		border-bottom: 1px solid var(--color-border-subtle);
+		border-bottom: 1px dashed var(--color-border-subtle);
 	}
 
 	.touch-channel-item dt {
 		font-family: var(--font-mono);
 		font-size: 0.6875rem;
-		font-weight: 600;
+		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-wider);
 		color: var(--color-muted);
@@ -2808,7 +2302,7 @@ const homeFaqJsonLd = {
 	.touch-channel-item dd {
 		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-text);
 		display: flex;
 		align-items: center;
@@ -2819,10 +2313,6 @@ const homeFaqJsonLd = {
 	.touch-channel-item a {
 		color: var(--color-accent);
 		text-decoration: none;
-	}
-
-	.channel-sep {
-		color: var(--color-muted);
 	}
 
 	.touch-left-actions {
@@ -2854,7 +2344,7 @@ const homeFaqJsonLd = {
 	.touch-label {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
-		font-weight: 600;
+		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: var(--tracking-wide);
 		color: var(--color-text);
@@ -2866,17 +2356,14 @@ const homeFaqJsonLd = {
 
 	.touch-input,
 	.touch-select {
-		height: 42px;
+		height: 44px;
 		padding: 0 var(--spacing-3);
 		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
-		color: var(--color-text);
-		background: var(--color-bg);
-		border: 1px solid var(--color-border);
-		border-radius: 8px;
-		/* Inputs carry an intrinsic min-content width (~20ch) that refuses to
-		   shrink, which expanded the 1fr grid track past the mobile viewport.
-		   Force them to fill and shrink within their field. */
+		color: var(--ll-input-ink);
+		background: var(--ll-slip);
+		border: 1.6px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
 		width: 100%;
 		min-width: 0;
 		box-sizing: border-box;
@@ -2887,10 +2374,10 @@ const homeFaqJsonLd = {
 		font-family: var(--font-sans);
 		font-size: var(--font-size-sm);
 		line-height: 1.5;
-		color: var(--color-text);
-		background: var(--color-bg);
-		border: 1px solid var(--color-border);
-		border-radius: 8px;
+		color: var(--ll-input-ink);
+		background: var(--ll-slip);
+		border: 1.6px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
 		resize: vertical;
 		width: 100%;
 		min-width: 0;
@@ -2901,9 +2388,19 @@ const homeFaqJsonLd = {
 	.touch-select:focus,
 	.touch-textarea:focus {
 		outline: none;
-		border-color: var(--color-accent);
+		border-color: var(--ll-focus);
 		box-shadow: 0 0 0 3px var(--color-accent-ring);
 		background: var(--color-surface);
+	}
+
+	.touch-error {
+		padding: var(--spacing-3);
+		border: 1.5px solid var(--ll-red);
+		border-radius: var(--ll-radius-chip);
+		background: color-mix(in srgb, var(--ll-red) 10%, var(--ll-slip));
+		color: var(--ll-red);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
 	}
 
 	.touch-submit-btn {
@@ -2914,9 +2411,9 @@ const homeFaqJsonLd = {
 	.touch-confirmation {
 		margin-top: var(--spacing-5);
 		padding: var(--spacing-5);
-		background: var(--color-bg-subtle);
-		border: 1px solid var(--color-accent);
-		border-radius: var(--radius-lg);
+		background: var(--ll-pad);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-3);
@@ -2925,7 +2422,7 @@ const homeFaqJsonLd = {
 	.touch-conf-title {
 		font-family: var(--font-heading);
 		font-size: var(--font-size-base);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-text);
 	}
 
@@ -2938,7 +2435,7 @@ const homeFaqJsonLd = {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
+		border: 1.4px solid var(--ll-ink);
 		border-radius: 6px;
 		padding: var(--spacing-3);
 		white-space: pre-wrap;
@@ -2955,12 +2452,22 @@ const homeFaqJsonLd = {
 	.empty-state {
 		padding: var(--spacing-12);
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
 		text-align: center;
 	}
 
 	/* ── Responsive Breakpoints ── */
+	@media (max-width: 1080px) {
+		.projects-highlight-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.sticky-notes-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
 	@media (max-width: 960px) {
 		.hero-inner {
 			grid-template-columns: 1fr;
@@ -2980,10 +2487,8 @@ const homeFaqJsonLd = {
 			grid-template-columns: repeat(2, 1fr);
 		}
 
-		.about-home-grid,
-		.cases-grid-six,
 		.capabilities-grid,
-		.tiers-grid,
+		.tools-preview-grid,
 		.get-in-touch-grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -2999,24 +2504,22 @@ const homeFaqJsonLd = {
 			padding-right: 0;
 			padding-bottom: var(--spacing-4);
 			border-right: none;
-			border-bottom: 1px solid var(--color-border-subtle);
+			border-bottom: 1.5px dashed var(--color-border);
 		}
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 680px) {
 		.hero {
-			padding: var(--spacing-6) var(--spacing-4) var(--spacing-8);
+			padding: var(--spacing-6) var(--spacing-4) var(--spacing-6);
 		}
 
 		.hero-inner {
 			padding: var(--spacing-5);
 		}
 
-		/* Stack the two long mono masthead labels so they wrap instead of
-		   forcing the hero (and the page) wider than the mobile viewport. */
 		.hero-masthead {
 			flex-wrap: wrap;
-			gap: var(--spacing-1) var(--spacing-3);
+			gap: var(--spacing-2);
 		}
 
 		.vol-badge,
@@ -3030,35 +2533,27 @@ const homeFaqJsonLd = {
 		}
 
 		.proof-strip {
-			padding: var(--spacing-8) var(--spacing-4);
+			padding: var(--spacing-4) var(--spacing-4) var(--spacing-6);
 		}
 
-		.proof-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.main-sections {
-			padding: var(--spacing-12) var(--spacing-4) var(--spacing-16);
-			gap: var(--spacing-16);
-		}
-
+		.proof-grid,
+		.projects-highlight-grid,
+		.sticky-notes-grid,
 		.touch-row-two {
 			grid-template-columns: 1fr;
 		}
 
-		.case-metrics-three {
-			grid-template-columns: 1fr;
+		.philosophy-board {
+			padding: var(--spacing-5);
 		}
 
-		.case-title-row {
-			flex-direction: column-reverse;
-			align-items: flex-start;
-			gap: var(--spacing-2);
+		.philosophy-sticky {
+			transform: none !important;
 		}
 
-		.case-logo-badge {
-			width: 110px;
-			height: 44px;
+		.main-sections {
+			padding: var(--spacing-10) var(--spacing-4) var(--spacing-16);
+			gap: var(--spacing-14);
 		}
 
 		.article-row {

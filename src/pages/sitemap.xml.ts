@@ -12,7 +12,6 @@ const STATIC_ROUTES: Array<{
 	{ path: "/about", changefreq: "monthly", priority: "0.9" },
 	{ path: "/posts", changefreq: "weekly", priority: "0.9" },
 	{ path: "/projects", changefreq: "monthly", priority: "0.9" },
-	{ path: "/portfolio", changefreq: "monthly", priority: "0.9" },
 	{ path: "/tools", changefreq: "monthly", priority: "0.8" },
 	{ path: "/contact", changefreq: "monthly", priority: "0.8" },
 	{ path: "/ai-information", changefreq: "monthly", priority: "0.8" },

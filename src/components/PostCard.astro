@@ -9,6 +9,8 @@ interface Props {
 	href: string;
 	date?: Date;
 	readingTime?: number;
+	categoryLabel?: string;
+	issueNumber?: string;
 	tags?: Array<{ slug: string; label: string }>;
 	bylines?: ContentBylineCredit[];
 }
@@ -20,6 +22,8 @@ const {
 	href,
 	date,
 	readingTime,
+	categoryLabel,
+	issueNumber,
 	tags,
 	bylines,
 } = Astro.props;
@@ -31,6 +35,13 @@ const formattedDate = date
 			day: "numeric",
 		})
 	: null;
+
+function normalizeAuthorName(name: string | undefined): string {
+	if (!name || name.trim() === "Le Hoang Tin") return "Tin Le Hoang";
+	return name;
+}
+
+const coverBadge = categoryLabel || (tags && tags[0]?.label) || "Field Note";
 ---
 
 <article class="post-card">
@@ -41,7 +52,37 @@ const formattedDate = date
 					<Image image={featuredImage} />
 				</div>
 			) : (
-				<div class="card-placeholder" />
+				<div class="card-placeholder ll-graph-paper" aria-hidden="true">
+					<div class="placeholder-top">
+						<span class="placeholder-kicker">{coverBadge}</span>
+						{issueNumber && <span class="placeholder-issue">№ {issueNumber}</span>}
+					</div>
+					<svg
+						class="placeholder-diagram"
+						viewBox="0 0 260 84"
+						fill="none"
+						aria-hidden="true"
+					>
+						<path
+							d="M14 66 C 58 62, 76 34, 122 38 C 164 42, 188 16, 244 14"
+							stroke="var(--ll-ink-you)"
+							stroke-width="2.4"
+							stroke-linecap="round"
+						/>
+						<path
+							d="M14 72 L 246 72"
+							stroke="var(--ll-ink)"
+							stroke-width="1.4"
+							stroke-dasharray="4 4"
+							opacity="0.45"
+						/>
+						<circle cx="122" cy="38" r="4" fill="var(--ll-hi)" stroke="var(--ll-ink)" stroke-width="1.6" />
+						<circle cx="244" cy="14" r="4.5" fill="var(--ll-marker)" stroke="var(--ll-ink)" stroke-width="1.6" />
+					</svg>
+					<div class="placeholder-foot">
+						<span>TIN LE HOANG · SEO &amp; AI SEARCH R&amp;D</span>
+					</div>
+				</div>
 			)
 		}
 		<div class="card-body">
@@ -50,36 +91,27 @@ const formattedDate = date
 					bylines && bylines.length > 0 && (
 						<>
 							<div class="card-bylines">
-								{bylines.slice(0, 1).map((credit) => (
-									<span class="card-byline">
-										{credit.byline.avatarMediaId && (
-											<img
-												src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
-												alt={credit.byline.displayName}
-												class="card-byline-avatar"
-											/>
-										)}
-										<span class="card-byline-name">
-											{credit.byline.displayName}
+								{bylines.slice(0, 1).map((credit) => {
+									const authorName = normalizeAuthorName(credit.byline.displayName);
+									return (
+										<span class="card-byline">
+											{credit.byline.avatarMediaId ? (
+												<img
+													src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
+													alt={authorName}
+													class="card-byline-avatar"
+												/>
+											) : (
+												<img
+													src="/tin_le_hoang.jpg"
+													alt={authorName}
+													class="card-byline-avatar"
+												/>
+											)}
+											<span class="card-byline-name">{authorName}</span>
 										</span>
-									</span>
-								))}
-								{bylines.length > 1 && (
-									<span
-										class="byline-more"
-										data-tooltip={bylines
-											.slice(1)
-											.map((c) => c.byline.displayName)
-											.join(", ")}
-										title={bylines
-											.slice(1)
-											.map((c) => c.byline.displayName)
-											.join(", ")}
-										tabindex="0"
-									>
-										+{bylines.length - 1}
-									</span>
-								)}
+									);
+								})}
 							</div>
 							{(formattedDate || readingTime) && <span class="meta-dot" />}
 						</>
@@ -87,9 +119,9 @@ const formattedDate = date
 				}
 				{formattedDate && <time>{formattedDate}</time>}
 				{formattedDate && readingTime && <span class="meta-dot" />}
-				{readingTime && <span>{readingTime} min</span>}
+				{readingTime && <span>{readingTime} min read</span>}
 			</div>
-			<h2 class="card-title">{title}</h2>
+			<h3 class="card-title">{title}</h3>
 			{excerpt && <p class="card-excerpt">{excerpt}</p>}
 		</div>
 	</a>
@@ -121,12 +153,14 @@ const formattedDate = date
 	}
 
 	.post-card:hover {
-		transform: translateY(-2px) rotate(-0.4deg);
+		transform: translateY(-2px) rotate(-0.35deg);
 		box-shadow: var(--ll-shadow-paper);
 	}
 
 	.card-link {
-		display: block;
+		display: flex;
+		flex-direction: column;
+		flex: 1;
 		text-decoration: none;
 		color: inherit;
 	}
@@ -140,14 +174,15 @@ const formattedDate = date
 		margin-bottom: var(--spacing-4);
 	}
 
-	.card-image img {
+	.card-image :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		display: block;
 		transition: transform 0.3s ease;
 	}
 
-	.card-link:hover .card-image img {
+	.card-link:hover .card-image :global(img) {
 		transform: scale(1.03);
 	}
 
@@ -155,25 +190,69 @@ const formattedDate = date
 		aspect-ratio: 16 / 10;
 		border-radius: 5px;
 		border: 1.5px solid var(--ll-ink);
-		background: var(--ll-graph);
-		background-image:
-			linear-gradient(to right, color-mix(in srgb, var(--ll-check-rule) 22%, transparent) 1px, transparent 1px),
-			linear-gradient(to bottom, color-mix(in srgb, var(--ll-check-rule) 22%, transparent) 1px, transparent 1px);
-		background-size: 18px 18px;
 		margin-bottom: var(--spacing-4);
+		padding: var(--spacing-3) var(--spacing-4);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		overflow: hidden;
+	}
+
+	.placeholder-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-2);
+	}
+
+	.placeholder-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		background: var(--ll-hi);
+		color: #1c1917;
+		border: 1.3px solid #1c1917;
+		border-radius: var(--ll-radius-chip);
+		padding: 1px 7px;
+	}
+
+	.placeholder-issue {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 700;
+		color: var(--ll-ink-you);
+	}
+
+	.placeholder-diagram {
+		width: 100%;
+		height: 58px;
+		margin: auto 0;
+	}
+
+	.placeholder-foot {
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		font-weight: 600;
+		letter-spacing: 0.07em;
+		color: var(--color-muted);
 	}
 
 	.card-body {
 		flex: 1;
+		display: flex;
+		flex-direction: column;
 	}
 
 	.card-meta {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
-		column-gap: var(--spacing-3);
-		row-gap: 0;
-		font-size: var(--font-size-sm);
+		column-gap: var(--spacing-2);
+		row-gap: 2px;
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
 		color: var(--color-muted);
 		margin-bottom: var(--spacing-2);
 	}
@@ -191,10 +270,12 @@ const formattedDate = date
 	}
 
 	.card-title {
+		font-family: var(--font-heading);
 		font-size: var(--font-size-xl);
-		font-weight: 600;
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-snug);
+		font-weight: 700;
+		line-height: 1.22;
+		letter-spacing: -0.015em;
+		color: var(--color-text);
 		margin-bottom: var(--spacing-2);
 		transition: color var(--transition-fast);
 	}
@@ -204,11 +285,11 @@ const formattedDate = date
 	}
 
 	.card-excerpt {
-		font-size: var(--font-size-base);
-		line-height: var(--leading-relaxed);
+		font-size: var(--font-size-sm);
+		line-height: 1.55;
 		color: var(--color-text-secondary);
 		display: -webkit-box;
-		-webkit-line-clamp: 2;
+		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
@@ -218,85 +299,52 @@ const formattedDate = date
 		flex-wrap: wrap;
 		gap: var(--spacing-2);
 		margin-top: var(--spacing-3);
+		padding-top: var(--spacing-3);
+		border-top: 1px dashed var(--color-border-subtle);
 	}
 
 	.card-tag {
 		display: inline-block;
 		padding: 2px 0.55rem;
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.72rem;
 		font-weight: 600;
 		color: var(--ll-ink);
 		background: var(--ll-slip);
-		border: 1.5px solid var(--ll-ink);
+		border: 1.4px solid var(--ll-ink);
 		border-radius: var(--ll-radius-chip);
-		box-shadow: var(--ll-shadow-hair);
 		text-decoration: none;
-		transition:
-			color var(--transition-fast),
-			background var(--transition-fast);
+		transition: background var(--transition-fast);
 	}
 
 	.card-tag:hover {
-		color: var(--ll-ink);
 		background: color-mix(in srgb, var(--ll-hi) 48%, var(--ll-slip));
 	}
 
-	/* Byline styles */
 	.card-bylines {
 		display: flex;
 		align-items: center;
-		gap: 2px;
+		gap: 4px;
 		white-space: nowrap;
 	}
 
 	.card-byline {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--spacing-1);
+		gap: 6px;
 	}
 
 	.card-byline-avatar {
-		width: var(--avatar-size-xs);
-		height: var(--avatar-size-xs);
+		width: 20px;
+		height: 20px;
 		border-radius: 50%;
 		object-fit: cover;
+		border: 1px solid var(--ll-ink);
 	}
 
 	.card-byline-name {
-		font-weight: 500;
-		color: var(--color-text-secondary);
-	}
-
-	.byline-more {
-		position: relative;
-		font-size: var(--font-size-xs);
-		color: var(--color-muted);
-		margin-left: 2px;
-		cursor: default;
-		border-radius: var(--radius);
-		outline-offset: 2px;
-	}
-
-	.byline-more:focus-visible {
-		outline: 2px solid var(--color-accent);
-	}
-
-	.byline-more[data-tooltip]:hover::after,
-	.byline-more[data-tooltip]:focus-visible::after {
-		content: attr(data-tooltip);
-		position: absolute;
-		bottom: calc(100% + 6px);
-		left: 50%;
-		transform: translateX(-50%);
-		white-space: nowrap;
-		background: var(--color-text);
-		color: var(--color-bg);
-		font-size: var(--font-size-xs);
-		font-weight: 400;
-		padding: var(--spacing-1) var(--spacing-2);
-		border-radius: var(--radius);
-		pointer-events: none;
-		z-index: 10;
+		font-family: var(--font-sans);
+		font-weight: 700;
+		color: var(--color-text);
 	}
 </style>

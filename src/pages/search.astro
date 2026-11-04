@@ -16,26 +16,26 @@ const { items: results } = query
 const suggestedTopics = [
 	{ label: "GEO", query: "GEO" },
 	{ label: "Technical SEO", query: "Technical SEO" },
-	{ label: "Case Study", query: "Case Study" },
+	{ label: "Projects", query: "KPI" },
 	{ label: "AI Search", query: "AI Search" },
-	{ label: "E-E-A-T", query: "E-E-A-T" },
+	{ label: "Agentic SEO", query: "SEO" },
 ];
 ---
 
 <Base
 	title={
 		query
-			? `Search: ${query} — Essays & Case Studies`
-			: "Search Essays & Case Studies"
+			? `Search: ${query} — Essays & Projects`
+			: "Search Essays & Projects"
 	}
-	description="Search the full-text archive of SEO, Generative Engine Optimization (GEO), and multi-market case studies by Le Hoang Tin."
+	description="Search the full-text archive of Technical SEO, Generative Engine Optimization (GEO), AI Search R&D, and projects by Tin Le Hoang."
 >
 	<div class="search-page">
 		<header class="page-header">
 			<span class="editorial-kicker">ARCHIVE SEARCH · FULL-TEXT INDEX</span>
-			<h1 class="page-title">Search Essays &amp; Case Studies</h1>
+			<h1 class="page-title">Search Essays &amp; Projects</h1>
 			<p class="page-lead">
-				Query the complete publication index across technical SEO diagnostics, Generative Engine Optimization (GEO) frameworks, and verified campaign case studies.
+				Query the complete publication index across technical SEO diagnostics, Generative Engine Optimization (GEO) frameworks, and verified campaign projects.
 			</p>
 
 			<form method="get" action="/search" class="search-form" role="search">
@@ -43,9 +43,9 @@ const suggestedTopics = [
 					type="search"
 					name="q"
 					value={query}
-					placeholder="Search keywords, frameworks, or case studies..."
+					placeholder="Search keywords, frameworks, or projects..."
 					class="search-input"
-					aria-label="Search essays and case studies"
+					aria-label="Search essays and projects"
 					autofocus
 				/>
 				<button type="submit" class="btn-primary search-submit">
@@ -129,14 +129,14 @@ const suggestedTopics = [
 									No published essays matched "{query}"
 								</h3>
 								<p class="empty-desc">
-									Try searching for a broader term above, or browse the complete chronological writing archive and campaign case studies.
+									Try searching for a broader term above, or browse the complete chronological writing archive and executed projects.
 								</p>
 								<div class="empty-actions">
 									<a href="/posts" class="btn-secondary">
 										Browse all writing →
 									</a>
 									<a href="/projects" class="btn-secondary">
-										View 6 case studies →
+										Explore projects →
 									</a>
 								</div>
 							</div>
@@ -156,7 +156,7 @@ const suggestedTopics = [
 								Explore full archive →
 							</a>
 							<a href="/projects" class="btn-secondary">
-								Explore case studies →
+								Explore projects →
 							</a>
 						</div>
 					</div>

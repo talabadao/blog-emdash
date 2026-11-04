@@ -28,15 +28,14 @@ interface ProjectItem {
 	task: string;
 	result: string;
 	proofImages?: ProofAsset[];
-	caseStudySlug: string | null;
-	portfolioSlide: string;
+	breakdownSlug: string | null;
 }
 
 const summaryMetrics = [
 	{
 		value: "6",
-		title: "Flagship Projects at GTV SEO",
-		detail: "Nov 2022 – Apr 2025 · Lead & Primary Implementer / Advisor",
+		title: "Executed Multi-Market Projects",
+		detail: "Lead & Primary Implementer / Advisor across 5 industries",
 	},
 	{
 		value: "300K+",
@@ -56,24 +55,25 @@ const summaryMetrics = [
 ];
 
 const filterTabs = [
-	{ id: "all", label: "All (6)" },
-	{ id: "ecommerce", label: "E-Commerce & FMCG" },
-	{ id: "international", label: "Global & Australia" },
-	{ id: "geo", label: "B2B Agency & AI Search (GEO)" },
-	{ id: "travel", label: "European Travel" },
+	{ id: "all", label: "All Projects (6)" },
+	{ id: "ecommerce", label: "E-Commerce & Retail" },
+	{ id: "nutrition", label: "Healthcare & Nutrition" },
+	{ id: "hospitality", label: "Hospitality & Travel" },
+	{ id: "b2b", label: "B2B & AI Search" },
+	{ id: "local", label: "Local Services" },
 ];
 
 const projects: ProjectItem[] = [
 	{
-		id: "indochinalight",
+		id: "project-indochinalight",
 		number: "01",
-		name: "IndochinaLight | Global Dropshipping E-Commerce Project",
+		name: "IndochinaLight | Global Dropshipping E-Commerce",
 		logo: "/logos/indochinalight.png",
 		domain: "Global Storefront (US, Singapore, Italy, Australia)",
 		timeline: "Nov 2024 – Apr 2025 · 6 mos",
-		industry: "Furniture & Lighting Dropshipping",
+		industry: "E-Commerce · Furniture & Lighting",
 		market: "Global",
-		categories: ["ecommerce", "international"],
+		categories: ["ecommerce"],
 		role: "Lead & Primary Implementer (SEO Specialist)",
 		metrics: [
 			{ value: "100%", label: "SEO KPIs in First 3–5 Mos" },
@@ -91,20 +91,19 @@ const projects: ProjectItem[] = [
 				caption: "Shopify Analytics: $7,504.98 Total Sales (+409%) · 19 Orders (+280%) · 6,310 Sessions (+23%)",
 			},
 		],
-		caseStudySlug: null,
-		portfolioSlide: "/portfolio#slide-indochinalight",
+		breakdownSlug: null,
 	},
 	{
-		id: "repair-au",
+		id: "project-repair-vic",
 		number: "02",
-		name: "Repair Centre VIC | Electronic Equipment Service Project",
+		name: "Repair Centre VIC | Electronic Equipment Service",
 		logo: "/logos/repair-centre-vic.png",
 		domain: "repaircentrevic.com.au",
 		domainUrl: "https://repaircentrevic.com.au/",
 		timeline: "Feb 2025 · 1 mo",
-		industry: "Electronic Equipment Service",
+		industry: "Local Services · Electronics Repair",
 		market: "Australia",
-		categories: ["international"],
+		categories: ["local"],
 		role: "Advisor & Implementer Achieving Project-End KPIs (SEO Specialist)",
 		metrics: [
 			{ value: "Top 3–5", label: "AU Rankings in 2 Weeks" },
@@ -115,20 +114,19 @@ const projects: ProjectItem[] = [
 			"Audited Website, identified Keyword Cannibalization and Duplicate Content. Strategized optimization for final project month to hit KPIs.",
 		result:
 			'Achieved Top 3–5 rankings for "iPhone ... screen repair", "Samsung ... screen repair" in the Australian market within 2 weeks. Achieved 75% TOP 10 KPI (from 55%), 30% TOP 5 KPI (from 15%), 10% TOP 3 KPI (from 5%), and 85% overall KPI after 2 weeks of Content & Onsite Audit.',
-		caseStudySlug: "top-3-rankings-in-two-weeks",
-		portfolioSlide: "/portfolio#slide-repair-vic",
+		breakdownSlug: "top-3-rankings-in-two-weeks",
 	},
 	{
-		id: "gtv-agency",
+		id: "project-gtv-seo",
 		number: "03",
-		name: "GTV SEO Project | B2B SEO Agency",
+		name: "GTV SEO | B2B SEO Agency & AI Search",
 		logo: "/logos/gtv-seo.png",
 		domain: "gtvseo.com",
 		domainUrl: "https://gtvseo.com/",
 		timeline: "Apr 2023 – Dec 2024 · 1 yr 9 mos",
-		industry: "B2B SEO Agency & GEO",
+		industry: "B2B Agency & AI Search (GEO)",
 		market: "Vietnam",
-		categories: ["geo"],
+		categories: ["b2b"],
 		role: "Lead & Primary Implementer (SEO Specialist)",
 		metrics: [
 			{ value: "Top 1", label: "ChatGPT, Grok & Claude" },
@@ -139,20 +137,19 @@ const projects: ProjectItem[] = [
 			"Executed tasks per plan (Schema, Content Audit, balanced Internal Linking, Crawl optimization, Cloud Stack, Guest Posts, PR articles, User Traffic, etc.). Applied AI to write and publish 40 quality articles/month for the website.",
 		result:
 			'Achieved Top 1 recommendation for "seo agency hcm" & "công ty seo hcm" on AI search engines (ChatGPT, Grok, Claude). Achieved stable Top 1–3 rankings for "báo giá seo", "khóa học seo", "seo agency", "thiết kế website chuẩn seo". Maintained stable Top 5–7 rankings for "dịch vụ seo hcm", "đào tạo seo" in 6 months using White Hat SEO methods in a Black Hat-dominated industry.',
-		caseStudySlug: "geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok",
-		portfolioSlide: "/portfolio#slide-gtv-seo",
+		breakdownSlug: "geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok",
 	},
 	{
-		id: "vinamilk",
+		id: "project-vinamilk",
 		number: "04",
-		name: "Vinamilk | Nutrition E-Commerce Project",
+		name: "Vinamilk | Enterprise Nutrition E-Commerce",
 		logo: "/logos/vinamilk.png",
 		domain: "vinamilk.com.vn",
 		domainUrl: "https://www.vinamilk.com.vn/",
 		timeline: "Nov 2023 – Mar 2024 · 5 mos",
-		industry: "Nutrition E-Commerce (Enterprise FMCG)",
+		industry: "Healthcare & Nutrition (Enterprise FMCG)",
 		market: "Vietnam",
-		categories: ["ecommerce"],
+		categories: ["nutrition", "ecommerce"],
 		role: "Lead & Primary Implementer (SEO Specialist)",
 		metrics: [
 			{ value: "300K/mo", label: "GSC Clicks (826K+ Total)" },
@@ -170,17 +167,16 @@ const projects: ProjectItem[] = [
 				caption: "Google Search Console: 826K+ Total Clicks · 15.9M Impressions · 300K Clicks/Month Peak",
 			},
 		],
-		caseStudySlug: "scaling-vinamilk-to-300k-monthly-organic-clicks",
-		portfolioSlide: "/portfolio#slide-vinamilk",
+		breakdownSlug: "scaling-vinamilk-to-300k-monthly-organic-clicks",
 	},
 	{
-		id: "shadow-vn",
+		id: "project-shadow-vietnam",
 		number: "05",
-		name: "Shadow Vietnam | Flashlight E-Commerce Project",
+		name: "Shadow Vietnam | Tactical Lighting E-Commerce",
 		logo: "/logos/shadow-vn.png",
 		domain: "shadow.vn",
 		timeline: "Apr 2023 – Nov 2023 · 8 mos",
-		industry: "Tactical Flashlight E-Commerce",
+		industry: "E-Commerce · Retail & B2G",
 		market: "Vietnam",
 		categories: ["ecommerce"],
 		role: "Lead & Primary Implementer (SEO Executive)",
@@ -205,20 +201,19 @@ const projects: ProjectItem[] = [
 				caption: "GA4 Traffic & Engagement: 57,311 Users · 71,291 Sessions",
 			},
 		],
-		caseStudySlug: null,
-		portfolioSlide: "/portfolio#slide-shadow-vietnam",
+		breakdownSlug: null,
 	},
 	{
-		id: "eurotravel",
+		id: "project-eurotravel",
 		number: "06",
-		name: "EuroTravel | European Travel Project",
+		name: "EuroTravel | Luxury European Travel",
 		logo: "/logos/eurotravel.png",
 		domain: "eurotravel.com.vn",
 		domainUrl: "https://eurotravel.com.vn/",
 		timeline: "Nov 2022 – May 2023 · 7 mos",
-		industry: "European Travel",
+		industry: "Hospitality & Travel",
 		market: "Vietnam",
-		categories: ["travel"],
+		categories: ["hospitality"],
 		role: "Lead & Primary Implementer (SEO Trainee)",
 		metrics: [
 			{ value: "100K/mo", label: "Monthly Traffic (102.5K Peak)" },
@@ -236,44 +231,43 @@ const projects: ProjectItem[] = [
 				caption: "Semrush Domain Overview: 102,544 Monthly Organic Traffic · 80,000 GSC Clicks/Month",
 			},
 		],
-		caseStudySlug: null,
-		portfolioSlide: "/portfolio#slide-eurotravel",
+		breakdownSlug: null,
 	},
 ];
 ---
 
 <Base
-	title="Case Studies & Verifiable SEO/GEO Projects"
-	description="6 flagship SEO and Generative Engine Optimization (GEO) projects led by Le Hoang Tin at GTV SEO — IndochinaLight, Repair Centre VIC, GTV SEO, Vinamilk, Shadow Vietnam, and EuroTravel."
+	title="Projects — Executed SEO & AI Search Campaigns"
+	description="Executed SEO and Generative Engine Optimization (GEO) projects led by Tin Le Hoang across E-Commerce, Healthcare & Nutrition, Hospitality & Travel, B2B AI Search, and Local Services."
 >
 	<div class="projects-page">
 		<!-- ── Page Header ── -->
-		<header class="page-header">
+		<header class="page-header ll-tape-top">
 			<div class="page-header-top">
 				<div>
-					<span class="editorial-kicker">VERIFIED CASE STUDIES · GTV SEO TENURE (NOV 2022 – APR 2025)</span>
-					<h1 class="page-title">6 Flagship SEO &amp; GEO Case Studies</h1>
+					<span class="editorial-kicker">EXECUTED PROJECTS · VERIFIED ANALYTICS &amp; REVENUE PROOF</span>
+					<h1 class="page-title">Executed SEO &amp; GEO Projects</h1>
 					<p class="page-lead">
-						Every campaign below reflects verified execution as Lead &amp; Primary Implementer or Advisor at <strong>GTV SEO</strong> across global dropshipping e-commerce, Australian local services, B2B agency GEO, enterprise FMCG nutrition, tactical retail, and European tourism.
+						A filterable index of organic search and AI visibility campaigns led by <strong>Tin Le Hoang</strong> across global e-commerce, healthcare &amp; nutrition, hospitality &amp; travel, B2B AI search, and Australian local services.
 					</p>
 				</div>
 				<div class="page-header-actions">
-					<a href="/portfolio" class="btn-primary">
-						Open Visual Portfolio Deck (/portfolio) →
-					</a>
-					<a href="/#get-in-touch" class="btn-secondary">
+					<a href="/contact" class="btn-primary">
 						Get in Touch →
+					</a>
+					<a href="/tools" class="btn-secondary">
+						Explore Free Tools →
 					</a>
 				</div>
 			</div>
 		</header>
 
 		<!-- ── Summary Proof Bar ── -->
-		<section class="summary-proof-bar" aria-label="Campaign portfolio summary metrics">
+		<section class="summary-proof-bar" aria-label="Project archive summary metrics">
 			<div class="summary-proof-grid">
 				{
 					summaryMetrics.map((item) => (
-						<div class="summary-proof-card">
+						<div class="summary-proof-card ll-graph-paper">
 							<span class="summary-proof-value">{item.value}</span>
 							<span class="summary-proof-title">{item.title}</span>
 							<span class="summary-proof-detail">{item.detail}</span>
@@ -283,16 +277,16 @@ const projects: ProjectItem[] = [
 			</div>
 		</section>
 
-		<!-- ── § I — Filterable Case Study Archive ── -->
+		<!-- ── § I — Filterable Projects Archive ── -->
 		<section class="archive-section" aria-labelledby="archive-heading">
 			<div class="section-index-header">
 				<span class="section-index-badge">§ I</span>
 				<h2 class="section-index-title" id="archive-heading">
-					Campaign Breakdowns · Role → Task Executed → Verified Result
+					Projects by Industry · Scope → Execution → Verified Outcome
 				</h2>
 				<span class="section-index-rule" aria-hidden="true"></span>
 				<span class="filter-status-mono" id="projects-count-label">
-					Showing 6 of 6 campaigns
+					Showing 6 of 6 projects
 				</span>
 			</div>
 
@@ -371,7 +365,7 @@ const projects: ProjectItem[] = [
 							</div>
 
 							<!-- Highlighted KPI Metrics Box -->
-							<div class="kpi-box" aria-label="Verified campaign KPIs">
+							<div class="kpi-box ll-graph-paper" aria-label="Verified campaign KPIs">
 								{project.metrics.map((m) => (
 									<div class="kpi-item">
 										<span class="kpi-value">{m.value}</span>
@@ -425,24 +419,22 @@ const projects: ProjectItem[] = [
 
 							<!-- Card Footer Action -->
 							<div class="card-footer">
-								<a href={project.portfolioSlide} class="card-action-link primary-action">
-									View visual deck slide →
-								</a>
-								{project.caseStudySlug ? (
+								{project.breakdownSlug ? (
 									<a
-										href={`/posts/${project.caseStudySlug}`}
-										class="card-action-link secondary-action"
+										href={`/posts/${project.breakdownSlug}`}
+										class="card-action-link primary-action"
 									>
-										Read full case study →
+										Read detailed field note →
 									</a>
 								) : (
-									<a
-										href={`/contact?project=${project.id}`}
-										class="card-action-link secondary-action"
-									>
-										Get in Touch →
-									</a>
+									<span class="card-verified-tag">Verified Analytics Proof</span>
 								)}
+								<a
+									href="/contact"
+									class="card-action-link secondary-action"
+								>
+									Discuss a similar project →
+								</a>
 							</div>
 						</article>
 					))
@@ -451,21 +443,21 @@ const projects: ProjectItem[] = [
 		</section>
 
 		<!-- ── Bottom CTA Banner ── -->
-		<section class="bottom-cta-banner" aria-labelledby="projects-cta-heading">
+		<section class="bottom-cta-banner ll-pad-paper" aria-labelledby="projects-cta-heading">
 			<div class="cta-banner-content">
-				<span class="editorial-kicker">NEXT CAMPAIGN · YOUR DOMAIN</span>
+				<span class="editorial-kicker">QUESTIONS OR COLLABORATION</span>
 				<h2 class="cta-banner-title" id="projects-cta-heading">
-					Want comparable organic growth or #1 AI search citations for your brand?
+					Want to discuss Technical SEO, AI Search R&amp;D, or an organic growth challenge?
 				</h2>
 				<p class="cta-banner-desc">
-					Explore the full 10-slide Visual Strategy Deck or reach out directly with your website URL and growth objectives.
+					Reach out directly to compare notes on search architecture, entity optimization, or upcoming projects — or test your domain right now with my free interactive SEO &amp; GEO tools.
 				</p>
 				<div class="cta-banner-actions">
-					<a href="/#get-in-touch" class="btn-primary">
+					<a href="/contact" class="btn-primary">
 						Get in Touch →
 					</a>
-					<a href="/portfolio" class="btn-secondary">
-						Open Visual Portfolio Deck (/portfolio) →
+					<a href="/tools" class="btn-secondary">
+						Try Free SEO &amp; GEO Tools (/tools) →
 					</a>
 				</div>
 			</div>
@@ -531,7 +523,7 @@ const projects: ProjectItem[] = [
 		});
 
 		if (countLabel) {
-			countLabel.textContent = `Showing ${visibleCount} of ${totalCount} campaigns`;
+			countLabel.textContent = `Showing ${visibleCount} of ${totalCount} projects`;
 		}
 	}
 
@@ -1059,6 +1051,15 @@ const projects: ProjectItem[] = [
 
 	.card-action-link.secondary-action:hover {
 		color: var(--color-accent);
+	}
+
+	.card-verified-tag {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--ll-ink-you);
 	}
 
 	/* ── Bottom CTA Banner ── */

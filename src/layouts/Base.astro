@@ -47,8 +47,8 @@ const globalEntityGraph = {
 		{
 			"@type": "Person",
 			"@id": "https://tinlehoang.info.vn/#person",
-			name: "Le Hoang Tin",
-			alternateName: ["Tin Le Hoang", "Lê Hoàng Tín"],
+			name: "Tin Le Hoang",
+			alternateName: ["Le Hoang Tin", "Lê Hoàng Tín"],
 			jobTitle: "Senior SEO & GEO Specialist",
 			url: "https://tinlehoang.info.vn",
 			image: "https://tinlehoang.info.vn/tin_le_hoang.jpg",
@@ -64,26 +64,22 @@ const globalEntityGraph = {
 				name: "GTV SEO",
 				url: "https://gtvseo.com",
 			},
-			alumniOf: {
-				"@type": "CollegeOrUniversity",
-				name: "University of Economics Ho Chi Minh City (UEH)",
-			},
 			sameAs: ["https://www.linkedin.com/in/tin-le-hoang"],
 			knowsAbout: [
 				"Search Engine Optimization",
 				"Generative Engine Optimization",
 				"Technical SEO",
+				"AI Search R&D",
+				"Agentic SEO",
 				"Semantic SEO",
 				"Entity SEO",
-				"AI Search Optimization",
-				"Content Strategy",
 			],
 		},
 		{
 			"@type": "WebSite",
 			"@id": "https://tinlehoang.info.vn/#website",
 			url: "https://tinlehoang.info.vn",
-			name: "Le Hoang Tin — Senior SEO & GEO Specialist",
+			name: "Tin Le Hoang — Senior SEO & GEO Specialist",
 			publisher: {
 				"@id": "https://tinlehoang.info.vn/#person",
 			},
@@ -107,15 +103,16 @@ const menu = await getMenu("primary");
 const defaultNavItems = [
 	{ label: "About", url: "/about", target: undefined },
 	{ label: "Blog", url: "/posts", target: undefined },
-	{ label: "Cases", url: "/projects", target: undefined },
-	{ label: "Resources", url: "/tools", target: undefined },
-	{ label: "Portfolio", url: "/portfolio", target: undefined },
+	{ label: "Projects", url: "/projects", target: undefined },
+	{ label: "Tools", url: "/tools", target: undefined },
 	{ label: "Contact", url: "/contact", target: undefined },
 ];
 const hasUpdatedPrimaryMenu =
-	menu?.items?.length === 6 &&
+	menu?.items?.length === 5 &&
 	menu.items[0]?.url === "/about" &&
-	menu.items.some((item) => item.url === "/portfolio");
+	menu.items.some((item) => item.label === "Projects" && item.url === "/projects") &&
+	menu.items.some((item) => item.label === "Tools" && item.url === "/tools") &&
+	!menu.items.some((item) => item.url === "/portfolio");
 const navItems =
 	menu?.items?.length && hasUpdatedPrimaryMenu ? menu.items : defaultNavItems;
 
@@ -322,21 +319,17 @@ const isLoggedIn = !!Astro.locals.user;
 						<a href="/" class="footer-brand-inner">
 							<img
 								src="/tin_le_hoang.jpg"
-								alt="Le Hoang Tin"
+								alt="Tin Le Hoang"
 								class="footer-avatar"
 								width="44"
 								height="44"
 								loading="lazy"
 							/>
 							<div>
-								<div class="footer-logo">Le Hoang Tin</div>
+								<div class="footer-logo">Tin Le Hoang</div>
 								<p class="footer-tagline">{siteTagline}</p>
 							</div>
 						</a>
-						<div class="ll-stamp footer-stamp" aria-label="White Hat SEO and GEO Verified">
-							<span class="ll-stamp-main">WHITE HAT SEO</span>
-							<span class="ll-stamp-sub">entity &amp; geo field notes</span>
-						</div>
 					</div>
 					<div class="footer-nav">
 						<h4 class="footer-heading">Work</h4>
@@ -350,7 +343,7 @@ const isLoggedIn = !!Astro.locals.user;
 						<h4 class="footer-heading">Resources</h4>
 						<ul class="footer-links">
 							<li><a href="/posts">Blog</a></li>
-							<li><a href="/projects">Case Studies</a></li>
+							<li><a href="/projects">Projects</a></li>
 							<li><a href="/tools">Tools</a></li>
 						</ul>
 					</div>
@@ -358,20 +351,12 @@ const isLoggedIn = !!Astro.locals.user;
 						<h4 class="footer-heading">Contact</h4>
 						<ul class="footer-links">
 							<li><a href="mailto:tinledoihoa@gmail.com">Email: tinledoihoa@gmail.com</a></li>
-							<li><a href="tel:+84357669476">Phone / Zalo: 0357.669.476</a></li>
+							<li><a href="tel:+84357669476">Phone: 0357.669.476</a></li>
 							<li>
 								<a href="https://www.linkedin.com/in/tin-le-hoang" target="_blank" rel="noopener noreferrer">
 									LinkedIn
 								</a>
 							</li>
-						</ul>
-					</div>
-					<div class="footer-nav">
-						<h4 class="footer-heading">Index &amp; Feeds</h4>
-						<ul class="footer-links">
-							<li><a href="/sitemap.xml">Sitemap</a></li>
-							<li><a href="/llms.txt">llms.txt</a></li>
-							<li><a href="/rss.xml">RSS Feed</a></li>
 						</ul>
 					</div>
 				</div>
@@ -1067,7 +1052,7 @@ const isLoggedIn = !!Astro.locals.user;
 
 			.footer-grid {
 				display: grid;
-				grid-template-columns: 1.65fr 0.95fr 1fr 1.4fr 0.95fr;
+				grid-template-columns: 1.55fr 0.95fr 0.95fr 1.35fr;
 				gap: var(--spacing-8);
 				margin-bottom: var(--spacing-10);
 			}

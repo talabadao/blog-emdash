@@ -1,6 +1,8 @@
 ---
 import { getEmDashCollection, getTermsForEntries } from "emdash";
 import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+import NewsletterBox from "../../components/NewsletterBox.astro";
 import { getReadingTime } from "../../utils/reading-time";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
@@ -9,14 +11,14 @@ const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
 
 Astro.cache.set(cacheHint);
 
-const categoriesByEntry =
-	posts.length > 0
-		? await getTermsForEntries(
-				"posts",
-				posts.map((p) => p.data.id),
-				"category",
-			)
-		: new Map();
+const entryIds = posts.map((p) => p.data.id);
+const [categoriesByEntry, tagsByEntry] =
+	entryIds.length > 0
+		? await Promise.all([
+				getTermsForEntries("posts", entryIds, "category"),
+				getTermsForEntries("posts", entryIds, "tag"),
+			])
+		: [new Map(), new Map()];
 
 function formatDate(date: Date | null | undefined): string {
 	if (!date) return "";
@@ -29,6 +31,15 @@ function formatIssueNumber(
 ): string {
 	return String(num ?? fallback).padStart(2, "0");
 }
+
+function normalizeCategoryLabel(slug: string, label: string): string {
+	if (slug === "case-study" || label.toLowerCase() === "case study") {
+		return "Projects";
+	}
+	return label;
+}
+
+const latestVisualPosts = posts.slice(0, 3);
 
 // Group posts by year for the archive view
 type PostWithMeta = {
@@ -45,12 +56,17 @@ const discoveredLabels = new Map<string, string>();
 posts.forEach((post, index) => {
 	const cats = categoriesByEntry.get(post.data.id) ?? [];
 	const category =
-		cats.length > 0 ? { slug: cats[0].slug, label: cats[0].label } : null;
+		cats.length > 0
+			? {
+					slug: cats[0].slug,
+					label: normalizeCategoryLabel(cats[0].slug, cats[0].label),
+				}
+			: null;
 	const categorySlugs = cats.map((c: { slug: string; label: string }) => c.slug);
 
 	for (const c of cats) {
 		categoryCounts.set(c.slug, (categoryCounts.get(c.slug) ?? 0) + 1);
-		discoveredLabels.set(c.slug, c.label);
+		discoveredLabels.set(c.slug, normalizeCategoryLabel(c.slug, c.label));
 	}
 
 	const year = post.data.publishedAt?.getFullYear() ?? 0;
@@ -65,8 +81,8 @@ const years = [...grouped.keys()].sort((a, b) => b - a);
 // Core editorial categories + any extra active categories in the CMS
 const coreCategories = [
 	{ slug: "seo", label: "SEO" },
-	{ slug: "ai", label: "AI" },
-	{ slug: "case-study", label: "Case Study" },
+	{ slug: "ai", label: "AI Search" },
+	{ slug: "case-study", label: "Projects" },
 	{ slug: "agency", label: "Agency" },
 	{ slug: "tools", label: "Tools" },
 ];
@@ -83,25 +99,72 @@ const filterCategories = [...coreCategories, ...extraCategories];
 ---
 
 <Base
-	title="Writing on SEO, AI Search & Growth"
-	description="Full publication archive by Le Hoang Tin — technical SEO, Generative Engine Optimization (GEO), semantic content strategy, and campaign case studies."
+	title="Blog — Technical SEO, AI Search R&D & Field Notes"
+	description="Essays, technical breakdowns, and AI Search (GEO) field notes by Tin Le Hoang — Senior SEO & GEO Specialist."
 >
 	<div class="posts-page">
 		<!-- ── Page Header ── -->
-		<header class="page-header">
-			<span class="editorial-kicker">PUBLICATION ARCHIVE · VOL. I</span>
+		<header class="page-header ll-tape-top">
+			<span class="editorial-kicker">PUBLICATION &amp; FIELD NOTES · TIN LE HOANG</span>
 			<h1 class="page-title">Writing on SEO, AI Search &amp; Growth</h1>
 			<p class="page-description">
-				{posts.length} {posts.length === 1 ? "published essay" : "published essays"} and field notes on technical SEO, Generative Engine Optimization (GEO), semantic topical authority, and verifiable multi-market case studies.
+				{posts.length} {posts.length === 1 ? "published essay" : "published essays"} and field notes by <strong>Tin Le Hoang</strong> covering Technical SEO architecture, Generative Engine Optimization (GEO), Agentic SEO workflows, and project breakdowns.
 			</p>
 		</header>
 
-		<!-- ── § I — Interactive Filter Bar & Archive ── -->
-		<section class="archive-section" aria-labelledby="archive-section-title">
+		<!-- ── § I — Latest Articles Visual Grid ── -->
+		{
+			latestVisualPosts.length > 0 && (
+				<section class="latest-grid-section" aria-labelledby="latest-articles-title">
+					<div class="section-index-header">
+						<span class="section-index-badge">§ I</span>
+						<h2 class="section-index-title" id="latest-articles-title">
+							Latest Articles · Featured Field Notes
+						</h2>
+						<span class="section-index-rule" aria-hidden="true"></span>
+						<a href="#archive-section" class="section-index-link">
+							Jump to full index →
+						</a>
+					</div>
+
+					<div class="latest-posts-grid">
+						{latestVisualPosts.map((p, idx) => {
+							const cats = categoriesByEntry.get(p.data.id) ?? [];
+							const tags = tagsByEntry.get(p.data.id) ?? [];
+							const primaryCat =
+								cats.length > 0
+									? normalizeCategoryLabel(cats[0].slug, cats[0].label)
+									: undefined;
+							const issueNum = formatIssueNumber(p.data.number, posts.length - idx);
+							return (
+								<PostCard
+									title={p.data.title}
+									excerpt={p.data.excerpt}
+									featuredImage={p.data.featured_image}
+									href={`/posts/${p.id}`}
+									date={p.data.publishedAt ?? undefined}
+									readingTime={getReadingTime(p.data.content)}
+									categoryLabel={primaryCat}
+									issueNumber={issueNum}
+									tags={tags.map((t: { slug: string; label: string }) => ({
+										slug: t.slug,
+										label: t.label,
+									}))}
+									bylines={p.data.bylines ?? []}
+								/>
+							);
+						})}
+					</div>
+				</section>
+			)
+		}
+
+		<!-- ── § II — Interactive Filter Bar & Chronological Archive ── -->
+		<section id="archive-section" class="archive-section" aria-labelledby="archive-section-title">
 			<div class="section-index-header">
-				<span class="section-index-badge">§ I</span>
+				<span class="section-index-badge">§ II</span>
 				<h2 class="section-index-title" id="archive-section-title">
-					Chronological Index · Issue Archive
+					Complete Archive · Filter by Topic
 				</h2>
 				<span class="section-index-rule" aria-hidden="true"></span>
 				<span
@@ -148,7 +211,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 				</div>
 
 				<a href="/search" class="search-archive-link">
-					Search archive ⌘K →
+					Search archive →
 				</a>
 			</div>
 
@@ -220,6 +283,11 @@ const filterCategories = [...coreCategories, ...extraCategories];
 					</div>
 				)
 			}
+		</section>
+
+		<!-- ── Newsletter Signup ── -->
+		<section class="blog-newsletter-section" aria-label="Blog newsletter signup">
+			<NewsletterBox source="blog" />
 		</section>
 	</div>
 </Base>
@@ -301,20 +369,16 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		gap: var(--spacing-14, 3.5rem);
 	}
 
-	/* ── Page Header ── */
 	.page-header {
-		max-width: 760px;
-		padding-bottom: var(--spacing-10);
-		border-bottom: 1px solid var(--color-border);
+		max-width: 100%;
 	}
 
 	.page-title {
 		font-family: var(--font-heading);
 		font-size: clamp(2.25rem, 4.8vw, 3.5rem);
-		font-weight: 600;
-		font-style: normal;
+		font-weight: 700;
 		line-height: 1.1;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.025em;
 		color: var(--color-text);
 		margin-bottom: var(--spacing-4);
 	}
@@ -324,10 +388,21 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		font-size: var(--font-size-lg);
 		line-height: var(--leading-relaxed);
 		color: var(--color-text-secondary);
-		max-width: 64ch;
+		max-width: 66ch;
 	}
 
-	/* ── Section Index & Filter Bar ── */
+	.page-description strong {
+		color: var(--color-text);
+	}
+
+	/* ── § I — Latest Posts Visual Grid ── */
+	.latest-posts-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--spacing-6);
+	}
+
+	/* ── § II — Filter Bar & Archive ── */
 	.archive-counter {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
@@ -341,7 +416,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		justify-content: space-between;
 		gap: var(--spacing-4);
 		flex-wrap: wrap;
-		margin-bottom: var(--spacing-10);
+		margin-bottom: var(--spacing-8);
 	}
 
 	.filter-pills {
@@ -356,64 +431,38 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		align-items: center;
 		gap: 6px;
 		padding: 7px var(--spacing-4);
-		border-radius: var(--radius-full);
-		border: 1px solid var(--color-border);
-		background: var(--color-surface);
-		color: var(--color-text-secondary);
 		font-family: var(--font-sans);
 		font-size: var(--font-size-xs);
-		font-weight: 600;
+		font-weight: 700;
+		color: var(--color-text-secondary);
 		cursor: pointer;
-		transition:
-			background-color var(--transition-fast),
-			color var(--transition-fast),
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast);
-	}
-
-	.filter-pill:hover {
-		border-color: var(--color-accent);
-		color: var(--color-text);
-	}
-
-	.filter-pill.active {
-		background: var(--color-accent);
-		border-color: var(--color-accent);
-		color: var(--color-on-accent);
-		box-shadow: var(--shadow-tile-raised);
 	}
 
 	.pill-count {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		font-weight: 500;
+		font-size: 0.74rem;
+		font-weight: 600;
 		opacity: 0.85;
 	}
 
 	.search-archive-link {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 600;
-		color: var(--color-accent);
+		font-weight: 700;
+		color: var(--ll-ink);
 		text-decoration: none;
-		padding: 6px var(--spacing-3);
-		border-radius: var(--radius-full);
-		border: 1px solid color-mix(in srgb, var(--color-accent) 30%, var(--color-border));
-		background: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
+		padding: 6px var(--spacing-4);
+		border-radius: var(--ll-radius-chip);
+		border: 1.5px solid var(--ll-ink);
+		background: var(--ll-slip);
+		box-shadow: var(--ll-shadow-hair);
 		white-space: nowrap;
-		transition:
-			background-color var(--transition-fast),
-			border-color var(--transition-fast),
-			color var(--transition-fast);
 	}
 
 	.search-archive-link:hover {
-		background: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
-		border-color: var(--color-accent);
-		color: var(--color-accent-hover);
+		background: color-mix(in srgb, var(--ll-hi) 48%, var(--ll-slip));
 	}
 
-	/* ── Archive Year Groups & Surface Card Rows ── */
 	.archive {
 		display: flex;
 		flex-direction: column;
@@ -435,7 +484,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 	.year-label {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
-		font-weight: 600;
+		font-weight: 700;
 		letter-spacing: var(--tracking-wider);
 		color: var(--color-amber);
 		margin: 0;
@@ -444,8 +493,8 @@ const filterCategories = [...coreCategories, ...extraCategories];
 
 	.year-rule {
 		flex: 1;
-		height: 1px;
-		background: var(--color-border-subtle);
+		height: 0;
+		border-top: 1.5px dashed var(--color-border);
 	}
 
 	.year-count {
@@ -457,10 +506,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 
 	.articles-index {
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-2) var(--spacing-6);
-		box-shadow: var(--shadow-tile-raised);
 	}
 
 	.article-list {
@@ -474,7 +520,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		align-items: baseline;
 		gap: var(--spacing-4);
 		padding: var(--spacing-4) var(--spacing-2);
-		border-bottom: 1px solid var(--color-border-subtle);
+		border-bottom: 1px dashed var(--color-border-subtle);
 		text-decoration: none;
 		color: inherit;
 		border-radius: var(--radius);
@@ -486,7 +532,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 	}
 
 	.article-row:hover {
-		background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+		background: color-mix(in srgb, var(--ll-hi) 26%, transparent);
 	}
 
 	.article-row:hover .article-title-col {
@@ -496,7 +542,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 	.article-num {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-xs);
-		font-weight: 600;
+		font-weight: 700;
 		color: var(--color-muted);
 		white-space: nowrap;
 	}
@@ -516,16 +562,16 @@ const filterCategories = [...coreCategories, ...extraCategories];
 
 	.article-cat-pill {
 		display: inline-block;
-		font-family: var(--font-sans);
-		font-size: 0.6875rem;
-		font-weight: 600;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-amber);
-		background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--color-amber) 28%, transparent);
-		border-radius: var(--radius);
-		padding: 1px var(--spacing-2);
+		letter-spacing: 0.05em;
+		color: var(--ll-ink);
+		background: color-mix(in srgb, var(--ll-hi) 46%, var(--ll-slip));
+		border: 1.3px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		padding: 1px 7px;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -536,7 +582,7 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		font-size: var(--font-size-base);
 		line-height: var(--leading-snug);
 		color: var(--color-text);
-		font-weight: 500;
+		font-weight: 600;
 		transition: color var(--transition-fast);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -553,15 +599,12 @@ const filterCategories = [...coreCategories, ...extraCategories];
 
 	.empty-card {
 		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 		padding: var(--spacing-12) var(--spacing-6);
 		text-align: center;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: var(--spacing-4);
-		box-shadow: var(--shadow-tile-raised);
 	}
 
 	.empty {
@@ -569,8 +612,11 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		color: var(--color-muted);
 	}
 
-	/* ── Responsive ── */
-	@media (max-width: 900px) {
+	@media (max-width: 980px) {
+		.latest-posts-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.article-row {
 			grid-template-columns: 3.25rem 1fr auto;
 			grid-template-rows: auto auto;
@@ -603,9 +649,13 @@ const filterCategories = [...coreCategories, ...extraCategories];
 		}
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: 640px) {
 		.posts-page {
 			padding: var(--spacing-8) var(--spacing-4) var(--spacing-16);
+		}
+
+		.latest-posts-grid {
+			grid-template-columns: 1fr;
 		}
 
 		.articles-index {

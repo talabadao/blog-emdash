@@ -2,13 +2,13 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Le Hoang Tin — SEO & Blog",
-		"description": "Personal blog and portfolio of Le Hoang Tin, Senior SEO & GEO Specialist",
-		"author": "Le Hoang Tin"
+		"name": "Tin Le Hoang — SEO & GEO Blog",
+		"description": "Personal blog, SEO & GEO research, projects, and tools by Tin Le Hoang — Senior SEO & GEO Specialist",
+		"author": "Tin Le Hoang"
 	},
 	"settings": {
-		"title": "TLH",
-		"tagline": "Senior SEO & GEO Specialist from Ho Chi Minh City."
+		"title": "Tin Le Hoang",
+		"tagline": "Senior SEO & GEO Specialist"
 	},
 	"collections": [
 		{
@@ -80,7 +80,7 @@
 			"terms": [
 				{ "slug": "seo", "label": "SEO" },
 				{ "slug": "ai", "label": "AI" },
-				{ "slug": "case-study", "label": "Case Study" },
+				{ "slug": "case-study", "label": "Projects" },
 				{ "slug": "agency", "label": "Agency" },
 				{ "slug": "personal", "label": "Personal" },
 				{ "slug": "tools", "label": "Tools" }
@@ -104,8 +104,8 @@
 	"bylines": [
 		{
 			"id": "byline-tin",
-			"slug": "le-hoang-tin",
-			"displayName": "Le Hoang Tin"
+			"slug": "tin-le-hoang",
+			"displayName": "Tin Le Hoang"
 		}
 	],
 	"menus": [
@@ -115,9 +115,8 @@
 			"items": [
 				{ "type": "custom", "label": "About", "url": "/about" },
 				{ "type": "custom", "label": "Blog", "url": "/posts" },
-				{ "type": "custom", "label": "Cases", "url": "/projects" },
-				{ "type": "custom", "label": "Resources", "url": "/tools" },
-				{ "type": "custom", "label": "Portfolio", "url": "/portfolio" },
+				{ "type": "custom", "label": "Projects", "url": "/projects" },
+				{ "type": "custom", "label": "Tools", "url": "/tools" },
 				{ "type": "custom", "label": "Contact", "url": "/contact" }
 			]
 		},
@@ -214,7 +213,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Le Hoang Tin is an SEO Specialist with nearly 3 years of experience leading SEO projects at GTV SEO — one of Ho Chi Minh City's leading digital marketing agencies.",
+									"text": "Tin Le Hoang is a Senior SEO & GEO Specialist with nearly 3 years of experience leading SEO projects at GTV SEO — one of Ho Chi Minh City's leading digital marketing agencies.",
 									"_key": "a1"
 								}
 							],
