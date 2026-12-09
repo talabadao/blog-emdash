@@ -1,3 +1,736 @@
 ---
-return Astro.redirect("/#services", 301);
+import Base from "../layouts/Base.astro";
+
+const problems = [
+	{
+		n: "01",
+		flag: "var(--ll-tomato)",
+		title: "AI assistants recommend your competitors — not you.",
+		body: "When buyers ask ChatGPT, Claude or Perplexity for a recommendation, another brand gets named. I find which questions you should win, who is being cited instead, and the gaps in your site and wider presence.",
+	},
+	{
+		n: "02",
+		flag: "var(--ll-sky)",
+		title: "Your brand shows up, but the facts are wrong or inconsistent.",
+		body: "Your name, services, location and proof points read differently across your site, listings and the web. I align the evidence so AI and search describe you accurately.",
+	},
+	{
+		n: "03",
+		flag: "var(--ll-grass)",
+		title: "You rank on Google, but AI answers skip you.",
+		body: "Traditional rankings and AI citations are earned differently. I close the entity, schema and content gaps that keep you out of AI answers.",
+	},
+	{
+		n: "04",
+		flag: "var(--ll-tangerine)",
+		title: "Your reports show activity, not results.",
+		body: "Impressions and average positions don't pay the bills. I connect visibility to traffic, enquiries and revenue — and flag honestly what still can't be measured.",
+	},
+];
+
+const packages = [
+	{
+		id: "snapshot",
+		tag: "FREE",
+		flag: "var(--ll-sky)",
+		name: "AI Visibility Snapshot",
+		price: "Free",
+		cadence: "One-off check",
+		forWho: "Anyone who wants to know where they stand before committing to anything.",
+		includes: [
+			"A quick manual read of your current Google + AI search visibility",
+			"Where your brand is (and isn't) being cited by AI assistants",
+			"The 2–3 biggest opportunities I can see for you",
+			"An accurate quote for the paid options, scoped to your goals",
+		],
+		cta: "Request your snapshot",
+		href: "/contact",
+		featured: false,
+	},
+	{
+		id: "foundation",
+		tag: "ONE-TIME PROJECT",
+		flag: "var(--ll-tangerine)",
+		name: "GEO Foundation Sprint",
+		price: "From $1,000",
+		cadence: "One-time · 3–6 months",
+		forWho: "Brands and sites that need a solid SEO/GEO foundation and automation set up once, properly.",
+		includes: [
+			"Full technical SEO + GEO/entity audit (crawl, cannibalization, schema, entity footprint)",
+			"AI-visibility baseline across ChatGPT, Claude, Perplexity & Google AI Overviews",
+			"Keyword & topical map tied to real commercial intent",
+			"Opportunity report: exactly where you can win in AI search",
+			"SEO automation set up (Claude skills, monitoring & reporting workflows)",
+			"A prioritized roadmap you or your team can execute",
+		],
+		cta: "Get in Touch",
+		href: "/contact",
+		featured: true,
+	},
+	{
+		id: "growth",
+		tag: "MONTHLY RETAINER",
+		flag: "var(--ll-grass)",
+		name: "GEO Growth Partner",
+		price: "From $500",
+		cadence: "Per month · 6–12 months",
+		forWho: "Brands that want sustained, compounding growth with someone owning direction.",
+		includes: [
+			"Everything in the Foundation Sprint, applied continuously",
+			"Monthly content & entity work toward AI citations and rankings",
+			"Ongoing AI-visibility & brand-mention tracking (ChatGPT, Claude, Perplexity, Grok)",
+			"Technical governance + CRO on your money pages",
+			"Monthly reporting tied to traffic, citations and revenue",
+			"Direct advisory — strategy, prioritization and review",
+		],
+		cta: "Get in Touch",
+		href: "/contact",
+		featured: false,
+	},
+];
+
+const steps = [
+	{
+		step: "01",
+		title: "Define what your brand should be chosen for",
+		body: "We start with the business: the customers you want, what you can deliver, the markets you target, and the reason someone should pick you over the alternatives.",
+	},
+	{
+		step: "02",
+		title: "Map the questions behind the decision",
+		body: "I identify the real questions, doubts and comparisons your buyers bring to Google and AI assistants. That's what we need to answer clearly and publish.",
+	},
+	{
+		step: "03",
+		title: "Improve the evidence across your site and the web",
+		body: "Technical accessibility, content, internal links, schema, business listings and third-party citations — each change tied to a gap that actually matters for your brand.",
+	},
+	{
+		step: "04",
+		title: "Follow visibility through to revenue",
+		body: "Visibility → visits & brand interest → enquiries and revenue. I review where that chain weakens and decide what happens next. Attribution gaps stay visible in the report.",
+	},
+];
+
+const faqs = [
+	{
+		q: "Can you guarantee AI will recommend my brand?",
+		a: "No — and be wary of anyone who does. Recommendations vary by question, platform and context. What I can do is close the gaps, strengthen the evidence supporting your brand, and measure the change across an agreed set of queries.",
+	},
+	{
+		q: "Do you do SEO and GEO together?",
+		a: "Yes. They share the same foundation — technical accessibility, accurate entity information and genuinely useful content — so I plan them together. The exact scope depends on where you're starting from.",
+	},
+	{
+		q: "Can you work with my existing team or agency?",
+		a: "Yes. An advisory engagement supports your team with direction, prioritization and review. We agree up front who owns strategy, implementation and reporting so recommendations have a clear path into action.",
+	},
+	{
+		q: "What do the prices depend on?",
+		a: "Your starting point, market (Vietnam, Australia, global/English), competition and scope. The free AI Visibility Snapshot is how I give you an accurate number instead of a guess.",
+	},
+	{
+		q: "How do we start?",
+		a: "Send your domain, your priority market and the problem you want to solve through the Get in Touch form. I'll reply with a snapshot and a scope that fits.",
+	},
+];
+
+const servicesJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"@id": "https://tinlehoang.info.vn/services#service",
+	name: "SEO & GEO (AI Search) Visibility Services",
+	serviceType: "Search Engine Optimization and Generative Engine Optimization",
+	provider: { "@id": "https://tinlehoang.info.vn/#person" },
+	areaServed: ["Vietnam", "Australia", "Global English markets"],
+	description:
+		"Technical SEO and Generative Engine Optimization (GEO) services that get brands found, described accurately and recommended across Google and AI assistants like ChatGPT, Claude and Perplexity.",
+	hasOfferCatalog: {
+		"@type": "OfferCatalog",
+		name: "SEO & GEO packages",
+		itemListElement: [
+			{
+				"@type": "Offer",
+				name: "AI Visibility Snapshot",
+				price: "0",
+				priceCurrency: "USD",
+				description: "A free manual read of your current Google + AI search visibility, with an accurate quote for the paid options.",
+			},
+			{
+				"@type": "Offer",
+				name: "GEO Foundation Sprint",
+				priceCurrency: "USD",
+				priceSpecification: {
+					"@type": "PriceSpecification",
+					minPrice: "1000",
+					priceCurrency: "USD",
+				},
+				description: "One-time SEO/GEO foundation: audit, AI-visibility baseline, topical map, opportunity report and automation set up over 3–6 months.",
+			},
+			{
+				"@type": "Offer",
+				name: "GEO Growth Partner",
+				priceCurrency: "USD",
+				priceSpecification: {
+					"@type": "UnitPriceSpecification",
+					minPrice: "500",
+					priceCurrency: "USD",
+					unitText: "MONTH",
+				},
+				description: "Monthly SEO/GEO retainer for sustained growth, citation tracking, technical governance and reporting over 6–12 months.",
+			},
+		],
+	},
+};
 ---
+
+<Base
+	title="SEO & GEO Services — Work with Tin Le Hoang"
+	description="Technical SEO and GEO (AI Search) services that get your brand found, described accurately and recommended across Google and AI assistants. A free visibility snapshot, a one-time foundation sprint, and a monthly growth retainer."
+	jsonLd={servicesJsonLd}
+>
+	<div class="services-page">
+		<!-- ── Page Header ── -->
+		<header class="page-header">
+			<span class="editorial-kicker">WORK WITH ME · SEO &amp; GEO</span>
+			<h1 class="page-title">Make your brand the one AI recommends.</h1>
+			<p class="page-lead">
+				I help businesses get found and described accurately across Google and AI
+				assistants like ChatGPT, Claude and Perplexity — then turn that visibility
+				into traffic and revenue. Start free, scope it right, and only pay for the
+				work you need.
+			</p>
+			<div class="header-actions">
+				<a href="/contact" class="btn-primary">Get in Touch →</a>
+				<a href="#packages" class="btn-secondary">See packages &amp; pricing →</a>
+			</div>
+		</header>
+
+		<!-- ── § I — Where I can help ── -->
+		<section class="help-section" aria-labelledby="section-help">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ I</span>
+				<h2 class="section-index-title" id="section-help">Where I can help</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+			<div class="problem-grid">
+				{
+					problems.map((p) => (
+						<article class="problem-card" style={`--flag:${p.flag}`}>
+							<span class="problem-num">{p.n}</span>
+							<h3 class="problem-title">{p.title}</h3>
+							<p class="problem-body">{p.body}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- ── § II — Packages & pricing ── -->
+		<section class="packages-section" id="packages" aria-labelledby="section-packages">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ II</span>
+				<h2 class="section-index-title" id="section-packages">Packages &amp; pricing</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+			<p class="packages-lead">
+				Three ways to work together. Every engagement starts with the free
+				snapshot, so the scope and price fit your actual situation — no guessing,
+				no retainer you don't need.
+			</p>
+			<div class="packages-grid">
+				{
+					packages.map((pkg) => (
+						<article
+							class:list={["package-card", { featured: pkg.featured }]}
+							style={`--flag:${pkg.flag}`}
+						>
+							{pkg.featured && (
+								<span class="package-ribbon">Best starting point</span>
+							)}
+							<div class="package-head">
+								<span class="package-tag">{pkg.tag}</span>
+								<h3 class="package-name">{pkg.name}</h3>
+								<div class="package-price-row">
+									<span class="package-price">{pkg.price}</span>
+									<span class="package-cadence">{pkg.cadence}</span>
+								</div>
+								<p class="package-forwho">{pkg.forWho}</p>
+							</div>
+							<ul class="package-includes">
+								{pkg.includes.map((item) => (
+									<li>
+										<span class="pkg-check" aria-hidden="true">→</span>
+										<span>{item}</span>
+									</li>
+								))}
+							</ul>
+							<a href={pkg.href} class:list={["package-cta", pkg.featured ? "btn-primary" : "btn-secondary"]}>
+								{pkg.cta} →
+							</a>
+						</article>
+					))
+				}
+			</div>
+			<p class="packages-note">
+				Prices are starting points. Your exact quote depends on market,
+				competition and scope — the free snapshot is how I give you a real number.
+			</p>
+		</section>
+
+		<!-- ── § III — How I work ── -->
+		<section class="process-section" aria-labelledby="section-process">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ III</span>
+				<h2 class="section-index-title" id="section-process">How I work</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+			<div class="process-grid">
+				{
+					steps.map((s) => (
+						<article class="process-card">
+							<span class="process-step">{s.step}</span>
+							<h3 class="process-title">{s.title}</h3>
+							<p class="process-body">{s.body}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- ── § IV — Honest answers ── -->
+		<section class="faq-section" aria-labelledby="section-faq">
+			<div class="section-index-header">
+				<span class="section-index-badge">§ IV</span>
+				<h2 class="section-index-title" id="section-faq">Honest answers</h2>
+				<span class="section-index-rule" aria-hidden="true"></span>
+			</div>
+			<div class="faq-list">
+				{
+					faqs.map((f) => (
+						<details class="faq-item">
+							<summary class="faq-q">
+								<span>{f.q}</span>
+								<span class="faq-chevron" aria-hidden="true">+</span>
+							</summary>
+							<p class="faq-a">{f.a}</p>
+						</details>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- ── Bottom CTA ── -->
+		<section class="cta-banner ll-tape-top" aria-labelledby="services-cta">
+			<h2 class="cta-title" id="services-cta">Not sure which one fits? Start with the free snapshot.</h2>
+			<p class="cta-copy">
+				Send me your domain, your priority market and the problem you want to
+				solve. I'll reply with a visibility snapshot and a scope that fits — no
+				obligation.
+			</p>
+			<a href="/contact" class="btn-primary">Get in Touch →</a>
+		</section>
+	</div>
+</Base>
+
+<style>
+	.services-page {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: var(--spacing-12) var(--spacing-6) var(--spacing-24);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-16);
+	}
+
+	/* Header */
+	.page-title {
+		font-family: var(--font-heading);
+		font-size: clamp(2.1rem, 5vw, 3.4rem);
+		font-weight: 700;
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+		color: var(--color-text);
+		margin: var(--spacing-3) 0;
+		max-width: 20ch;
+	}
+
+	.page-lead {
+		font-size: var(--font-size-lg);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 62ch;
+	}
+
+	.header-actions {
+		display: flex;
+		gap: var(--spacing-4);
+		flex-wrap: wrap;
+		margin-top: var(--spacing-6);
+	}
+
+	/* § I — Problems */
+	.problem-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-6);
+		margin-top: var(--spacing-6);
+	}
+
+	.problem-card {
+		position: relative;
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border: 2px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		box-shadow: var(--ll-shadow-card);
+		overflow: hidden;
+	}
+
+	.problem-card::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 30px;
+		height: 30px;
+		background: var(--flag, var(--ll-tomato));
+		border-left: 1.6px solid var(--ll-ink);
+		border-bottom: 1.6px solid var(--ll-ink);
+		border-bottom-left-radius: 7px;
+	}
+
+	.problem-num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--ll-ink-you);
+		background: var(--ll-slip);
+		border: 1.4px solid var(--ll-ink);
+		border-radius: 4px;
+		padding: 1px 7px;
+	}
+
+	.problem-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--color-text);
+		margin: var(--spacing-3) 0 var(--spacing-2);
+		padding-right: var(--spacing-6);
+	}
+
+	.problem-body {
+		font-size: var(--font-size-sm);
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	/* § II — Packages */
+	.packages-lead,
+	.process-section > .section-index-header + * {
+		margin-top: var(--spacing-5);
+	}
+
+	.packages-lead {
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 64ch;
+		margin-bottom: var(--spacing-8);
+	}
+
+	.packages-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--spacing-6);
+		align-items: stretch;
+	}
+
+	.package-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-5);
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border: 2px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		box-shadow: var(--ll-shadow-card);
+	}
+
+	.package-card.featured {
+		background: var(--ll-pad);
+		box-shadow: var(--ll-shadow-lift);
+	}
+
+	.package-ribbon {
+		position: absolute;
+		top: calc(-1 * var(--spacing-3));
+		left: var(--spacing-5);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-on-accent);
+		background: var(--color-accent);
+		border: 1.6px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		padding: 3px 10px;
+	}
+
+	.package-head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		padding-bottom: var(--spacing-4);
+		border-bottom: 1.5px dashed var(--color-border);
+	}
+
+	.package-tag {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		color: var(--ll-ink);
+		background: var(--flag, var(--ll-slip));
+		border: 1.4px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		padding: 2px 9px;
+	}
+
+	.package-name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+		font-weight: 700;
+		color: var(--color-text);
+	}
+
+	.package-price-row {
+		display: flex;
+		align-items: baseline;
+		gap: var(--spacing-2);
+		flex-wrap: wrap;
+	}
+
+	.package-price {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-3xl);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--ll-ink-you);
+	}
+
+	.package-cadence {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--color-muted);
+	}
+
+	.package-forwho {
+		font-size: var(--font-size-sm);
+		line-height: 1.5;
+		color: var(--color-text-secondary);
+	}
+
+	.package-includes {
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+		flex: 1;
+	}
+
+	.package-includes li {
+		display: flex;
+		gap: var(--spacing-2);
+		font-size: var(--font-size-sm);
+		line-height: 1.5;
+		color: var(--color-text);
+	}
+
+	.pkg-check {
+		color: var(--color-accent);
+		font-weight: 700;
+		flex-shrink: 0;
+	}
+
+	.package-cta {
+		width: 100%;
+		text-align: center;
+		margin-top: auto;
+	}
+
+	.packages-note {
+		margin-top: var(--spacing-6);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+		text-align: center;
+	}
+
+	/* § III — Process */
+	.process-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-6);
+		margin-top: var(--spacing-6);
+	}
+
+	.process-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		padding: var(--spacing-6);
+		background: var(--ll-graph);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		box-shadow: var(--ll-shadow-card);
+	}
+
+	.process-step {
+		align-self: flex-start;
+		font-family: var(--font-mono);
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--color-on-accent);
+		background: var(--ll-ink-you);
+		border: 1.5px solid var(--ll-ink);
+		border-radius: 50%;
+		width: 34px;
+		height: 34px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.process-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-lg);
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--color-text);
+		margin-top: var(--spacing-1);
+	}
+
+	.process-body {
+		font-size: var(--font-size-sm);
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	/* § IV — FAQ */
+	.faq-list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+		margin-top: var(--spacing-6);
+		max-width: 820px;
+	}
+
+	.faq-item {
+		background: var(--color-surface);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		padding: var(--spacing-4) var(--spacing-5);
+	}
+
+	.faq-q {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		cursor: pointer;
+		list-style: none;
+		font-family: var(--font-heading);
+		font-size: var(--font-size-base);
+		font-weight: 700;
+		color: var(--color-text);
+	}
+
+	.faq-q::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-chevron {
+		font-family: var(--font-mono);
+		font-size: 1.2rem;
+		color: var(--color-accent);
+		transition: transform var(--transition-fast);
+		flex-shrink: 0;
+	}
+
+	.faq-item[open] .faq-chevron {
+		transform: rotate(45deg);
+	}
+
+	.faq-a {
+		margin-top: var(--spacing-3);
+		padding-top: var(--spacing-3);
+		border-top: 1px dashed var(--color-border);
+		font-size: var(--font-size-sm);
+		line-height: 1.65;
+		color: var(--color-text-secondary);
+	}
+
+	/* Bottom CTA */
+	.cta-banner {
+		position: relative;
+		text-align: center;
+		padding: var(--spacing-12) var(--spacing-6);
+		background: var(--ll-paper);
+		border: 2px solid var(--ll-ink);
+		border-radius: var(--ll-radius-sheet);
+		box-shadow: var(--ll-shadow-paper);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--spacing-4);
+	}
+
+	.cta-title {
+		font-family: var(--font-heading);
+		font-size: clamp(1.5rem, 3vw, 2.125rem);
+		font-weight: 700;
+		line-height: 1.18;
+		color: var(--color-text);
+		max-width: 24ch;
+	}
+
+	.cta-copy {
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 56ch;
+	}
+
+	/* Responsive */
+	@media (max-width: 960px) {
+		.packages-grid {
+			grid-template-columns: 1fr;
+			max-width: 460px;
+			margin: 0 auto;
+		}
+		.package-ribbon {
+			left: 50%;
+			transform: translateX(-50%);
+		}
+	}
+
+	@media (max-width: 680px) {
+		.services-page {
+			padding: var(--spacing-10) var(--spacing-4) var(--spacing-16);
+			gap: var(--spacing-12);
+		}
+		.problem-grid,
+		.process-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
