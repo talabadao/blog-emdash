@@ -11,3 +11,6 @@ data.db
 !.env.example
 .dev.vars
 .dev.vars.*
+
+# Ephemeral Claude Code agent worktrees
+.claude/worktrees/
