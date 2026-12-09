@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Tin Le Hoang">
+  <rect x="2" y="2" width="28" height="28" rx="6" fill="#f8f5ee" stroke="#2a2420" stroke-width="2"/>
+  <path d="M9 11h14" stroke="#2a2420" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 11v12" stroke="#2a2420" stroke-width="3" stroke-linecap="round"/>
+  <path d="M8.5 25.5q7.5-2.6 15 0" fill="none" stroke="#df6b3c" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

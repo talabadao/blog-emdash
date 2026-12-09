@@ -987,3 +987,13 @@ textarea:where(:not([class*="emdash"]):not([class*="ec-"])):focus {
 		color: #000000 !important;
 	}
 }
+
+/*
+ * Global [hidden] reset. The HTML `hidden` attribute has almost no specificity
+ * and loses to any `display` rule on the element, so panels like the contact
+ * confirmation and the "no results" empty-state (which carry `hidden` + a
+ * `display:flex` rule) render on initial load. This guarantees `hidden` wins.
+ */
+[hidden] {
+	display: none !important;
+}
