@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import NewsletterBox from "../components/NewsletterBox.astro";
 
 const entityFacts = [
 	{ label: "Title", value: "Senior SEO & GEO Specialist" },
@@ -230,7 +229,6 @@ const aboutProfileJsonLd = {
 		alternateName: ["Le Hoang Tin", "Lê Hoàng Tín"],
 		jobTitle: "Senior SEO & GEO Specialist",
 		email: "mailto:tinledoihoa@gmail.com",
-		telephone: "+84357669476",
 		alumniOf: {
 			"@type": "CollegeOrUniversity",
 			name: "University of Economics Ho Chi Minh City (UEH)",
@@ -504,9 +502,6 @@ const aboutProfileJsonLd = {
 			</div>
 		</section>
 
-		<!-- ── Newsletter Signup ── -->
-		<NewsletterBox source="about" />
-
 		<!-- ── § V — Direct Contact & AI Fact Sheet ── -->
 		<section class="contact-entity-section" aria-labelledby="section-contact-entity">
 			<div class="section-index-header">
@@ -531,12 +526,6 @@ const aboutProfileJsonLd = {
 							<dt>Email</dt>
 							<dd>
 								<a href="mailto:tinledoihoa@gmail.com">tinledoihoa@gmail.com</a>
-							</dd>
-						</div>
-						<div class="channel-row">
-							<dt>Phone</dt>
-							<dd>
-								<a href="tel:+84357669476">0357.669.476</a>
 							</dd>
 						</div>
 						<div class="channel-row">

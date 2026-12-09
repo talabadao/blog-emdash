@@ -2,7 +2,6 @@
 import { getEmDashCollection, getTermsForEntries } from "emdash";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
-import NewsletterBox from "../../components/NewsletterBox.astro";
 import { getReadingTime } from "../../utils/reading-time";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
@@ -285,10 +284,6 @@ const filterCategories = [...coreCategories, ...extraCategories];
 			}
 		</section>
 
-		<!-- ── Newsletter Signup ── -->
-		<section class="blog-newsletter-section" aria-label="Blog newsletter signup">
-			<NewsletterBox source="blog" />
-		</section>
 	</div>
 </Base>
 

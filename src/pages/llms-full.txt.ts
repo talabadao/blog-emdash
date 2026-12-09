@@ -59,7 +59,7 @@ export const GET: APIRoute = async () => {
   - \`SEO Trainee\` (Nov 2022 – May 2023 · 7 mos) — Lead & Primary Implementer
 - **Summary:** Nearly 3 years of hands-on experience leading SEO projects at GTV SEO across healthcare/nutrition, e-commerce, tourism, B2B agency, and local services — from Vietnamese businesses to global markets. Specialized in Technical SEO architecture, Conversion Rate Optimization (CRO), Agentic SEO workflows, and R&D on user search intent across Google and AI-driven channels (ChatGPT, Claude, Perplexity, Grok).
 - **Primary Domain:** ${CANONICAL_ORIGIN}
-- **Direct Contact:** tinledoihoa@gmail.com | Phone: +84 357 669 476 (0357.669.476)
+- **Direct Contact:** tinledoihoa@gmail.com
 - **Verified Social Profile:** https://www.linkedin.com/in/tin-le-hoang
 - **Core Technical Skills:**
   - Proficient in **ChatGPT, Claude & Perplexity APIs** and Agentic workflows to audit, structure, and optimize content for AI Search

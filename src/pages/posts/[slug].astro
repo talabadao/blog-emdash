@@ -16,7 +16,6 @@ import {
 } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
-import NewsletterBox from "../../components/NewsletterBox.astro";
 import { getReadingTime, extractText } from "../../utils/reading-time";
 import { portableTextToMarkdown } from "../../utils/portable-text-markdown";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
@@ -510,15 +509,6 @@ const articleJsonLd: Array<Record<string, unknown>> = [
 					</div>
 				</aside>
 
-				{/* Compact Newsletter Dispatch */}
-				<div class="article-newsletter">
-					<NewsletterBox
-						source={`post-${slug}`}
-						compact={true}
-						heading="Enjoyed this field note? Get the next one by email."
-						description="Subscribe to get notified automatically whenever Tin Le Hoang publishes new Technical SEO, AI Search R&D, or Agentic SEO articles."
-					/>
-				</div>
 
 				<div class="article-comments">
 					<Comments collection="posts" contentId={post.data.id} threaded />

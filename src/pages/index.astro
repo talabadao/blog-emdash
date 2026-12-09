@@ -5,7 +5,7 @@ import {
 	getSiteSettings,
 } from "emdash";
 import Base from "../layouts/Base.astro";
-import NewsletterBox from "../components/NewsletterBox.astro";
+import AiSearchChat from "../components/AiSearchChat.astro";
 import { getReadingTime } from "../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
@@ -381,25 +381,7 @@ const toolsPreview = [
 				</div>
 
 				<div class="hero-portrait">
-					<div class="portrait-card ll-tape-top">
-						<div class="portrait-frame">
-							<img
-								src="/tin_le_hoang.jpg"
-								alt="Tin Le Hoang — Senior SEO & GEO Specialist"
-								class="portrait-img"
-								width="240"
-								height="260"
-								loading="eager"
-							/>
-						</div>
-						<div class="portrait-meta">
-							<p class="portrait-caption">FIG. 01 — TIN LE HOANG · HCMC, VN</p>
-							<div class="status-pill">
-								<span class="status-dot" aria-hidden="true"></span>
-								<span>Technical SEO · AI Search R&amp;D · Agentic SEO</span>
-							</div>
-						</div>
-					</div>
+					<AiSearchChat />
 				</div>
 			</div>
 		</section>
@@ -792,12 +774,7 @@ const toolsPreview = [
 				}
 			</section>
 
-			<!-- ── 7. Newsletter Dispatch Box ── -->
-			<section class="newsletter-home-section" aria-label="Newsletter signup">
-				<NewsletterBox source="homepage" />
-			</section>
-
-			<!-- ── 8. § V — Get in Touch (id="get-in-touch") ── -->
+			<!-- ── 7. § V — Get in Touch (id="get-in-touch") ── -->
 			<section
 				id="get-in-touch"
 				class="get-in-touch-section"
@@ -826,12 +803,6 @@ const toolsPreview = [
 								<dt>Email</dt>
 								<dd>
 									<a href="mailto:tinledoihoa@gmail.com">tinledoihoa@gmail.com →</a>
-								</dd>
-							</div>
-							<div class="touch-channel-item">
-								<dt>Phone</dt>
-								<dd>
-									<a href="tel:+84357669476">0357.669.476</a>
 								</dd>
 							</div>
 							<div class="touch-channel-item">
@@ -912,7 +883,7 @@ const toolsPreview = [
 										id="home-phone"
 										name="phone"
 										class="touch-input"
-										placeholder="e.g. 0357.669.476"
+										placeholder="Your phone (optional)"
 										autocomplete="tel"
 									/>
 								</div>

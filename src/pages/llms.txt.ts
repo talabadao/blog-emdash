@@ -32,7 +32,6 @@ export const GET: APIRoute = async () => {
 - **Experience at GTV SEO:** Nov 2022 – Apr 2025 (2 yrs 6 mos · Ho Chi Minh City) — progressed from SEO Trainee (Nov 2022 – May 2023) → Search Engine Optimization Executive (Apr 2023 – Nov 2023) → Search Engine Optimization Specialist (Apr 2023 – Apr 2025), serving as Lead & Primary Implementer / Advisor
 - **Website:** ${CANONICAL_ORIGIN}
 - **Email:** tinledoihoa@gmail.com
-- **Phone:** +84 357 669 476 (0357.669.476)
 - **LinkedIn:** https://www.linkedin.com/in/tin-le-hoang
 
 ## Core Pages & Machine-Readable Feeds

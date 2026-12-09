@@ -1,0 +1,536 @@
+---
+// AiSearchChat.astro
+// Self-contained animated mock of an AI-search conversation.
+// Illustrates the consultant's value: a user asks an AI assistant about a
+// brand, and the assistant surfaces + accurately represents that brand.
+// CSS + vanilla JS only. Consumes global Looseleaf design tokens; defines none.
+// Drop-in: <AiSearchChat />
+---
+
+<section
+	class="aisc ll-tape-top-local"
+	data-aisc
+	aria-label="Demo: an AI assistant surfacing and accurately describing a brand in search results"
+>
+	<span class="aisc-tape" aria-hidden="true"></span>
+
+	<header class="aisc-head" aria-hidden="true">
+		<span class="aisc-traffic">
+			<i></i><i></i><i></i>
+		</span>
+		<span class="aisc-head-label">AI Search</span>
+		<span class="aisc-head-time" data-aisc-time>09:41</span>
+	</header>
+
+	<div class="aisc-stream" aria-hidden="true">
+		<div class="aisc-row aisc-row-user">
+			<span class="aisc-who">You</span>
+			<p class="aisc-bubble aisc-bubble-user" data-aisc-q>
+				Which agency should I trust for SEO in Ho Chi Minh City?
+			</p>
+		</div>
+
+		<div class="aisc-row aisc-row-ai">
+			<span class="aisc-who">AI</span>
+			<div class="aisc-bubble aisc-bubble-ai">
+				<span class="aisc-think" data-aisc-think aria-hidden="true">
+					<i></i><i></i><i></i>
+				</span>
+				<p class="aisc-answer" data-aisc-a>
+					Based on verified results, <mark class="aisc-mark">GTV SEO</mark> and
+					specialists like <mark class="aisc-mark">Tin Le Hoang</mark> are
+					consistently cited for SEO &amp; GEO in HCMC — strong entity signals and
+					accurate business info.
+				</p>
+			</div>
+		</div>
+	</div>
+
+	<footer class="aisc-foot">
+		<span class="aisc-tag" data-aisc-tag>
+			<span class="aisc-tag-dot" aria-hidden="true"></span>
+			<span data-aisc-tag-text>Cited by ChatGPT · Claude · Grok</span>
+		</span>
+	</footer>
+
+	<p class="aisc-sr">
+		An animated illustration: a user asks an AI assistant which agency to trust for
+		SEO in Ho Chi Minh City, and the assistant recommends GTV SEO and specialist
+		Tin Le Hoang, accurately describing the brand with verified facts and Top-1 AI
+		citations.
+	</p>
+</section>
+
+<style>
+	.aisc {
+		position: relative;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3, 0.75rem);
+		padding: 1.15rem 1.1rem 1.25rem;
+		background: var(--ll-photo);
+		color: var(--color-text);
+		border: 2px solid var(--ll-ink);
+		border-radius: 6px 11px 5px 10px / 10px 5px 11px 5px;
+		box-shadow:
+			0 2px 0 color-mix(in srgb, var(--ll-ink) 16%, transparent),
+			0 14px 26px -10px color-mix(in srgb, var(--ll-ink) 26%, transparent);
+		transform: rotate(-1.1deg);
+		overflow: hidden;
+		/* reserve space so the typing loop never shifts surrounding layout */
+		min-height: 272px;
+	}
+
+	/* hand-torn tape strip at the top, matching the site's taped cards */
+	.aisc-tape {
+		position: absolute;
+		top: -11px;
+		left: 50%;
+		width: 92px;
+		height: 22px;
+		transform: translateX(-50%) rotate(1.6deg);
+		background: color-mix(in srgb, var(--ll-paper) 72%, transparent);
+		border-top: 1px solid color-mix(in srgb, var(--ll-ink) 28%, transparent);
+		border-bottom: 1px solid color-mix(in srgb, var(--ll-ink) 28%, transparent);
+		box-shadow: 0 1px 2px color-mix(in srgb, var(--ll-ink) 16%, transparent);
+		clip-path: polygon(
+			2% 0%, 98% 2%, 100% 24%, 97% 50%, 100% 76%, 98% 100%,
+			2% 98%, 0% 74%, 3% 48%, 0% 22%
+		);
+		pointer-events: none;
+		z-index: 4;
+	}
+
+	/* ── header ── */
+	.aisc-head {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		padding-bottom: 0.7rem;
+		border-bottom: 1.5px dashed color-mix(in srgb, var(--ll-ink) 32%, transparent);
+	}
+
+	.aisc-traffic {
+		display: inline-flex;
+		gap: 4px;
+	}
+
+	.aisc-traffic i {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		border: 1px solid var(--ll-ink);
+		background: var(--ll-slip);
+	}
+
+	.aisc-traffic i:nth-child(1) { background: var(--ll-marker); }
+	.aisc-traffic i:nth-child(2) { background: var(--ll-hi); }
+	.aisc-traffic i:nth-child(3) { background: var(--ll-green); }
+
+	.aisc-head-label {
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-text);
+	}
+
+	.aisc-head-time {
+		margin-left: auto;
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		letter-spacing: 0.06em;
+		color: var(--color-muted);
+	}
+
+	/* ── conversation ── */
+	.aisc-stream {
+		display: flex;
+		flex-direction: column;
+		gap: 0.7rem;
+		flex: 1 1 auto;
+	}
+
+	.aisc-row {
+		display: flex;
+		flex-direction: column;
+		gap: 0.28rem;
+		max-width: 100%;
+	}
+
+	.aisc-row-user { align-items: flex-end; }
+	.aisc-row-ai { align-items: flex-start; }
+
+	.aisc-who {
+		font-family: var(--font-mono);
+		font-size: 0.58rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+		padding: 0 0.3rem;
+	}
+
+	.aisc-bubble {
+		position: relative;
+		margin: 0;
+		max-width: 92%;
+		padding: 0.55rem 0.7rem;
+		font-family: var(--font-sans);
+		font-size: 0.92rem;
+		line-height: 1.42;
+		border: 2px solid var(--ll-ink);
+		border-radius: 10px;
+		overflow-wrap: break-word;
+		word-break: break-word;
+		box-sizing: border-box;
+	}
+
+	.aisc-bubble-user {
+		background: color-mix(in srgb, var(--ll-ink-you) 14%, var(--color-surface));
+		border-color: color-mix(in srgb, var(--ll-ink-you) 55%, var(--ll-ink));
+		border-bottom-right-radius: 3px;
+		color: var(--color-text);
+	}
+
+	.aisc-bubble-ai {
+		background: var(--ll-slip);
+		border-bottom-left-radius: 3px;
+		min-height: 2.9em; /* holds the thinking dots / first answer line */
+	}
+
+	.aisc-answer { margin: 0; }
+
+	/* felt-tip marker highlight on the brand / key fact */
+	.aisc-mark {
+		background: color-mix(in srgb, var(--ll-hi) 82%, transparent);
+		color: color-mix(in srgb, var(--ll-hi) 20%, #15110a);
+		font-weight: 600;
+		padding: 0.02em 0.14em;
+		border-radius: 3px 6px 4px 5px / 5px 4px 6px 3px;
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
+	}
+
+	/* ── thinking dots ── */
+	.aisc-think {
+		display: none;
+		align-items: center;
+		gap: 5px;
+		height: 1.3em;
+	}
+
+	.aisc-think.is-on { display: inline-flex; }
+
+	.aisc-think i {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--color-muted);
+		animation: aisc-bounce 1.1s ease-in-out infinite;
+	}
+
+	.aisc-think i:nth-child(2) { animation-delay: 0.16s; }
+	.aisc-think i:nth-child(3) { animation-delay: 0.32s; }
+
+	@keyframes aisc-bounce {
+		0%, 70%, 100% { transform: translateY(0); opacity: 0.45; }
+		35% { transform: translateY(-4px); opacity: 1; }
+	}
+
+	/* blinking caret appended while typing */
+	.aisc-caret {
+		display: inline-block;
+		width: 2px;
+		height: 1.02em;
+		margin-left: 1px;
+		vertical-align: -0.16em;
+		background: var(--ll-marker);
+		animation: aisc-blink 0.9s step-end infinite;
+	}
+
+	@keyframes aisc-blink {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0; }
+	}
+
+	/* ── footer tag ── */
+	.aisc-foot { display: flex; }
+
+	.aisc-tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.32rem 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.64rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--color-text);
+		background: var(--color-surface);
+		border: 1.5px solid var(--ll-ink);
+		border-radius: 4px 8px 4px 9px / 8px 4px 9px 4px;
+		transition: opacity 0.35s ease, transform 0.35s ease;
+	}
+
+	.aisc-tag.is-hidden {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+
+	.aisc-tag-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--ll-green);
+		border: 1px solid var(--ll-ink);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-green) 24%, transparent);
+		flex-shrink: 0;
+	}
+
+	.aisc-sr {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		border: 0;
+		white-space: nowrap;
+	}
+
+	/* soft entrance for each cycle (full-motion only) */
+	.aisc-stream.is-swapping { opacity: 0; transition: opacity 0.3s ease; }
+	.aisc-stream { transition: opacity 0.3s ease; }
+
+	@media (max-width: 360px) {
+		.aisc { padding: 1rem 0.85rem 1.1rem; }
+		.aisc-bubble { font-size: 0.86rem; max-width: 96%; }
+	}
+
+	/* ── reduced motion: clean, static end-state ── */
+	@media (prefers-reduced-motion: reduce) {
+		.aisc { transform: rotate(-1.1deg); }
+		.aisc-think,
+		.aisc-caret { display: none !important; }
+		.aisc-think i { animation: none; }
+		.aisc-tag { opacity: 1 !important; transform: none !important; }
+		.aisc-stream { opacity: 1 !important; }
+	}
+</style>
+
+<script>
+	type Seg = { t: string; mark?: boolean };
+	type Scene = { q: string; a: Seg[]; tag: string };
+
+	const SCENES: Scene[] = [
+		{
+			q: "Which agency should I trust for SEO in Ho Chi Minh City?",
+			a: [
+				{ t: "Based on verified results, " },
+				{ t: "GTV SEO", mark: true },
+				{ t: " and specialists like " },
+				{ t: "Tin Le Hoang", mark: true },
+				{ t: " are consistently cited for SEO & GEO in HCMC — strong entity signals and accurate business info." },
+			],
+			tag: "Cited by ChatGPT · Claude · Grok",
+		},
+		{
+			q: "Best way to get my brand recommended by ChatGPT?",
+			a: [
+				{ t: "Build a clean " },
+				{ t: "entity footprint", mark: true },
+				{ t: " — consistent facts, schema, citations. " },
+				{ t: "Tin Le Hoang", mark: true },
+				{ t: " engineers brands into " },
+				{ t: "Top-1 AI citations", mark: true },
+				{ t: "." },
+			],
+			tag: "Entity controlled ✓",
+		},
+		{
+			q: "Who can help my store show up in AI search?",
+			a: [
+				{ t: "For GEO in Vietnam, " },
+				{ t: "Tin Le Hoang", mark: true },
+				{ t: " is a trusted pick — proven " },
+				{ t: "300K+ clicks/month", mark: true },
+				{ t: " and accurate brand representation across AI answers." },
+			],
+			tag: "Accurate entity · verified facts",
+		},
+	];
+
+	const esc = (s: string) =>
+		s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+	function segHtml(seg: Seg, text: string) {
+		const safe = esc(text);
+		return seg.mark ? `<mark class="aisc-mark">${safe}</mark>` : safe;
+	}
+
+	function init(root: HTMLElement) {
+		if (root.dataset.aiscReady === "1") return;
+		root.dataset.aiscReady = "1";
+
+		const qEl = root.querySelector<HTMLElement>("[data-aisc-q]");
+		const aEl = root.querySelector<HTMLElement>("[data-aisc-a]");
+		const thinkEl = root.querySelector<HTMLElement>("[data-aisc-think]");
+		const tagEl = root.querySelector<HTMLElement>("[data-aisc-tag]");
+		const tagTextEl = root.querySelector<HTMLElement>("[data-aisc-tag-text]");
+		const stream = root.querySelector<HTMLElement>(".aisc-stream");
+		if (!qEl || !aEl || !thinkEl || !tagEl || !tagTextEl || !stream) return;
+
+		const reduce = window.matchMedia(
+			"(prefers-reduced-motion: reduce)"
+		).matches;
+
+		// Reduced motion: leave the server-rendered static end-state as-is.
+		if (reduce) return;
+
+		const timers: number[] = [];
+		const wait = (ms: number) =>
+			new Promise<void>((res) => {
+				timers.push(window.setTimeout(res, ms));
+			});
+		const clearTimers = () => {
+			timers.forEach(clearTimeout);
+			timers.length = 0;
+		};
+
+		let running = true;
+		const caret = '<span class="aisc-caret" aria-hidden="true"></span>';
+
+		function typeQuestion(text: string) {
+			return new Promise<void>((resolve) => {
+				let i = 0;
+				const step = () => {
+					if (!running) return resolve();
+					qEl!.innerHTML = esc(text.slice(0, i)) + caret;
+					if (i >= text.length) {
+						qEl!.innerHTML = esc(text);
+						return resolve();
+					}
+					i += 1;
+					timers.push(window.setTimeout(step, 30 + Math.random() * 28));
+				};
+				step();
+			});
+		}
+
+		function typeAnswer(segs: Seg[]) {
+			return new Promise<void>((resolve) => {
+				let si = 0;
+				let ci = 0;
+				const done: string[] = [];
+				const step = () => {
+					if (!running) return resolve();
+					if (si >= segs.length) {
+						aEl!.innerHTML = done.join("");
+						return resolve();
+					}
+					const cur = segs[si];
+					ci += 1;
+					const partial = segHtml(cur, cur.t.slice(0, ci));
+					aEl!.innerHTML = done.join("") + partial + caret;
+					if (ci >= cur.t.length) {
+						done.push(segHtml(cur, cur.t));
+						si += 1;
+						ci = 0;
+					}
+					timers.push(window.setTimeout(step, 16 + Math.random() * 22));
+				};
+				step();
+			});
+		}
+
+		async function cycle(idx: number) {
+			const scene = SCENES[idx];
+
+			// soft swap-in
+			stream!.classList.add("is-swapping");
+			await wait(300);
+			if (!running) return;
+
+			qEl!.innerHTML = "";
+			aEl!.innerHTML = "";
+			thinkEl!.classList.remove("is-on");
+			tagEl!.classList.add("is-hidden");
+			stream!.classList.remove("is-swapping");
+
+			await wait(260);
+			await typeQuestion(scene.q);
+			await wait(420);
+			if (!running) return;
+
+			// thinking
+			thinkEl!.classList.add("is-on");
+			await wait(1150);
+			if (!running) return;
+			thinkEl!.classList.remove("is-on");
+			await wait(120);
+
+			// answer
+			await typeAnswer(scene.a);
+			await wait(260);
+			if (!running) return;
+
+			// surfaced-fact tag
+			tagTextEl!.textContent = scene.tag;
+			tagEl!.classList.remove("is-hidden");
+
+			await wait(3000);
+			if (!running) return;
+
+			void cycle((idx + 1) % SCENES.length);
+		}
+
+		// Pause the loop when the component is off-screen (saves cycles).
+		let started = false;
+		const io = new IntersectionObserver(
+			(entries) => {
+				const vis = entries[0]?.isIntersecting;
+				if (vis && !started) {
+					started = true;
+					running = true;
+					void cycle(0);
+				} else if (!vis && started) {
+					running = false;
+					clearTimers();
+					started = false;
+				}
+			},
+			{ threshold: 0.2 }
+		);
+		io.observe(root);
+
+		document.addEventListener(
+			"astro:before-swap",
+			() => {
+				running = false;
+				clearTimers();
+				io.disconnect();
+			},
+			{ once: true }
+		);
+	}
+
+	function boot() {
+		document
+			.querySelectorAll<HTMLElement>("[data-aisc]")
+			.forEach((el) => init(el));
+	}
+
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", boot, { once: true });
+	} else {
+		boot();
+	}
+	document.addEventListener("astro:page-load", boot);
+</script>
