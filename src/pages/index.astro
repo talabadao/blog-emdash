@@ -263,28 +263,24 @@ const toolsPreview = [
 	<div class="home">
 		<!-- ── 1. Hero Section ── -->
 		<section class="hero">
-			<div class="hero-masthead">
-				<span class="vol-badge">VOL. I — 2026 · FIELD NOTES &amp; R&amp;D</span>
-				<span class="masthead-rule" aria-hidden="true"></span>
-				<span class="city-label">TECHNICAL SEO · AI SEARCH R&amp;D · AGENTIC SEO</span>
-			</div>
-
 			<div class="hero-inner">
-				<div class="hero-text">
-					<span class="editorial-kicker">TIN LE HOANG · SENIOR SEO &amp; GEO SPECIALIST</span>
+				<h1 class="hero-name">
+					Search has{" "}
+					<span class="ll-marker-underline">
+						changed
+						<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
+							<path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" />
+						</svg>
+					</span>. Most brands haven't.
+				</h1>
 
-					<h1 class="hero-name">
-						Search has{" "}
-						<span class="ll-marker-underline">
-							changed
-							<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
-								<path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" />
-							</svg>
-						</span>. Most brands still optimize for the old way.
-					</h1>
+				<div class="hero-portrait">
+					<AiSearchChat />
+				</div>
 
+				<div class="hero-body">
 					<p class="hero-positioning">
-						Your customers now ask <mark>ChatGPT, Claude &amp; Perplexity</mark> for recommendations before they ever open Google. I help your brand get found, cited and recommended across AI search and Google — and turn that into real traffic and revenue.
+						Your customers now ask <mark>AI</mark> who to trust — before they ever open Google. I make sure the answer is your brand, then turn it into traffic and revenue.
 					</p>
 
 					<div class="hero-ctas">
@@ -307,10 +303,6 @@ const toolsPreview = [
 						)
 					}
 				</div>
-
-				<div class="hero-portrait">
-					<AiSearchChat />
-				</div>
 			</div>
 		</section>
 
@@ -329,8 +321,6 @@ const toolsPreview = [
 					<span class="section-index-rule" aria-hidden="true"></span>
 					<a href="/projects" class="section-index-link">All 6 projects →</a>
 				</div>
-
-				<p class="projects-scroll-hint" aria-hidden="true">Scroll for more →</p>
 
 				<div class="projects-scroller">
 					{
@@ -370,23 +360,6 @@ const toolsPreview = [
 
 								<p class="ph-summary">{proj.summary}</p>
 
-								{proj.proofImg ? (
-									<a href={proj.href} class="ph-proof-thumb">
-										<img
-											src={proj.proofImg}
-											alt={proj.proofAlt || proj.name}
-											class="ph-proof-img"
-											loading="lazy"
-										/>
-										<span class="ph-proof-caption">Verified GSC / GA4 / Shopify Proof →</span>
-									</a>
-								) : (
-									<div class="ph-stamp-strip ll-pad-paper">
-										<span class="ph-stamp-dot" aria-hidden="true"></span>
-										<span class="ph-stamp-text">{proj.proofStamp}</span>
-									</div>
-								)}
-
 								<div class="ph-footer">
 									<a href={proj.href} class="ph-cta-link">
 										{proj.cta}
@@ -395,12 +368,6 @@ const toolsPreview = [
 							</article>
 						))
 					}
-				</div>
-
-				<div class="section-bottom-bar">
-					<a href="/projects" class="btn-secondary">
-						Filter Projects by Industry (/projects) →
-					</a>
 				</div>
 			</section>
 
@@ -1032,8 +999,12 @@ const toolsPreview = [
 	.hero-inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 400px;
-		align-items: center;
-		gap: var(--spacing-10);
+		grid-template-areas:
+			"title box"
+			"body  box";
+		align-items: start;
+		column-gap: var(--spacing-10);
+		row-gap: var(--spacing-6);
 		background: var(--ll-paper);
 		border: 2px solid var(--ll-ink);
 		border-radius: var(--ll-radius-sheet);
@@ -1041,28 +1012,33 @@ const toolsPreview = [
 		padding: var(--spacing-10);
 	}
 
-	.hero-text {
-		min-width: 0;
-	}
-
 	.hero-name {
+		grid-area: title;
+		min-width: 0;
 		font-family: var(--font-script);
-		font-size: clamp(3rem, 6.5vw, 4.85rem);
+		font-size: clamp(2.6rem, 6vw, 4.4rem);
 		font-weight: 700;
 		line-height: 0.98;
 		letter-spacing: -0.02em;
 		color: var(--ll-ink);
-		margin-bottom: var(--spacing-5);
+		margin: 0;
+	}
+
+	.hero-body {
+		grid-area: body;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
 	}
 
 	.hero-positioning {
 		font-family: var(--font-body);
-		font-size: clamp(1.18rem, 2vw, 1.48rem);
+		font-size: clamp(1.1rem, 1.7vw, 1.3rem);
 		font-weight: 500;
-		line-height: 1.45;
+		line-height: 1.5;
 		color: var(--ll-ink);
-		margin-bottom: var(--spacing-8);
-		max-width: 56ch;
+		margin: 0 0 var(--spacing-6);
+		max-width: 48ch;
 	}
 
 	.ll-marker-underline {
@@ -1125,8 +1101,10 @@ const toolsPreview = [
 		color: var(--color-accent);
 	}
 
-	/* ── Portrait Polaroid ── */
+	/* ── AI Search animation (hero) ── */
 	.hero-portrait {
+		grid-area: box;
+		align-self: center;
 		width: 100%;
 	}
 
@@ -1431,19 +1409,14 @@ const toolsPreview = [
 		gap: var(--spacing-5);
 		overflow-x: auto;
 		scroll-snap-type: x mandatory;
-		padding: var(--spacing-1) var(--spacing-1) var(--spacing-5);
+		padding: var(--spacing-1);
 		margin: 0 calc(-1 * var(--spacing-1));
-		scrollbar-width: thin;
-		scrollbar-color: var(--ll-ink-you) transparent;
+		-ms-overflow-style: none;
+		scrollbar-width: none;
 	}
 
 	.projects-scroller::-webkit-scrollbar {
-		height: 8px;
-	}
-
-	.projects-scroller::-webkit-scrollbar-thumb {
-		background: color-mix(in srgb, var(--ll-ink-you) 55%, transparent);
-		border-radius: 999px;
+		display: none;
 	}
 
 	.projects-scroller > .project-highlight-card {
@@ -2360,16 +2333,18 @@ const toolsPreview = [
 	@media (max-width: 960px) {
 		.hero-inner {
 			grid-template-columns: 1fr;
-			gap: var(--spacing-8);
+			grid-template-areas:
+				"title"
+				"box"
+				"body";
+			row-gap: var(--spacing-6);
 			padding: var(--spacing-6);
 		}
 
-		.portrait-card {
-			transform: none;
-		}
-
 		.hero-portrait {
-			max-width: 300px;
+			max-width: 440px;
+			width: 100%;
+			margin: 0 auto;
 		}
 
 		.proof-grid {
