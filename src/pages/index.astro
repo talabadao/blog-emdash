@@ -49,80 +49,6 @@ function formatIssueNumber(
 	return String(num ?? fallback).padStart(2, "0");
 }
 
-const proofStats = [
-	{
-		value: "300K+",
-		tally: 5,
-		label: "Monthly GSC clicks (826K+ total clicks) scaled for Vinamilk",
-	},
-	{
-		value: "#1 AI Cited",
-		tally: 5,
-		label: 'Top 1 on ChatGPT, Claude & Grok for "seo agency hcm" & "cong ty seo hcm"',
-	},
-	{
-		value: "+409%",
-		tally: 4,
-		label: "Global Shopify organic sales growth & Top 10 US/AU rankings",
-	},
-	{
-		value: "100%–120%",
-		tally: 5,
-		label: "SEO KPI delivery across 6 flagship multi-market campaigns",
-	},
-];
-
-const marqueeBrands = [
-	{
-		id: "gtv",
-		name: "GTV SEO",
-		sub: "gtvseo.com · B2B SEO Agency",
-		metric: "#1 ChatGPT / Grok / Claude",
-		logo: "/logos/gtv-seo.png",
-		href: "#projects",
-	},
-	{
-		id: "vinamilk",
-		name: "Vinamilk",
-		sub: "vinamilk.com.vn · Nutrition & FMCG",
-		metric: "300K Clicks/Mo (GSC)",
-		logo: "/logos/vinamilk.png",
-		href: "#projects",
-	},
-	{
-		id: "indochina",
-		name: "IndochinaLight",
-		sub: "Global E-Commerce · US, SG, IT, AU",
-		metric: "+409% Sales · 100% KPI",
-		logo: "/logos/indochinalight.png",
-		href: "#projects",
-	},
-	{
-		id: "repair",
-		name: "Repair Centre VIC",
-		sub: "repaircentrevic.com.au · Australia",
-		metric: "Top 3–5 in 2 Weeks",
-		logo: "/logos/repair-centre-vic.png",
-		href: "#projects",
-	},
-	{
-		id: "shadow",
-		name: "Shadow Vietnam",
-		sub: "shadow.vn · Retail E-Commerce",
-		metric: "+25% MoM Revenue",
-		logo: "/logos/shadow-vn.png",
-		href: "#projects",
-	},
-	{
-		id: "eurotravel",
-		name: "EuroTravel",
-		sub: "eurotravel.com.vn · European Travel",
-		metric: "100K Traffic · 120% KPI",
-		logo: "/logos/eurotravel.png",
-		href: "#projects",
-	},
-];
-
 const highlightedProjects = [
 	{
 		number: "01",
@@ -231,64 +157,64 @@ const highlightedProjects = [
 const focusPillars = [
 	{
 		index: "01",
-		kicker: "Crawl, Indexation & Rendering",
-		title: "Technical SEO Architecture",
+		kicker: "ChatGPT · Gemini · Claude · Perplexity · AI Overviews",
+		title: "AI Brand Visibility",
 		description:
-			"Auditing crawl budget waste, index bloat, keyword cannibalization, and internal link equity so Googlebot and AI retrieval crawlers parse clean site hierarchies.",
-		deliverables: "GSC & Log Diagnostics · Cannibalization Fixes · Schema Graphs",
+			"Get your brand found, cited and recommended across AI assistants — and improve how they describe you. Stronger brand mentions, more citations, and better brand sentiment in AI answers.",
+		deliverables: "Entity footprint · Brand mentions · AI citations · Sentiment",
 	},
 	{
 		index: "02",
-		kicker: "ChatGPT, Claude, Perplexity & Grok",
-		title: "AI Search R&D & GEO",
+		kicker: "Secure · Fast · Crawlable",
+		title: "Website Health & Technical SEO",
 		description:
-			"Researching how generative engines retrieve, ground, and cite entities — structuring /llms.txt endpoints, JSON-LD knowledge graphs, and high-salience brand signals.",
-		deliverables: "Entity Salience · /llms.txt · LLM Citation Experiments",
+			"A site that is secure, fast and easy for Google and AI crawlers to read. Page speed, security, UI/UX and technical SEO fixed at the source so nothing holds your growth back.",
+		deliverables: "Core Web Vitals · Security · UI/UX · Technical SEO",
 	},
 	{
 		index: "03",
-		kicker: "Automation, Claude Skills & Vibe Coding",
-		title: "Agentic SEO & Custom Tooling",
+		kicker: "Product & Service Keywords",
+		title: "Traffic & Rankings That Convert",
 		description:
-			"Building custom AI workflows, Claude Skills, and lightweight web tools that automate technical diagnostics, semantic brief generation, and structured entity validation.",
-		deliverables: "Claude Skills · LLM API Pipelines · Free Web Utilities",
+			"Rank for the product and service searches your buyers actually use — mapped to real commercial intent, not vanity volume, so the traffic you win is traffic that can buy.",
+		deliverables: "Keyword strategy · Topical maps · On-page · Rankings",
 	},
 	{
 		index: "04",
-		kicker: "Topical Authority & Commercial Intent",
-		title: "Semantic Content & Revenue CRO",
+		kicker: "Transparent · Visual · seoconsole.me",
+		title: "Tracking & Conversion Measurement",
 		description:
-			"Mapping full-funnel topical clusters, E-E-A-T editorial systems, and GA4/GTM conversion tracking so organic rankings translate into measurable orders and pipeline.",
-		deliverables: "Topical Maps · Editorial SOPs · GA4 Revenue Attribution",
+			"See exactly what is working. Detailed, transparent and visual conversion measurement through SEO Console (seoconsole.me) — every result tied back to traffic, conversions and revenue.",
+		deliverables: "GA4 / GTM · Conversions · Dashboards · seoconsole.me",
 	},
 ];
 
 const seoPhilosophyNotes = [
 	{
-		code: "NOTE 01 · OUTCOMES",
-		title: "Revenue Over Vanity Traffic",
-		body: "Ten thousand zero-intent sessions lose to fifty commercial clicks that close orders. Every technical fix and content cluster must tie back to pipeline or sales.",
+		code: "STEP 01 · FIND",
+		title: "Start With Opportunity, Not a Checklist",
+		body: "Before writing a single article, I map where your buyers search across Google and AI assistants, and find the highest-leverage gaps against your competitors. We work the top opportunities first.",
 		colorClass: "ll-sticky-yellow",
 		tilt: "-1.3deg",
 	},
 	{
-		code: "NOTE 02 · SEMANTICS",
-		title: "Entities Beat Isolated Keywords",
-		body: "Modern search engines and LLMs reason over entities, attributes, and relationships — not keyword stuffing. Build unmistakable topical depth and structured proof.",
+		code: "STEP 02 · PRIORITIZE",
+		title: "Quick Wins Before Big Projects",
+		body: "Not every brand needs more content. Sometimes the fastest growth is fixing UI/UX, page speed, or one authority signal. I prioritize the moves that move revenue soonest — not a fixed deliverable list.",
 		colorClass: "ll-sticky-green",
 		tilt: "1.1deg",
 	},
 	{
-		code: "NOTE 03 · AI SEARCH",
-		title: "LLMs Cite Proof, Not Fluff",
-		body: "Generative engines reward primary metrics, clear entity disambiguation, and machine-readable context (/llms.txt + JSON-LD) — never generic AI-generated filler.",
+		code: "STEP 03 · CONNECT",
+		title: "One Search Surface, Not Silos",
+		body: "Google, AI answers, your website and the third-party sources that shape both are not separate channels. I work them as one connected presence so your brand is found, cited and chosen.",
 		colorClass: "ll-sticky-orange",
 		tilt: "-0.9deg",
 	},
 	{
-		code: "NOTE 04 · R&D CRAFT",
-		title: "Ship Tools & Test Firsthand",
-		body: "Theory goes stale fast. Build custom scripts, ship real sites, test retrieval behavior across Google and AI assistants firsthand, and publish the field notes.",
+		code: "STEP 04 · MEASURE",
+		title: "Measured by Revenue, Not Vanity",
+		body: "Rankings and impressions do not pay the bills. I track the full chain — visibility to traffic to conversions to revenue — transparently and visually, so you always know what is actually working.",
 		colorClass: "ll-sticky-blue",
 		tilt: "1.4deg",
 	},
@@ -348,25 +274,25 @@ const toolsPreview = [
 					<span class="editorial-kicker">TIN LE HOANG · SENIOR SEO &amp; GEO SPECIALIST</span>
 
 					<h1 class="hero-name">
-						Get your brand recommended by{" "}
+						Search has{" "}
 						<span class="ll-marker-underline">
-							AI search
+							changed
 							<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
 								<path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" />
 							</svg>
-						</span>.
+						</span>. Most brands still optimize for the old way.
 					</h1>
 
 					<p class="hero-positioning">
-						I help your business get found and described accurately across Google and AI assistants like <mark>ChatGPT, Claude &amp; Perplexity</mark> — then turn that visibility into real traffic and revenue.
+						Your customers now ask <mark>ChatGPT, Claude &amp; Perplexity</mark> for recommendations before they ever open Google. I help your brand get found, cited and recommended across AI search and Google — and turn that into real traffic and revenue.
 					</p>
 
 					<div class="hero-ctas">
 						<a href="#get-in-touch" class="btn-primary">
 							Get in Touch →
 						</a>
-						<a href="/projects" class="btn-secondary">
-							Explore Projects →
+						<a href="#approach" class="btn-secondary">
+							See how I work →
 						</a>
 					</div>
 
@@ -388,85 +314,6 @@ const toolsPreview = [
 			</div>
 		</section>
 
-		<!-- ── 2. Quad-Graph Impact Cards (with Hand-Drawn Tally Marks) & Brand Marquee ── -->
-		<section class="proof-strip" aria-label="Verified SEO and GEO impact metrics">
-			<div class="proof-grid">
-				{
-					proofStats.map((stat, idx) => (
-						<div class:list={["proof-item", "ll-graph-paper", { "ll-tape-top": idx % 2 === 0 }]}>
-							<div class="proof-top-bar">
-								<span class="proof-index">0{idx + 1}</span>
-								<svg
-									class="ll-tally"
-									viewBox="0 0 46 22"
-									width="42"
-									height="20"
-									aria-hidden="true"
-								>
-									<path d="M6 3L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-									<path d="M14 2.5L13.5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-									<path d="M22 3L21.2 18.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-									<path d="M30 2.8L29.4 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-									{stat.tally >= 5 && (
-										<path d="M2 16L35 5" stroke="var(--ll-marker)" stroke-width="2.2" stroke-linecap="round" />
-									)}
-								</svg>
-							</div>
-							<span class="proof-value">{stat.value}</span>
-							<span class="proof-label">{stat.label}</span>
-						</div>
-					))
-				}
-			</div>
-
-			<div class="marquee-section">
-				<div class="marquee-header">
-					<span class="brand-strip-label">
-						SELECTED BRANDS &amp; EXECUTED CAMPAIGNS (VN · US · AU · SG · EU)
-					</span>
-					<a href="/projects" class="marquee-deck-link">
-						Explore All 6 Projects →
-					</a>
-				</div>
-
-				<div
-					class="brand-marquee-viewport"
-					aria-label="Executed brands and projects marquee"
-				>
-					<div class="brand-marquee-track">
-						{
-							[...marqueeBrands, ...marqueeBrands].map((brand, idx) => (
-								<a
-									href={brand.href}
-									class="marquee-brand-card"
-									aria-hidden={idx >= marqueeBrands.length ? "true" : undefined}
-									tabindex={idx >= marqueeBrands.length ? -1 : undefined}
-								>
-									<span class="marquee-brand-logo-wrap">
-										<img
-											src={brand.logo}
-											alt={`${brand.name} official logo`}
-											class="marquee-brand-logo-img"
-											width="120"
-											height="48"
-											loading="eager"
-										/>
-									</span>
-									<span class="marquee-brand-info">
-										<span class="marquee-brand-top">
-											<span class="marquee-brand-name">{brand.name}</span>
-											<span class="marquee-brand-metric">{brand.metric}</span>
-										</span>
-										<span class="marquee-brand-sub">{brand.sub}</span>
-									</span>
-								</a>
-							))
-						}
-					</div>
-				</div>
-			</div>
-		</section>
-
 		<div class="main-sections">
 			<!-- ── 3. § I — Highlighted Projects (id="projects") ── -->
 			<section
@@ -477,13 +324,15 @@ const toolsPreview = [
 				<div class="section-index-header">
 					<span class="section-index-badge">§ I</span>
 					<h2 class="section-index-title" id="section-work-title">
-						Highlighted Projects · Verified Search &amp; Revenue Proof
+						Projects · Real Results From a New Approach to Search
 					</h2>
 					<span class="section-index-rule" aria-hidden="true"></span>
 					<a href="/projects" class="section-index-link">All 6 projects →</a>
 				</div>
 
-				<div class="projects-highlight-grid">
+				<p class="projects-scroll-hint" aria-hidden="true">Scroll for more →</p>
+
+				<div class="projects-scroller">
 					{
 						highlightedProjects.map((proj) => (
 							<article class="case-card project-highlight-card">
@@ -564,7 +413,7 @@ const toolsPreview = [
 				<div class="section-index-header">
 					<span class="section-index-badge">§ II</span>
 					<h2 class="section-index-title" id="section-capabilities-title">
-						What I Do · Core Focus &amp; SEO Philosophy
+						What I Do · How I Grow Your Brand
 					</h2>
 					<span class="section-index-rule" aria-hidden="true"></span>
 					<a href="/services" class="section-index-link">Work with me →</a>
@@ -587,12 +436,30 @@ const toolsPreview = [
 						))
 					}
 				</div>
+			</section>
 
-				<!-- Looseleaf Sticky Notes: SEO & GEO Philosophy -->
+			<!-- ── § III — The New Approach (id="approach") ── -->
+			<section
+				id="approach"
+				class="approach-section"
+				aria-labelledby="section-approach-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ III</span>
+					<h2 class="section-index-title" id="section-approach-title">
+						The New Approach · Winning Search in the AI Era
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+					<a href="/services" class="section-index-link">Work with me →</a>
+				</div>
+
 				<div class="philosophy-board">
 					<div class="philosophy-header">
-						<span class="editorial-kicker">FIELD PRINCIPLES · SEARCH IN THE AI ERA</span>
-						<h3 class="philosophy-heading">How I Think About SEO &amp; AI Search</h3>
+						<span class="editorial-kicker">HOW I GROW BRANDS IN THE AI SEARCH ERA</span>
+						<h3 class="philosophy-heading">Opportunity first. Quick wins. Real revenue.</h3>
+						<p class="philosophy-intro">
+							Traditional SEO sells a fixed list — articles, backlinks, a monthly report. I start somewhere else: finding where your buyers actually search, spotting the gaps your competitors leave open, and shipping the highest-leverage moves first — whether that is content, technical fixes, UI/UX or authority.
+						</p>
 					</div>
 
 					<div class="sticky-notes-grid">
@@ -619,7 +486,7 @@ const toolsPreview = [
 				aria-labelledby="section-tools-title"
 			>
 				<div class="section-index-header">
-					<span class="section-index-badge">§ III</span>
+					<span class="section-index-badge">§ IV</span>
 					<h2 class="section-index-title" id="section-tools-title">
 						Tools &amp; R&amp;D Lab · Free Checklists, Generators &amp; Agents
 					</h2>
@@ -664,7 +531,7 @@ const toolsPreview = [
 				aria-labelledby="section-writing-title"
 			>
 				<div class="section-index-header">
-					<span class="section-index-badge">§ IV</span>
+					<span class="section-index-badge">§ V</span>
 					<h2 class="section-index-title" id="section-writing-title">
 						Latest Writing · Technical SEO, GEO &amp; Experiments
 					</h2>
@@ -783,7 +650,7 @@ const toolsPreview = [
 				aria-labelledby="section-contact-title"
 			>
 				<div class="section-index-header">
-					<span class="section-index-badge">§ V</span>
+					<span class="section-index-badge">§ VI</span>
 					<h2 class="section-index-title" id="section-contact-title">
 						Get in Touch · Connect, Collaborate or Discuss Search
 					</h2>
@@ -794,10 +661,23 @@ const toolsPreview = [
 				<div class="get-in-touch-grid">
 					<!-- Left Column: Direct Desk Card -->
 					<div class="touch-left-card ll-pad-paper">
-						<span class="editorial-kicker">DIRECT CHANNELS · HO CHI MINH CITY (GMT+7)</span>
-						<h3 class="touch-heading">Say hello or share what you are building</h3>
+						<span class="editorial-kicker">ABOUT · TIN LE HOANG</span>
+						<div class="touch-about-head">
+							<img
+								src="/tin_le_hoang.jpg"
+								alt="Tin Le Hoang — Senior SEO & GEO Specialist"
+								class="touch-about-photo"
+								width="76"
+								height="76"
+								loading="lazy"
+							/>
+							<div>
+								<h3 class="touch-heading">Hi, I'm Tin Le Hoang</h3>
+								<span class="touch-about-role">Senior SEO &amp; GEO Specialist · Ho Chi Minh City</span>
+							</div>
+						</div>
 						<p class="touch-desc">
-							Whether you want to compare notes on Technical SEO and AI Search R&amp;D, collaborate on agentic tooling, discuss an organic growth challenge, or explore a Senior SEO &amp; GEO leadership opportunity — drop a note here. Every message saves directly to my inbox and notifies my Gmail immediately.
+							Nearly 3 years leading SEO and AI-search projects across e-commerce, nutrition, travel, agency and local services — from Vietnamese brands to global markets. I focus on getting brands found and recommended across AI search and Google, then turning that into real growth. Drop a note on the right — it reaches my inbox directly.
 						</p>
 
 						<dl class="touch-channel-list">
@@ -819,20 +699,19 @@ const toolsPreview = [
 									</a>
 								</dd>
 							</div>
-							<div class="touch-channel-item">
-								<dt>Current Focus</dt>
-								<dd>
-									<span>Technical SEO · AI Search R&amp;D · Agentic SEO</span>
-								</dd>
-							</div>
 						</dl>
 
 						<div class="touch-left-actions">
-							<a href="/projects" class="btn-secondary">
-								Explore Executed Projects (/projects) →
+							<a href="/about" class="btn-secondary">
+								About me →
 							</a>
-							<a href="/tools" class="btn-secondary">
-								Run 15-Point SEO/GEO Scorecard (/tools) →
+							<a
+								href="https://www.linkedin.com/in/tin-le-hoang"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn-secondary"
+							>
+								Connect on LinkedIn ↗
 							</a>
 						</div>
 					</div>
@@ -904,31 +783,6 @@ const toolsPreview = [
 								</div>
 							</div>
 
-							<div class="touch-field">
-								<label for="home-topic" class="touch-label">
-									Topic
-								</label>
-								<select id="home-topic" name="goal" class="touch-select">
-									<option value="Technical SEO & Site Architecture">
-										Technical SEO &amp; Site Architecture
-									</option>
-									<option value="AI Search (GEO) & Entity R&D">
-										AI Search (GEO) &amp; Entity R&amp;D
-									</option>
-									<option value="Agentic SEO / Tool Collaboration">
-										Agentic SEO / Tool Collaboration
-									</option>
-									<option value="Organic Growth Advisory / Project">
-										Organic Growth Advisory / Project
-									</option>
-									<option value="Senior SEO & GEO Leadership / Hiring">
-										Senior SEO &amp; GEO Leadership / Hiring
-									</option>
-									<option value="General Hello">
-										General Hello
-									</option>
-								</select>
-							</div>
 
 							<div class="touch-field">
 								<label for="home-message" class="touch-label">
@@ -1014,7 +868,7 @@ const toolsPreview = [
 			const email = String(fd.get("email") || "").trim();
 			const phone = String(fd.get("phone") || "").trim();
 			const company = String(fd.get("company") || "").trim();
-			const goal = String(fd.get("goal") || "General Hello").trim();
+			const goal = String(fd.get("goal") || "New inquiry").trim();
 			const message = String(fd.get("message") || "").trim();
 			const _hp = String(fd.get("_hp") || "").trim();
 
@@ -1177,7 +1031,7 @@ const toolsPreview = [
 
 	.hero-inner {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 290px;
+		grid-template-columns: minmax(0, 1fr) 400px;
 		align-items: center;
 		gap: var(--spacing-10);
 		background: var(--ll-paper);
@@ -1562,10 +1416,40 @@ const toolsPreview = [
 	}
 
 	/* ── 3. § I — Highlighted Projects (Visual, Scannable 3-Col Grid) ── */
-	.projects-highlight-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--spacing-6);
+	.projects-scroll-hint {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-3);
+	}
+
+	.projects-scroller {
+		display: flex;
+		gap: var(--spacing-5);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding: var(--spacing-1) var(--spacing-1) var(--spacing-5);
+		margin: 0 calc(-1 * var(--spacing-1));
+		scrollbar-width: thin;
+		scrollbar-color: var(--ll-ink-you) transparent;
+	}
+
+	.projects-scroller::-webkit-scrollbar {
+		height: 8px;
+	}
+
+	.projects-scroller::-webkit-scrollbar-thumb {
+		background: color-mix(in srgb, var(--ll-ink-you) 55%, transparent);
+		border-radius: 999px;
+	}
+
+	.projects-scroller > .project-highlight-card {
+		flex: 0 0 340px;
+		max-width: 340px;
+		scroll-snap-align: start;
 	}
 
 	.project-highlight-card {
@@ -1900,6 +1784,14 @@ const toolsPreview = [
 		font-size: var(--font-size-2xl);
 		font-weight: 700;
 		color: var(--color-text);
+	}
+
+	.philosophy-intro {
+		margin-top: var(--spacing-3);
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		max-width: 68ch;
 	}
 
 	.sticky-notes-grid {
@@ -2241,6 +2133,34 @@ const toolsPreview = [
 		margin-bottom: var(--spacing-3);
 	}
 
+	.touch-about-head {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
+		margin: var(--spacing-3) 0 var(--spacing-4);
+	}
+
+	.touch-about-photo {
+		width: 76px;
+		height: 76px;
+		border-radius: 50%;
+		object-fit: cover;
+		object-position: center top;
+		border: 2px solid var(--ll-ink);
+		flex-shrink: 0;
+	}
+
+	.touch-about-head .touch-heading {
+		font-size: var(--font-size-xl);
+		margin-bottom: 2px;
+	}
+
+	.touch-about-role {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--color-muted);
+	}
+
 	.touch-desc {
 		font-size: var(--font-size-sm);
 		line-height: var(--leading-relaxed);
@@ -2432,10 +2352,6 @@ const toolsPreview = [
 
 	/* ── Responsive Breakpoints ── */
 	@media (max-width: 1080px) {
-		.projects-highlight-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
 		.sticky-notes-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -2509,11 +2425,14 @@ const toolsPreview = [
 			padding: var(--spacing-4) var(--spacing-4) var(--spacing-6);
 		}
 
-		.proof-grid,
-		.projects-highlight-grid,
 		.sticky-notes-grid,
 		.touch-row-two {
 			grid-template-columns: 1fr;
+		}
+
+		.projects-scroller > .project-highlight-card {
+			flex-basis: 84vw;
+			max-width: 84vw;
 		}
 
 		.philosophy-board {

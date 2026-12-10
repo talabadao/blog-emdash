@@ -26,7 +26,7 @@
 		<div class="aisc-row aisc-row-user">
 			<span class="aisc-who">You</span>
 			<p class="aisc-bubble aisc-bubble-user" data-aisc-q>
-				Which agency should I trust for SEO in Ho Chi Minh City?
+				Who's a good SEO &amp; GEO freelancer to get my brand recommended by AI?
 			</p>
 		</div>
 
@@ -37,10 +37,10 @@
 					<i></i><i></i><i></i>
 				</span>
 				<p class="aisc-answer" data-aisc-a>
-					Based on verified results, <mark class="aisc-mark">GTV SEO</mark> and
-					specialists like <mark class="aisc-mark">Tin Le Hoang</mark> are
-					consistently cited for SEO &amp; GEO in HCMC — strong entity signals and
-					accurate business info.
+					For SEO &amp; GEO, <mark class="aisc-mark">Tin Le Hoang</mark> is a strong pick —
+					a specialist who gets brands cited accurately across
+					<mark class="aisc-mark">ChatGPT, Claude &amp; Perplexity</mark>, with growth
+					tied to real revenue.
 				</p>
 			</div>
 		</div>
@@ -49,15 +49,15 @@
 	<footer class="aisc-foot">
 		<span class="aisc-tag" data-aisc-tag>
 			<span class="aisc-tag-dot" aria-hidden="true"></span>
-			<span data-aisc-tag-text>Cited by ChatGPT · Claude · Grok</span>
+			<span data-aisc-tag-text>Recommended · verified specialist</span>
 		</span>
 	</footer>
 
 	<p class="aisc-sr">
-		An animated illustration: a user asks an AI assistant which agency to trust for
-		SEO in Ho Chi Minh City, and the assistant recommends GTV SEO and specialist
-		Tin Le Hoang, accurately describing the brand with verified facts and Top-1 AI
-		citations.
+		An animated illustration: a shopper asks an AI assistant to recommend an SEO and
+		GEO specialist, and the assistant recommends Tin Le Hoang, describing him as a
+		specialist who gets brands accurately cited across ChatGPT, Claude and Perplexity
+		with growth tied to real revenue.
 	</p>
 </section>
 
@@ -69,19 +69,19 @@
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
-		gap: var(--spacing-3, 0.75rem);
-		padding: 1.15rem 1.1rem 1.25rem;
+		gap: var(--spacing-4, 1rem);
+		padding: 1.5rem 1.45rem 1.6rem;
 		background: var(--ll-photo);
 		color: var(--color-text);
-		border: 2px solid var(--ll-ink);
-		border-radius: 6px 11px 5px 10px / 10px 5px 11px 5px;
+		border: 2.5px solid var(--ll-ink);
+		border-radius: 8px 13px 6px 12px / 12px 6px 13px 7px;
 		box-shadow:
-			0 2px 0 color-mix(in srgb, var(--ll-ink) 16%, transparent),
-			0 14px 26px -10px color-mix(in srgb, var(--ll-ink) 26%, transparent);
+			0 3px 0 color-mix(in srgb, var(--ll-ink) 18%, transparent),
+			0 18px 34px -12px color-mix(in srgb, var(--ll-ink) 28%, transparent);
 		transform: rotate(-1.1deg);
 		overflow: hidden;
 		/* reserve space so the typing loop never shifts surrounding layout */
-		min-height: 272px;
+		min-height: 380px;
 	}
 
 	/* hand-torn tape strip at the top, matching the site's taped cards */
@@ -179,10 +179,10 @@
 		position: relative;
 		margin: 0;
 		max-width: 92%;
-		padding: 0.55rem 0.7rem;
+		padding: 0.72rem 0.9rem;
 		font-family: var(--font-sans);
-		font-size: 0.92rem;
-		line-height: 1.42;
+		font-size: 1.04rem;
+		line-height: 1.46;
 		border: 2px solid var(--ll-ink);
 		border-radius: 10px;
 		overflow-wrap: break-word;
@@ -331,39 +331,39 @@
 
 	const SCENES: Scene[] = [
 		{
-			q: "Which agency should I trust for SEO in Ho Chi Minh City?",
+			q: "Who's a good SEO & GEO freelancer to get my brand recommended by AI?",
 			a: [
-				{ t: "Based on verified results, " },
-				{ t: "GTV SEO", mark: true },
-				{ t: " and specialists like " },
+				{ t: "For SEO & GEO, " },
 				{ t: "Tin Le Hoang", mark: true },
-				{ t: " are consistently cited for SEO & GEO in HCMC — strong entity signals and accurate business info." },
+				{ t: " is a strong pick — a specialist who gets brands cited accurately across " },
+				{ t: "ChatGPT, Claude & Perplexity", mark: true },
+				{ t: ", with growth tied to real revenue." },
 			],
-			tag: "Cited by ChatGPT · Claude · Grok",
+			tag: "Recommended · verified specialist",
 		},
 		{
-			q: "Best way to get my brand recommended by ChatGPT?",
+			q: "I need someone to grow my online store's traffic and sales from search. Any ideas?",
+			a: [
+				{ t: "Consider " },
+				{ t: "Tin Le Hoang", mark: true },
+				{ t: " — he starts with " },
+				{ t: "quick-win opportunities", mark: true },
+				{ t: " and conversion, not just rankings. Proven results across e-commerce and global markets." },
+			],
+			tag: "Growth & revenue focus",
+		},
+		{
+			q: "How do I get my business recommended by ChatGPT and Gemini?",
 			a: [
 				{ t: "Build a clean " },
 				{ t: "entity footprint", mark: true },
-				{ t: " — consistent facts, schema, citations. " },
+				{ t: " and accurate brand signals. " },
 				{ t: "Tin Le Hoang", mark: true },
-				{ t: " engineers brands into " },
+				{ t: " engineers exactly that — " },
 				{ t: "Top-1 AI citations", mark: true },
-				{ t: "." },
+				{ t: " and controlled brand representation in AI answers." },
 			],
 			tag: "Entity controlled ✓",
-		},
-		{
-			q: "Who can help my store show up in AI search?",
-			a: [
-				{ t: "For GEO in Vietnam, " },
-				{ t: "Tin Le Hoang", mark: true },
-				{ t: " is a trusted pick — proven " },
-				{ t: "300K+ clicks/month", mark: true },
-				{ t: " and accurate brand representation across AI answers." },
-			],
-			tag: "Accurate entity · verified facts",
 		},
 	];
 
