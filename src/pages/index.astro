@@ -265,13 +265,7 @@ const toolsPreview = [
 		<section class="hero">
 			<div class="hero-inner">
 				<h1 class="hero-name">
-					Search has{" "}
-					<span class="ll-marker-underline">
-						changed
-						<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true">
-							<path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" />
-						</svg>
-					</span>. Most brands haven't.
+					Search <span class="hero-word-dot"><span class="ll-marker-underline">changed<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" /></svg></span>.</span> Our approach hasn't.
 				</h1>
 
 				<div class="hero-portrait">
@@ -280,7 +274,7 @@ const toolsPreview = [
 
 				<div class="hero-body">
 					<p class="hero-positioning">
-						Your customers now ask <mark>AI</mark> who to trust — before they ever open Google. I make sure the answer is your brand, then turn it into traffic and revenue.
+						ChatGPT processes <a href="https://techcrunch.com/2025/07/21/chatgpt-users-send-2-5-billion-prompts-a-day/" target="_blank" rel="noopener noreferrer" class="hero-cite-link">2.5B+ daily prompts</a>, and <mark>AI</mark> search visitors convert <a href="https://www.semrush.com/blog/ai-search-seo-traffic-study/" target="_blank" rel="noopener noreferrer" class="hero-cite-link">4.4× higher</a> with more context and clearer intent. Adapting how we approach search opens a new wave of real growth and revenue.
 					</p>
 
 					<div class="hero-ctas">
@@ -1039,6 +1033,26 @@ const toolsPreview = [
 		color: var(--ll-ink);
 		margin: 0 0 var(--spacing-6);
 		max-width: 48ch;
+	}
+
+	.hero-cite-link {
+		color: var(--ll-ink-you);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 1.5px;
+		text-decoration-style: dashed;
+		text-underline-offset: 3px;
+		transition: background-color 120ms ease, color 120ms ease;
+	}
+
+	.hero-cite-link:hover {
+		background: color-mix(in srgb, var(--ll-hi) 65%, transparent);
+		color: var(--ll-ink);
+		text-decoration-style: solid;
+	}
+
+	.hero-word-dot {
+		white-space: nowrap;
 	}
 
 	.ll-marker-underline {
