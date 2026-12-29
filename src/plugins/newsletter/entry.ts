@@ -80,7 +80,7 @@ async function notifyOwner(
 
 	if (!deliveredViaPipeline && ctx.http) {
 		try {
-			await ctx.http.fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+			const res = await ctx.http.fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -93,6 +93,9 @@ async function notifyOwner(
 					...formFields,
 				}),
 			});
+			if (!res.ok) {
+				ctx.log.warn("FormSubmit fallback was rejected", { status: res.status });
+			}
 		} catch (err) {
 			ctx.log.warn("FormSubmit fallback request did not complete", {
 				error: err instanceof Error ? err.message : String(err),
@@ -442,7 +445,7 @@ export default definePlugin({
 				return {
 					success: true,
 					id,
-					message: "Saved to Tin Le Hoang's inbox and sent to tinledoihoa@gmail.com.",
+					message: "Thank you! Your message has been sent.",
 				};
 			},
 		},

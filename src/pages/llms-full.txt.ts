@@ -11,6 +11,12 @@ export const GET: APIRoute = async () => {
 		limit: 100,
 	});
 
+	const publishedSlugs = new Set(posts.map((post) => post.id));
+	const breakdownLine = (slug: string) =>
+		publishedSlugs.has(slug)
+			? `\n- **Project Breakdown URL:** ${CANONICAL_ORIGIN}/posts/${slug}`
+			: "";
+
 	const articlesCorpus = posts
 		.map((post, index) => {
 			const publishedDate = post.data.publishedAt
@@ -100,22 +106,19 @@ export const GET: APIRoute = async () => {
 - **Domain:** https://repaircentrevic.com.au/ · Australia Market
 - **Role:** Advisor & Implementer Achieving Project-End KPIs (SEO Specialist)
 - **Task:** Audited Website, identified Keyword Cannibalization and Duplicate Content. Strategized optimization for final project month to hit KPIs.
-- **Result:** Achieved Top 3–5 rankings for "iPhone ... screen repair", "Samsung ... screen repair" in the Australian market within 2 weeks. Achieved 75% TOP 10 KPI (from 55%), 30% TOP 5 KPI (from 15%), 10% TOP 3 KPI (from 5%), and 85% overall KPI after 2 weeks of Content & Onsite Audit.
-- **Project Breakdown URL:** ${CANONICAL_ORIGIN}/posts/top-3-rankings-in-two-weeks
+- **Result:** Achieved Top 3–5 rankings for "iPhone ... screen repair", "Samsung ... screen repair" in the Australian market within 2 weeks. Achieved 75% TOP 10 KPI (from 55%), 30% TOP 5 KPI (from 15%), 10% TOP 3 KPI (from 5%), and 85% overall KPI after 2 weeks of Content & Onsite Audit.${breakdownLine("top-3-rankings-in-two-weeks")}
 
 ### 03. GTV SEO Project (Apr 2023 – Dec 2024 · 1 yr 9 mos)
 - **Domain:** https://gtvseo.com/ · Vietnam B2B SEO Agency
 - **Role:** Lead & Primary Implementer (SEO Specialist)
 - **Task:** Executed tasks per plan (Schema, Content Audit, balanced Internal Linking, Crawl optimization, Cloud Stack, Guest Posts, PR articles, User Traffic, etc.). Applied AI to write and publish 40 quality articles/month for the website.
-- **Result:** Achieved Top 1 recommendation for "seo agency hcm" & "công ty seo hcm" on AI search engines (ChatGPT, Grok, Claude). Achieved stable Top 1–3 rankings for "báo giá seo", "khóa học seo", "seo agency", "thiết kế website chuẩn seo". Maintained stable Top 5–7 rankings for "dịch vụ seo hcm", "đào tạo seo" in 6 months using White Hat SEO methods in a Black Hat-dominated industry.
-- **Project Breakdown URL:** ${CANONICAL_ORIGIN}/posts/geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok
+- **Result:** Achieved Top 1 recommendation for "seo agency hcm" & "công ty seo hcm" on AI search engines (ChatGPT, Grok, Claude). Achieved stable Top 1–3 rankings for "báo giá seo", "khóa học seo", "seo agency", "thiết kế website chuẩn seo". Maintained stable Top 5–7 rankings for "dịch vụ seo hcm", "đào tạo seo" in 6 months using White Hat SEO methods in a Black Hat-dominated industry.${breakdownLine("geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok")}
 
 ### 04. Vinamilk | Nutrition E-Commerce Project (Nov 2023 – Mar 2024 · 5 mos)
 - **Domain:** https://vinamilk.com.vn/ · Vietnam Nutrition & FMCG E-Commerce
 - **Role:** Lead & Primary Implementer (SEO Executive)
 - **Task:** Executed Technical Audit, UI-UX optimization, Keyword grouping, Topical Map, Content Outlines, and Onpage Checklist.
-- **Result:** Achieved 300,000 clicks/month (GSC) and 320,000 monthly traffic (826,000+ total clicks & 15.9M impressions in GSC). Achieved 100% of SEO KPIs after 5 months. Ranked Top 1–3 for mom & baby nutrition, baby cereal, baby milk, and recipes.
-- **Project Breakdown URL:** ${CANONICAL_ORIGIN}/posts/scaling-vinamilk-to-300k-monthly-organic-clicks
+- **Result:** Achieved 300,000 clicks/month (GSC) and 320,000 monthly traffic (826,000+ total clicks & 15.9M impressions in GSC). Achieved 100% of SEO KPIs after 5 months. Ranked Top 1–3 for mom & baby nutrition, baby cereal, baby milk, and recipes.${breakdownLine("scaling-vinamilk-to-300k-monthly-organic-clicks")}
 
 ### 05. Shadow Vietnam | Flashlight E-Commerce Project (Apr 2023 – Nov 2023 · 8 mos)
 - **Domain:** https://shadow.vn/ · Vietnam Tactical & Outdoor Flashlight E-Commerce

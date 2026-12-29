@@ -8,13 +8,15 @@ import Base from "../layouts/Base.astro";
 import AiSearchChat from "../components/AiSearchChat.astro";
 import { getReadingTime } from "../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { getPublishedPostSlugs } from "../utils/published-posts";
 
-const [{ entries: posts, cacheHint }, settings] = await Promise.all([
+const [{ entries: posts, cacheHint }, settings, { slugs: publishedSlugs }] = await Promise.all([
 	getEmDashCollection("posts", {
 		orderBy: { published_at: "desc" },
 		limit: 7,
 	}),
 	getSiteSettings(),
+	getPublishedPostSlugs(),
 ]);
 
 Astro.cache.set(cacheHint);
@@ -49,7 +51,7 @@ function formatIssueNumber(
 	return String(num ?? fallback).padStart(2, "0");
 }
 
-const highlightedProjects = [
+const highlightedProjectData = [
 	{
 		number: "01",
 		industry: "E-Commerce · Global",
@@ -82,6 +84,7 @@ const highlightedProjects = [
 		proofImg: "/proof/vinamilk-gsc-826k-clicks.png",
 		proofAlt: "Vinamilk Google Search Console 826K clicks chart",
 		href: "/posts/scaling-vinamilk-to-300k-monthly-organic-clicks",
+		fallbackHref: "/projects#project-vinamilk",
 		cta: "Read breakdown →",
 	},
 	{
@@ -99,6 +102,7 @@ const highlightedProjects = [
 		proofImg: null,
 		proofStamp: "100% WHITE HAT · AI ENTITY CITATION",
 		href: "/posts/geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok",
+		fallbackHref: "/projects#project-gtv-seo",
 		cta: "Read GEO playbook →",
 	},
 	{
@@ -116,6 +120,7 @@ const highlightedProjects = [
 		proofImg: null,
 		proofStamp: "14-DAY CANNIBALIZATION TURNAROUND",
 		href: "/posts/top-3-rankings-in-two-weeks",
+		fallbackHref: "/projects#project-repair-vic",
 		cta: "Read turnaround note →",
 	},
 	{
@@ -153,6 +158,13 @@ const highlightedProjects = [
 		cta: "View project proof →",
 	},
 ];
+
+// Case study posts live in the CMS; until one is published, point at its project card.
+const highlightedProjects = highlightedProjectData.map((proj) => {
+	const postSlug = proj.href.startsWith("/posts/") ? proj.href.slice(7) : null;
+	if (!postSlug || publishedSlugs.has(postSlug)) return proj;
+	return { ...proj, href: proj.fallbackHref ?? "/projects", cta: "View project proof →" };
+});
 
 const focusPillars = [
 	{
@@ -265,7 +277,7 @@ const toolsPreview = [
 		<section class="hero">
 			<div class="hero-inner">
 				<h1 class="hero-name">
-					Search <span class="hero-word-dot"><span class="ll-marker-underline">changed<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" /></svg></span>.</span> Our approach hasn't.
+					Search <span class="hero-word-dot"><span class="ll-marker-underline">changed<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" /></svg></span>.</span> Most brands haven't.
 				</h1>
 
 				<div class="hero-portrait">
@@ -773,12 +785,12 @@ const toolsPreview = [
 							aria-live="polite"
 							hidden
 						>
-							<span class="editorial-kicker">MESSAGE SAVED &amp; DISPATCHED</span>
-							<h4 class="touch-conf-title">
-								Thank you! Your message is saved and sent directly to tinledoihoa@gmail.com.
+							<span class="editorial-kicker" id="home-conf-kicker">MESSAGE SENT</span>
+							<h4 class="touch-conf-title" id="home-conf-title">
+								Thank you! Your message has been sent.
 							</h4>
 							<p class="touch-conf-desc">
-								A copy of your note is shown below if you also want to keep it for reference:
+								Here is a copy of your note:
 							</p>
 							<pre id="home-form-preview" class="touch-conf-preview"></pre>
 							<div class="touch-conf-actions">
@@ -806,6 +818,8 @@ const toolsPreview = [
 </Base>
 
 <script>
+	import { readPluginResult } from "../utils/plugin-response";
+
 	function initHomeInquiryForm() {
 		const homeForm = document.getElementById("home-get-in-touch-form") as HTMLFormElement | null;
 		if (!homeForm || homeForm.dataset.bound === "1") return;
@@ -814,6 +828,8 @@ const toolsPreview = [
 		const submitBtn = document.getElementById("home-submit-btn") as HTMLButtonElement | null;
 		const errorBox = document.getElementById("home-form-error");
 		const confBox = document.getElementById("home-form-confirmation");
+		const confKicker = document.getElementById("home-conf-kicker");
+		const confTitle = document.getElementById("home-conf-title");
 		const previewPre = document.getElementById("home-form-preview");
 		const mailtoLink = document.getElementById("home-mailto-link") as HTMLAnchorElement | null;
 		const copyMsgBtn = document.getElementById("home-copy-msg-btn") as HTMLButtonElement | null;
@@ -862,6 +878,8 @@ const toolsPreview = [
 				submitBtn.textContent = "Sending message...";
 			}
 
+			let sent = false;
+
 			try {
 				const res = await fetch("/_emdash/api/plugins/tin-newsletter/inquiry", {
 					method: "POST",
@@ -877,15 +895,15 @@ const toolsPreview = [
 						_hp,
 					}),
 				});
-				const data = (await res.json()) as { success?: boolean; error?: string };
+				const data = await readPluginResult(res);
 				if (!res.ok || !data.success) {
 					throw new Error(data.error || "Submission failed");
 				}
-				homeForm.reset();
+				sent = true;
 			} catch {
 				// Fallback to FormSubmit AJAX if plugin endpoint is unreachable
 				try {
-					await fetch("https://formsubmit.co/ajax/tinledoihoa@gmail.com", {
+					const res = await fetch("https://formsubmit.co/ajax/tinledoihoa@gmail.com", {
 						method: "POST",
 						headers: {
 							"Content-Type": "application/json",
@@ -901,17 +919,26 @@ const toolsPreview = [
 							message,
 						}),
 					});
-					homeForm.reset();
+					const data = (await res.json()) as { success?: string | boolean };
+					// FormSubmit reports success as the string "true"/"false"
+					sent = res.ok && String(data.success) === "true";
 				} catch {
-					// Mailto fallback remains available below
+					sent = false;
 				}
 			}
 
 			if (submitBtn) {
 				submitBtn.disabled = false;
-				submitBtn.textContent = "Message Sent — Send Another →";
+				submitBtn.textContent = sent ? "Message Sent — Send Another →" : "Try Again →";
 			}
 
+			if (sent) homeForm.reset();
+			if (confKicker) confKicker.textContent = sent ? "MESSAGE SENT" : "NOT SENT YET";
+			if (confTitle) {
+				confTitle.textContent = sent
+					? "Thank you! Your message has been sent."
+					: "Your message could not be sent. Please email it to tinledoihoa@gmail.com instead.";
+			}
 			if (previewPre) previewPre.textContent = formattedMessageText;
 			if (mailtoLink) mailtoLink.href = mailtoUrl;
 			if (confBox) {

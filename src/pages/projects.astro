@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getPublishedPostSlugs } from "../utils/published-posts";
+
+const { slugs: publishedSlugs, cacheHint } = await getPublishedPostSlugs();
+Astro.cache.set(cacheHint);
 
 interface ProjectMetric {
 	value: string;
@@ -419,7 +423,7 @@ const projects: ProjectItem[] = [
 
 							<!-- Card Footer Action -->
 							<div class="card-footer">
-								{project.breakdownSlug ? (
+								{project.breakdownSlug && publishedSlugs.has(project.breakdownSlug) ? (
 									<a
 										href={`/posts/${project.breakdownSlug}`}
 										class="card-action-link primary-action"

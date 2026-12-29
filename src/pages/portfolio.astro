@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import { getPublishedPostSlugs } from "../utils/published-posts";
+
+const { slugs: publishedSlugs, cacheHint } = await getPublishedPostSlugs();
+Astro.cache.set(cacheHint);
 
 const portfolioJsonLd = {
 	"@context": "https://schema.org",
@@ -372,7 +376,9 @@ const processStages = [
 					</div>
 
 					<div class="campaign-footer-links no-print">
-						<a href="/posts/scaling-vinamilk-to-300k-monthly-organic-clicks" class="campaign-link-btn">Read Full Vinamilk Project Breakdown →</a>
+						{publishedSlugs.has("scaling-vinamilk-to-300k-monthly-organic-clicks") && (
+							<a href="/posts/scaling-vinamilk-to-300k-monthly-organic-clicks" class="campaign-link-btn">Read Full Vinamilk Project Breakdown →</a>
+						)}
 					</div>
 				</div>
 			</div>
@@ -812,7 +818,9 @@ const processStages = [
 					</div>
 
 					<div class="campaign-footer-links no-print">
-						<a href="/posts/geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok" class="campaign-link-btn">Read Full GEO &amp; GTV SEO Playbook →</a>
+						{publishedSlugs.has("geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok") && (
+							<a href="/posts/geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok" class="campaign-link-btn">Read Full GEO &amp; GTV SEO Playbook →</a>
+						)}
 					</div>
 				</div>
 			</div>
@@ -951,7 +959,9 @@ const processStages = [
 					</div>
 
 					<div class="campaign-footer-links no-print">
-						<a href="/posts/top-3-rankings-in-two-weeks" class="campaign-link-btn">Read Full 2-Week Turnaround Breakdown →</a>
+						{publishedSlugs.has("top-3-rankings-in-two-weeks") && (
+							<a href="/posts/top-3-rankings-in-two-weeks" class="campaign-link-btn">Read Full 2-Week Turnaround Breakdown →</a>
+						)}
 					</div>
 				</div>
 			</div>
