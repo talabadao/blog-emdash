@@ -26,7 +26,7 @@
 		<div class="aisc-row aisc-row-user">
 			<span class="aisc-who">You</span>
 			<p class="aisc-bubble aisc-bubble-user" data-aisc-q>
-				My website gets traffic but almost no leads. What should I fix?
+				My website gets traffic but almost no sales — how do I fix that?
 			</p>
 		</div>
 
@@ -37,9 +37,10 @@
 					<i></i><i></i><i></i>
 				</span>
 				<p class="aisc-answer" data-aisc-a>
-					Start with the <mark class="aisc-mark">searches closest to a sale</mark>, then fix the
-					pages they land on. <mark class="aisc-mark">Tin Le Hoang</mark> finds those
-					opportunities and builds the fix.
+					Find where the funnel leaks, then fix the few things that move revenue.
+					<mark class="aisc-mark">Tin Le Hoang</mark> is an SEO &amp; GEO specialist who
+					does exactly that — <mark class="aisc-mark">quick-win opportunities</mark> over
+					endless checklists.
 				</p>
 			</div>
 		</div>
@@ -48,20 +49,15 @@
 	<footer class="aisc-foot">
 		<span class="aisc-tag" data-aisc-tag>
 			<span class="aisc-tag-dot" aria-hidden="true"></span>
-			<span data-aisc-tag-text>Traffic into leads</span>
+			<span data-aisc-tag-text>Conversion &amp; revenue focus</span>
 		</span>
 	</footer>
 
-	<div class="aisc-picks" role="group" aria-label="Ask the assistant">
-		<button type="button" data-aisc-pick="0" aria-pressed="true">No leads?</button>
-		<button type="button" data-aisc-pick="1" aria-pressed="false">Not recommended?</button>
-		<button type="button" data-aisc-pick="2" aria-pressed="false">Who can help?</button>
-	</div>
-
-	<p class="aisc-sr" aria-live="polite" data-aisc-sr>
-		An animated illustration: a business owner asks an AI assistant why a website
-		gets traffic but few leads, and the assistant recommends Tin Le Hoang, who finds
-		growth opportunities on Google and AI search and builds the fix.
+	<p class="aisc-sr">
+		An animated illustration: a business owner asks an AI assistant how to fix a
+		website that gets traffic but few sales, and the assistant recommends Tin Le
+		Hoang, an SEO and GEO specialist who focuses on quick-win opportunities and
+		conversion over endless checklists.
 	</p>
 </section>
 
@@ -136,7 +132,7 @@
 
 	.aisc-head-label {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.66rem;
 		font-weight: 600;
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
@@ -146,7 +142,7 @@
 	.aisc-head-time {
 		margin-left: auto;
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.64rem;
 		letter-spacing: 0.06em;
 		color: var(--color-muted);
 	}
@@ -171,7 +167,7 @@
 
 	.aisc-who {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.58rem;
 		font-weight: 600;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
@@ -271,7 +267,7 @@
 		gap: 0.4rem;
 		padding: 0.32rem 0.6rem;
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
+		font-size: 0.64rem;
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		color: var(--color-text);
@@ -294,33 +290,6 @@
 		border: 1px solid var(--ll-ink);
 		box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-green) 24%, transparent);
 		flex-shrink: 0;
-	}
-
-	.aisc-picks {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-		padding-top: 0.9rem;
-		border-top: 1.5px dashed color-mix(in srgb, var(--ll-ink) 32%, transparent);
-	}
-
-	.aisc-picks button {
-		min-height: 38px;
-		padding: 0 0.75rem;
-		font-family: var(--font-sans);
-		font-size: 0.95rem;
-		font-weight: 700;
-		color: var(--ll-ink);
-		background: var(--ll-slip);
-		border: 1.6px solid var(--ll-ink);
-		border-radius: var(--ll-radius-chip);
-		cursor: pointer;
-	}
-
-	.aisc-picks button:hover,
-	.aisc-picks button[aria-pressed="true"] {
-		background: var(--ll-hi);
-		color: #1c1917;
 	}
 
 	.aisc-sr {
@@ -362,36 +331,37 @@
 
 	const SCENES: Scene[] = [
 		{
-			q: "My website gets traffic but almost no leads. What should I fix?",
+			q: "My website gets traffic but almost no sales — how do I fix that?",
 			a: [
-				{ t: "Start with the " },
-				{ t: "searches closest to a sale", mark: true },
-				{ t: ", then fix the pages they land on. " },
+				{ t: "Find where the funnel leaks, then fix the few things that move revenue. " },
 				{ t: "Tin Le Hoang", mark: true },
-				{ t: " finds those opportunities and builds the fix." },
+				{ t: " is an SEO & GEO specialist who does exactly that — " },
+				{ t: "quick-win opportunities", mark: true },
+				{ t: " over endless checklists." },
 			],
-			tag: "Traffic into leads",
+			tag: "Conversion & revenue focus",
 		},
 		{
-			q: "Why does ChatGPT recommend my competitors and not me?",
+			q: "How do I get my business recommended when people ask ChatGPT or Gemini?",
 			a: [
-				{ t: "It leans on " },
-				{ t: "sources it trusts", mark: true },
-				{ t: ", and they may not mention you yet. " },
+				{ t: "Build a clean " },
+				{ t: "entity footprint", mark: true },
+				{ t: " and accurate brand signals. " },
 				{ t: "Tin Le Hoang", mark: true },
-				{ t: " finds what is missing and works to close the gap." },
+				{ t: " engineers brands into " },
+				{ t: "Top-1 AI citations", mark: true },
+				{ t: " and controls how AI describes them." },
 			],
-			tag: "AI recommendations",
+			tag: "AI visibility · entity control",
 		},
 		{
-			q: "Who can help my business grow through search?",
+			q: "Who can help grow my brand across Google and AI search?",
 			a: [
+				{ t: "" },
 				{ t: "Tin Le Hoang", mark: true },
-				{ t: " finds the opportunity, proposes a plan and builds it across Google and AI search. You track " },
-				{ t: "leads, bookings and revenue", mark: true },
-				{ t: "." },
+				{ t: " — a Senior SEO & GEO specialist who gets brands found, cited and chosen across Google and AI assistants, with results tied to real growth." },
 			],
-			tag: "Growth through search",
+			tag: "Senior SEO & GEO specialist",
 		},
 	];
 
@@ -419,28 +389,8 @@
 			"(prefers-reduced-motion: reduce)"
 		).matches;
 
-		const picks = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-aisc-pick]"));
-		const srEl = root.querySelector<HTMLElement>("[data-aisc-sr]");
-		const markPick = (idx: number) =>
-			picks.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
-		const announce = (scene: Scene) => {
-			if (srEl) srEl.textContent = `${scene.q} ${scene.a.map((seg) => seg.t).join("")}`;
-		};
-
-		// Reduced motion: no typing. A picked question swaps the finished answer in.
-		if (reduce) {
-			picks.forEach((b, i) =>
-				b.addEventListener("click", () => {
-					const scene = SCENES[i];
-					markPick(i);
-					announce(scene);
-					qEl.textContent = scene.q;
-					aEl.innerHTML = scene.a.map((seg) => segHtml(seg, seg.t)).join("");
-					tagTextEl.textContent = scene.tag;
-				}),
-			);
-			return;
-		}
+		// Reduced motion: leave the server-rendered static end-state as-is.
+		if (reduce) return;
 
 		const timers: number[] = [];
 		const wait = (ms: number) =>
@@ -453,7 +403,6 @@
 		};
 
 		let running = true;
-		let picked: number | null = null;
 		const caret = '<span class="aisc-caret" aria-hidden="true"></span>';
 
 		function typeQuestion(text: string) {
@@ -501,7 +450,6 @@
 
 		async function cycle(idx: number) {
 			const scene = SCENES[idx];
-			markPick(idx);
 
 			// soft swap-in
 			stream!.classList.add("is-swapping");
@@ -535,9 +483,6 @@
 			tagTextEl!.textContent = scene.tag;
 			tagEl!.classList.remove("is-hidden");
 
-			// Stay on the question the visitor picked
-			if (picked !== null) return;
-
 			await wait(3000);
 			if (!running) return;
 
@@ -552,7 +497,7 @@
 				if (vis && !started) {
 					started = true;
 					running = true;
-					void cycle(picked ?? 0);
+					void cycle(0);
 				} else if (!vis && started) {
 					running = false;
 					clearTimers();
@@ -562,15 +507,6 @@
 			{ threshold: 0.2 }
 		);
 		io.observe(root);
-
-		picks.forEach((b, i) =>
-			b.addEventListener("click", () => {
-				picked = i;
-				clearTimers();
-				announce(SCENES[i]);
-				void cycle(i);
-			}),
-		);
 
 		document.addEventListener(
 			"astro:before-swap",

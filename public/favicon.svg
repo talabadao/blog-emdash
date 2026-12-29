@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Tin Le Hoang">
-  <path d="M6 1.8Q16 1.2 26.4 1.7Q29.6 1.9 29.9 5Q30.5 16 30 27Q29.8 30 26.6 30.2Q16 30.8 5.4 30.3Q2.3 30.1 2.1 27Q1.6 16 2.2 5Q2.4 2 6 1.8Z" fill="#f8f5ee" stroke="#2a2420" stroke-width="2.4"/>
-  <circle cx="6.8" cy="10" r="1.9" fill="#2a2420"/>
-  <circle cx="6.8" cy="22" r="1.9" fill="#2a2420"/>
-  <path d="M12.6 9.6Q18.6 8.5 25 9.2" fill="none" stroke="#df6b3c" stroke-width="4.8" stroke-linecap="round"/>
-  <path d="M18.8 10.6Q18.5 17 19 24" fill="none" stroke="#2a2420" stroke-width="4.8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Tin Le Hoang">
+  <rect x="2" y="2" width="28" height="28" rx="6" fill="#f8f5ee" stroke="#2a2420" stroke-width="2"/>
+  <path d="M9 11h14" stroke="#2a2420" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 11v12" stroke="#2a2420" stroke-width="3" stroke-linecap="round"/>
+  <path d="M8.5 25.5q7.5-2.6 15 0" fill="none" stroke="#df6b3c" stroke-width="2.6" stroke-linecap="round"/>
 </svg>

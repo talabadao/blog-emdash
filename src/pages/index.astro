@@ -1,5 +1,9 @@
 ---
-import { getEmDashCollection, getSiteSettings } from "emdash";
+import {
+	getEmDashCollection,
+	getTermsForEntries,
+	getSiteSettings,
+} from "emdash";
 import Base from "../layouts/Base.astro";
 import AiSearchChat from "../components/AiSearchChat.astro";
 import { getReadingTime } from "../utils/reading-time";
@@ -19,107 +23,214 @@ Astro.cache.set(cacheHint);
 
 const { siteTitle } = resolveBlogSiteIdentity(settings);
 
-const projects = [
-	{
-		id: "project-vinamilk",
-		post: "scaling-vinamilk-to-300k-monthly-organic-clicks",
-		name: "Vinamilk",
-		logo: "/logos/vinamilk.png",
-		value: "300K",
-		label: "clicks a month from Google",
-		did: "Fixed the technical base and rebuilt the topic map of a national nutrition site. Every SEO target was met in five months.",
-	},
-	{
-		id: "project-gtv-seo",
-		post: "geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok",
-		name: "GTV SEO",
-		logo: "/logos/gtv-seo.png",
-		value: "#1",
-		label: "pick on ChatGPT, Claude and Grok for \u201cseo agency hcm\u201d",
-		did: "Cleaned up the entity data and internal links, and published 40 articles a month with AI in the workflow.",
-	},
-	{
-		id: "project-indochinalight",
-		name: "IndochinaLight",
-		logo: "/logos/indochinalight.png",
-		value: "+409%",
-		label: "sales for a brand-new store",
-		did: "Built the SEO from zero for a lighting store selling to the US, Singapore, Italy and Australia.",
-	},
-	{
-		id: "project-repair-vic",
-		post: "top-3-rankings-in-two-weeks",
-		name: "Repair Centre VIC",
-		logo: "/logos/repair-centre-vic.png",
-		value: "2 weeks",
-		label: "to the top 3\u20135 in Australia",
-		did: "Untangled pages that were competing with each other for the same screen-repair searches.",
-	},
-	{
-		id: "project-shadow-vietnam",
-		name: "Shadow Vietnam",
-		logo: "/logos/shadow-vn.png",
-		value: "+26.8%",
-		label: "revenue, month over month",
-		did: "Audited every quarter and reworked the product pages. The store also won a military supply contract.",
-	},
-	{
-		id: "project-eurotravel",
-		name: "EuroTravel",
-		logo: "/logos/eurotravel.png",
-		value: "102.5K",
-		label: "visits in its best month",
-		did: "Ran the whole SEO process for a European tour operator and reached 120% of the ranking target in six months.",
-	},
-].map((project) => ({
-	...project,
-	href:
-		project.post && publishedSlugs.has(project.post)
-			? `/posts/${project.post}`
-			: `/projects#${project.id}`,
-}));
+// Batch-fetch categories using database ULID (post.data.id)
+const postIds = posts.map((p) => p.data.id);
+const categoriesByEntry =
+	postIds.length > 0
+		? await getTermsForEntries("posts", postIds, "category")
+		: new Map();
 
-const steps = [
+const featuredPost = posts[0] ?? null;
+const listPosts = posts.slice(1);
+
+// Date → YYYY·MM·DD
+function formatDate(date: Date | null | undefined): string {
+	if (!date) return "";
+	return date.toISOString().slice(0, 10).replace(/-/g, "·");
+}
+
+function getFirstCategory(entryDataId: string) {
+	const cats = categoriesByEntry.get(entryDataId);
+	return cats && cats.length > 0 ? cats[0] : null;
+}
+
+function formatIssueNumber(
+	num: number | null | undefined,
+	fallback: number,
+): string {
+	return String(num ?? fallback).padStart(2, "0");
+}
+
+const highlightedProjectData = [
 	{
-		title: "1. Find",
-		body: "Where your buyers search and end up with someone else.",
-		detail: "Google results, AI answers, your competitors, and the sites that shape both.",
-		color: "ll-sticky-yellow",
+		number: "01",
+		industry: "E-Commerce · Global",
+		name: "IndochinaLight",
+		domain: "US, Singapore, Italy & Australia",
+		logo: "/logos/indochinalight.png",
+		kpis: [
+			{ value: "+409%", label: "$7,504.98 Organic Sales" },
+			{ value: "Top 10", label: '"rattan pendant light"' },
+		],
+		summary: "Built the SEO from zero for a new lighting store. Every target was met in the first 3–5 months.",
+		proofImg: "/proof/furniture-shopify-conversions.png",
+		proofAlt: "IndochinaLight Shopify organic conversion growth chart",
+		href: "/projects#project-indochinalight",
+		cta: "View project proof →",
+	},
+	{
+		number: "02",
+		industry: "Healthcare & Nutrition",
+		name: "Vinamilk",
+		domain: "vinamilk.com.vn · Enterprise FMCG",
+		logo: "/logos/vinamilk.png",
+		kpis: [
+			{ value: "300K/mo", label: "GSC Clicks (826K+ Total)" },
+			{ value: "100%", label: "SEO KPIs in 5 Months" },
+		],
+		summary: "Fixed the technical base and rebuilt the topic map. Every target was met in five months.",
+		proofImg: "/proof/vinamilk-gsc-826k-clicks.png",
+		proofAlt: "Vinamilk Google Search Console 826K clicks chart",
+		href: "/posts/scaling-vinamilk-to-300k-monthly-organic-clicks",
+		fallbackHref: "/projects#project-vinamilk",
+		cta: "Read breakdown →",
+	},
+	{
+		number: "03",
+		industry: "B2B & AI Search",
+		name: "GTV SEO",
+		domain: "gtvseo.com · B2B SEO Agency",
+		logo: "/logos/gtv-seo.png",
+		kpis: [
+			{ value: "#1 Cited", label: "ChatGPT, Claude & Grok" },
+			{ value: "Top 1–3", label: "Commercial SEO SERPs" },
+		],
+		summary: "Cleaned up entity data and internal links, and published 40 articles a month with AI in the workflow.",
+		proofImg: null,
+		proofStamp: "100% WHITE HAT · AI ENTITY CITATION",
+		href: "/posts/geo-playbook-ranking-number-1-on-chatgpt-claude-and-grok",
+		fallbackHref: "/projects#project-gtv-seo",
+		cta: "Read GEO playbook →",
+	},
+	{
+		number: "04",
+		industry: "Local Services · AU",
+		name: "Repair Centre VIC",
+		domain: "repaircentrevic.com.au · Australia",
+		logo: "/logos/repair-centre-vic.png",
+		kpis: [
+			{ value: "Top 3–5", label: "AU Rankings in 2 Weeks" },
+			{ value: "85%", label: "Overall KPI Achieved" },
+		],
+		summary: "Untangled pages that were competing with each other for the same repair searches.",
+		proofImg: null,
+		proofStamp: "14-DAY CANNIBALIZATION TURNAROUND",
+		href: "/posts/top-3-rankings-in-two-weeks",
+		fallbackHref: "/projects#project-repair-vic",
+		cta: "Read turnaround note →",
+	},
+	{
+		number: "05",
+		industry: "E-Commerce · Retail",
+		name: "Shadow Vietnam",
+		domain: "shadow.vn · Tactical Lighting",
+		logo: "/logos/shadow-vn.png",
+		kpis: [
+			{ value: "+26.8%", label: "Verified MoM Revenue" },
+			{ value: "+25% YoY", label: "Q4 Sales + B2G Contract" },
+		],
+		summary: "Audited every quarter and reworked the product pages. The store also won a military supply contract.",
+		proofImg: "/proof/flashlight-revenue-growth.png",
+		proofAlt: "Shadow Vietnam GA4 organic revenue growth chart",
+		href: "/projects#project-shadow-vietnam",
+		cta: "View project proof →",
+	},
+	{
+		number: "06",
+		industry: "Hospitality & Travel",
+		name: "EuroTravel",
+		domain: "eurotravel.com.vn · Luxury Tours",
+		logo: "/logos/eurotravel.png",
+		kpis: [
+			{ value: "102.5K", label: "Peak Monthly Traffic" },
+			{ value: "120%", label: "TOP KPI in 6 Months" },
+		],
+		summary: "Ran the full SEO process for a European tour operator, from planning to publishing.",
+		proofImg: "/proof/eurotravel-semrush-traffic.png",
+		proofAlt: "EuroTravel Semrush 102,544 organic traffic chart",
+		href: "/projects#project-eurotravel",
+		cta: "View project proof →",
+	},
+];
+
+// Case study posts live in the CMS; until one is published, point at its project card.
+const highlightedProjects = highlightedProjectData.map((proj) => {
+	const postSlug = proj.href.startsWith("/posts/") ? proj.href.slice(7) : null;
+	if (!postSlug || publishedSlugs.has(postSlug)) return proj;
+	return { ...proj, href: proj.fallbackHref ?? "/projects", cta: "View project proof →" };
+});
+
+const focusPillars = [
+	{
+		index: "01",
+		title: "AI Brand Visibility",
+		description: "Get found, cited and recommended by ChatGPT, Gemini, Claude and Perplexity.",
+	},
+	{
+		index: "02",
+		title: "Website Health & Technical SEO",
+		description: "Fast, secure and easy to use. Easy for Google and AI crawlers to read.",
+	},
+	{
+		index: "03",
+		title: "Traffic & Rankings That Convert",
+		description: "Rank for the product and service searches your buyers use when they are ready to choose.",
+	},
+	{
+		index: "04",
+		title: "Tracking & Conversion Measurement",
+		description: "See what search brings in: traffic, leads, bookings and revenue, in one clear dashboard.",
+	},
+];
+
+const seoPhilosophyNotes = [
+	{
+		code: "STEP 01",
+		title: "Find",
+		body: "Where your buyers search on Google and AI, and where you are losing them to competitors.",
+		colorClass: "ll-sticky-yellow",
 		tilt: "-1.3deg",
 	},
 	{
-		title: "2. Propose",
-		body: "A short plan that puts the biggest opportunity first.",
-		detail: "What to do, what it should bring in, and what can wait. No fixed list of articles and links.",
-		color: "ll-sticky-green",
+		code: "STEP 02",
+		title: "Propose",
+		body: "A short plan with the biggest opportunity first, and what it should bring in.",
+		colorClass: "ll-sticky-green",
 		tilt: "1.1deg",
 	},
 	{
-		title: "3. Build",
-		body: "I do the work, from the website to the AI answers.",
-		detail: "Speed and technical fixes, pages that sell, and the brand signals AI relies on.",
-		color: "ll-sticky-orange",
+		code: "STEP 03",
+		title: "Build",
+		body: "Technical fixes, content, UI/UX and brand signals. I do the work, not just the report.",
+		colorClass: "ll-sticky-orange",
 		tilt: "-0.9deg",
 	},
 	{
-		title: "4. Grow",
-		body: "Traffic, leads, bookings, revenue. We pick the one that counts.",
-		detail: "You follow it live in SEO Console. What works gets more time.",
-		color: "ll-sticky-blue",
+		code: "STEP 04",
+		title: "Grow",
+		body: "We track traffic, leads, bookings and revenue, and put more into what works.",
+		colorClass: "ll-sticky-blue",
 		tilt: "1.4deg",
 	},
 ];
 
-const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; href?: string }> = [
-	{ kind: "tools", title: "AI search readiness scorecard", meta: "15 checks", href: "/tools#scorecard-section" },
-	{ kind: "tools", title: "llms.txt and schema generator", meta: "30 seconds", href: "/tools#generator-section" },
-	{ kind: "tools", title: "SEO and GEO audit skill for Claude", meta: "GitHub, soon" },
-	...posts.map((post) => ({
-		kind: "writing" as const,
-		title: post.data.title,
-		meta: `${getReadingTime(post.data.content)} min read`,
-		href: `/posts/${post.id}`,
-	})),
+const toolsPreview = [
+	{
+		status: "LIVE WEB TOOL",
+		isLive: true,
+		title: "15-Point SEO & AI Search Readiness Scorecard",
+		desc: "Score your site on technical SEO, schema, content and AI citations, and see what to fix first.",
+		href: "/tools#scorecard-section",
+		cta: "Run Scorecard →",
+	},
+	{
+		status: "LIVE WEB TOOL",
+		isLive: true,
+		title: "Instant /llms.txt & Entity JSON-LD Generator",
+		desc: "Create a clean /llms.txt file and the schema markup that tells AI who you are.",
+		href: "/tools#generator-section",
+		cta: "Open Generator →",
+	},
 ];
 ---
 
@@ -128,195 +239,481 @@ const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; hre
 	description="Tin Le Hoang finds growth opportunities on Google and AI search, proposes the solution and builds it, measured in traffic, leads, bookings and revenue."
 >
 	<div class="home">
+		<!-- ── 1. Hero Section ── -->
 		<section class="hero">
-			<h1 class="hero-name">
-				More <span class="ll-marker-underline">customers<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" /></svg></span> from Google and AI search.
-			</h1>
+			<div class="hero-inner">
+				<h1 class="hero-name">
+					Search <span class="hero-word-dot"><span class="ll-marker-underline">changed<svg class="ll-underline-svg" viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9.5Q58 3.5 114 8.2Q168 12.2 217 5.8" fill="none" stroke="var(--ll-marker)" stroke-width="4.5" stroke-linecap="round" /></svg></span>.</span> Most brands haven't.
+				</h1>
 
-			<div class="hero-chat">
-				<AiSearchChat />
-			</div>
+				<div class="hero-portrait">
+					<AiSearchChat />
+				</div>
 
-			<div class="hero-body">
-				<p>
-					I find where your business is missing out, propose the fix and build it. Then we track what it brings in: traffic, leads, bookings and revenue.
-				</p>
-				<div class="hero-ctas">
-					<a href="#get-in-touch" class="btn-primary">Get in Touch →</a>
-					<a href="#projects" class="btn-secondary">See the results →</a>
+				<div class="hero-body">
+					<p class="hero-positioning">
+						ChatGPT handles <a href="https://techcrunch.com/2025/07/21/chatgpt-users-send-2-5-billion-prompts-a-day/" target="_blank" rel="noopener noreferrer" class="hero-cite-link">2.5B+ prompts a day</a>, and AI search visitors convert <a href="https://www.semrush.com/blog/ai-search-seo-traffic-study/" target="_blank" rel="noopener noreferrer" class="hero-cite-link">4.4× higher</a>. I find the opportunities your business is missing on Google and AI, then build the solution that grows traffic, leads, bookings and revenue.
+					</p>
+
+					<div class="hero-ctas">
+						<a href="#get-in-touch" class="btn-primary">
+							Get in Touch →
+						</a>
+						<a href="#approach" class="btn-secondary">
+							See how I work →
+						</a>
+					</div>
 				</div>
 			</div>
 		</section>
 
-		<section id="projects" aria-labelledby="work-title">
-			<div class="section-index-header">
-				<h2 class="section-index-title" id="work-title">Results</h2>
-				<span class="section-index-rule" aria-hidden="true"></span>
-				<a href="/projects" class="section-index-link">All projects →</a>
-			</div>
-
-			<div class="file-box">
-				<div class="file-tabs" role="tablist" aria-label="Projects">
-					{
-						projects.map((project, i) => (
-							<button
-								type="button"
-								role="tab"
-								class="file-tab"
-								id={`tab-${project.id}`}
-								aria-controls={project.id}
-								aria-selected={i === 0 ? "true" : "false"}
-								tabindex={i === 0 ? 0 : -1}
-							>
-								<img src={project.logo} alt={project.name} width="96" height="38" />
-							</button>
-						))
-					}
+		<div class="main-sections">
+			<!-- ── 3. § I — Highlighted Projects (id="projects") ── -->
+			<section
+				id="projects"
+				class="work-section"
+				aria-labelledby="section-work-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ I</span>
+					<h2 class="section-index-title" id="section-work-title">
+						Projects
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+					<a href="/projects" class="section-index-link">All 6 projects →</a>
 				</div>
-				<div class="file-cards">
+
+				<div class="projects-scroller">
 					{
-						projects.map((project, i) => (
-							<article
-								class="file-card"
-								role="tabpanel"
-								id={project.id}
-								aria-labelledby={`tab-${project.id}`}
-								hidden={i !== 0}
-							>
-								<p class="file-result">
-									<strong>{project.value}</strong>
-									<span>{project.label}</span>
-								</p>
-								<div class="file-text">
-									<h3>{project.name}</h3>
-									<p>{project.did}</p>
-									<a href={project.href}>How it went →</a>
+						highlightedProjects.map((proj) => (
+							<article class="case-card project-highlight-card">
+								<div class="ph-top">
+									<div class="ph-meta-row">
+										<span class="case-market-tag">{proj.industry}</span>
+									</div>
+									<div class="ph-brand-row">
+										<div class="ph-title-group">
+											<h3 class="ph-title">{proj.name}</h3>
+											<span class="ph-domain">{proj.domain}</span>
+										</div>
+										<span class="ph-logo-box">
+											<img
+												src={proj.logo}
+												alt={`${proj.name} logo`}
+												class="ph-logo-img"
+												width="96"
+												height="38"
+												loading="lazy"
+											/>
+										</span>
+									</div>
+								</div>
+
+								<div class="ph-kpi-pair">
+									{proj.kpis.map((kpi) => (
+										<div class="case-metric-box ph-kpi-box">
+											<span class="ph-kpi-val">{kpi.value}</span>
+											<span class="ph-kpi-lbl">{kpi.label}</span>
+										</div>
+									))}
+								</div>
+
+								<p class="ph-summary">{proj.summary}</p>
+
+								<div class="ph-footer">
+									<a href={proj.href} class="ph-cta-link">
+										{proj.cta}
+									</a>
 								</div>
 							</article>
 						))
 					}
 				</div>
-			</div>
-		</section>
+			</section>
 
-		<section id="services" aria-labelledby="services-title">
-			<div class="section-index-header">
-				<h2 class="section-index-title" id="services-title">How I grow your business</h2>
-				<span class="section-index-rule" aria-hidden="true"></span>
-				<a href="/services" class="section-index-link">Work with me →</a>
-			</div>
+			<!-- ── 4. § II — What I Do & SEO Philosophy (id="services" kept for /services redirect) ── -->
+			<section
+				id="services"
+				class="services-home-section"
+				aria-labelledby="section-capabilities-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ II</span>
+					<h2 class="section-index-title" id="section-capabilities-title">
+						What I Do
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+					<a href="/services" class="section-index-link">Work with me →</a>
+				</div>
 
-			<div class="notes-board" id="approach">
-				{
-					steps.map((note) => (
-						<article class="flip-note" style={`rotate: ${note.tilt};`}>
-							<div class="flip-inner">
-								<div class:list={["flip-face", "ll-sticky", note.color]} aria-hidden="false">
-									<h3>{note.title}</h3>
-									<p>{note.body}</p>
-									<span class="flip-hint">What it covers ↷</span>
+				<div class="capabilities-grid">
+					{
+						focusPillars.map((cap, idx) => (
+							<article class="capability-card ll-index-paper" data-flag={idx % 4}>
+								<div class="capability-header">
+									<span class="capability-num">{cap.index}</span>
 								</div>
-								<div class:list={["flip-face", "flip-back", "ll-sticky", note.color]} aria-hidden="true">
-									<p>{note.detail}</p>
-									<span class="flip-hint">↶ Back</span>
+								<h3 class="capability-title">{cap.title}</h3>
+								<p class="capability-desc">{cap.description}</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- ── § III — The New Approach (id="approach") ── -->
+			<section
+				id="approach"
+				class="approach-section"
+				aria-labelledby="section-approach-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ III</span>
+					<h2 class="section-index-title" id="section-approach-title">
+						How I Work
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+				</div>
+
+				<div class="philosophy-board">
+					<div class="philosophy-header">
+						<h3 class="philosophy-heading">Opportunity first, then the work that grows it.</h3>
+					</div>
+
+					<div class="sticky-notes-grid">
+						{
+							seoPhilosophyNotes.map((note) => (
+								<article
+									class:list={["ll-sticky", note.colorClass, "philosophy-sticky"]}
+									style={`transform: rotate(${note.tilt});`}
+								>
+									<span class="sticky-code">{note.code}</span>
+									<h4 class="sticky-title">{note.title}</h4>
+									<p class="sticky-body">{note.body}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
+			<!-- ── 5. § III — Free Tools & Open-Source R&D (id="tools-preview") ── -->
+			<section
+				id="tools-preview"
+				class="tools-home-section"
+				aria-labelledby="section-tools-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ IV</span>
+					<h2 class="section-index-title" id="section-tools-title">
+						Free Tools
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+					<a href="/tools" class="section-index-link">All tools →</a>
+				</div>
+
+				<div class="tools-preview-grid">
+					{
+						toolsPreview.map((tool, idx) => (
+							<article
+								class:list={[
+									"pillar-card",
+									"tool-preview-card",
+									tool.isLive ? "ll-graph-paper" : "ll-pad-paper",
+									{ "ll-tape-top": idx === 0 },
+								]}
+							>
+								<div class="tool-card-top">
+									<span class:list={["tool-status-chip", { "is-live": tool.isLive }]}>
+										<span class="tool-status-dot" aria-hidden="true"></span>
+										{tool.status}
+									</span>
+								</div>
+								<h3 class="tool-preview-title">{tool.title}</h3>
+								<p class="tool-preview-desc">{tool.desc}</p>
+								<div class="tool-preview-foot">
+									<a href={tool.href} class="tool-preview-link">
+										{tool.cta}
+									</a>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<!-- ── 6. § IV — Writing & Field Notes (id="writing") ── -->
+			<section
+				id="writing"
+				class="writing-section"
+				aria-labelledby="section-writing-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ V</span>
+					<h2 class="section-index-title" id="section-writing-title">
+						Latest Writing
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+					<a href="/posts" class="section-index-link">
+						All articles →
+					</a>
+				</div>
+
+				{
+					featuredPost ? (
+						<div class="writing-layout">
+							{/* Featured Essay Card */}
+							<a href={`/posts/${featuredPost.id}`} class="featured-card ll-tape-top">
+								<div class="featured-card-grid">
+									<div class="featured-card-aside">
+										<div class="featured-meta-top">
+											<span class="article-num-badge">
+												№ {formatIssueNumber(featuredPost.data.number, posts.length)}
+											</span>
+											{getFirstCategory(featuredPost.data.id) && (
+												<span class="category-tag">
+													{getFirstCategory(featuredPost.data.id)!.label}
+												</span>
+											)}
+										</div>
+										<div class="featured-meta-bottom">
+											{featuredPost.data.publishedAt && (
+												<time class="article-date-mono">
+													{formatDate(featuredPost.data.publishedAt)}
+												</time>
+											)}
+											<span class="article-read-time">
+												{getReadingTime(featuredPost.data.content)} min read
+											</span>
+										</div>
+									</div>
+
+									<div class="featured-card-body">
+										<span class="featured-eyebrow">Featured Field Note</span>
+										<h3 class="featured-card-title">
+											{featuredPost.data.title}
+										</h3>
+										{featuredPost.data.excerpt && (
+											<p class="featured-card-excerpt">
+												{featuredPost.data.excerpt}
+											</p>
+										)}
+										<span class="featured-cta">Read essay →</span>
+									</div>
+								</div>
+							</a>
+
+							{/* Numbered Article Index */}
+							{listPosts.length > 0 && (
+								<div class="articles-index">
+									<div class="articles-list" role="list">
+										{listPosts.map((post, idx) => {
+											const cat = getFirstCategory(post.data.id);
+											const num = formatIssueNumber(
+												post.data.number,
+												listPosts.length - idx,
+											);
+											return (
+												<a
+													href={`/posts/${post.id}`}
+													class="article-row"
+													role="listitem"
+												>
+													<span class="article-num">№ {num}</span>
+													<time class="article-date-mono">
+														{formatDate(post.data.publishedAt)}
+													</time>
+													{cat ? (
+														<span class="article-cat">{cat.label}</span>
+													) : (
+														<span class="article-cat" />
+													)}
+													<span class="article-title-col">
+														{post.data.title}
+													</span>
+													<span class="article-time">
+														{getReadingTime(post.data.content)} min
+													</span>
+												</a>
+											);
+										})}
+									</div>
+
+								</div>
+							)}
+						</div>
+					) : (
+						<div class="empty-state">
+							<p>No essays published yet.</p>
+							<a href="/_emdash/admin/content/posts/new" class="btn-primary">
+								Create first post →
+							</a>
+						</div>
+					)
+				}
+			</section>
+
+			<!-- ── 7. § V — Get in Touch (id="get-in-touch") ── -->
+			<section
+				id="get-in-touch"
+				class="get-in-touch-section"
+				aria-labelledby="section-contact-title"
+			>
+				<div class="section-index-header">
+					<span class="section-index-badge">§ VI</span>
+					<h2 class="section-index-title" id="section-contact-title">
+						Get in Touch
+					</h2>
+					<span class="section-index-rule" aria-hidden="true"></span>
+					<a href="/contact" class="section-index-link">Contact &amp; socials →</a>
+				</div>
+
+				<div class="get-in-touch-grid">
+					<!-- Left Column: Direct Desk Card -->
+					<div class="touch-left-card ll-pad-paper">
+						<div class="touch-about-head">
+							<img
+								src="/tin_le_hoang.jpg"
+								alt="Tin Le Hoang — Senior SEO & GEO Specialist"
+								class="touch-about-photo"
+								width="76"
+								height="76"
+								loading="lazy"
+							/>
+							<div>
+								<h3 class="touch-heading">Hi, I'm Tin Le Hoang</h3>
+								<span class="touch-about-role">Growth through Google &amp; AI search</span>
+							</div>
+						</div>
+						<p class="touch-desc">
+							I help businesses grow through search. I find the opportunity, propose the solution, build it, and stay focused on what it brings in: traffic, leads, bookings and revenue.
+						</p>
+
+
+						<div class="touch-left-actions">
+							<a href="/about" class="btn-secondary">
+								About me →
+							</a>
+							<a
+								href="https://www.linkedin.com/in/tin-le-hoang"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn-secondary"
+							>
+								Connect on LinkedIn ↗
+							</a>
+						</div>
+					</div>
+
+					<!-- Right Column: Native Inquiry Form -->
+					<div class="touch-form-card ll-tape-top">
+						<h3 class="touch-form-title">Send a Message</h3>
+
+						<form id="home-get-in-touch-form" class="touch-form" novalidate>
+							<input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+							<div class="touch-row-two">
+								<div class="touch-field">
+									<label for="home-name" class="touch-label">
+										Your Name <span class="req-star">*</span>
+									</label>
+									<input
+										type="text"
+										id="home-name"
+										name="name"
+										class="touch-input"
+										placeholder="Your name"
+										required
+										autocomplete="name"
+									/>
+								</div>
+								<div class="touch-field">
+									<label for="home-email" class="touch-label">
+										Email Address <span class="req-star">*</span>
+									</label>
+									<input
+										type="email"
+										id="home-email"
+										name="email"
+										class="touch-input"
+										placeholder="you@company.com"
+										required
+										autocomplete="email"
+									/>
 								</div>
 							</div>
-							<button
-								type="button"
-								class="flip-button"
-								aria-pressed="false"
-								aria-label={`${note.title}: show what it covers`}
-							/>
-						</article>
-					))
-				}
-			</div>
-		</section>
 
-		<section id="shelf" aria-labelledby="shelf-title">
-			<div class="section-index-header">
-				<h2 class="section-index-title" id="shelf-title">Free to use</h2>
-				<span class="section-index-rule" aria-hidden="true"></span>
-				<div class="shelf-filters" role="group" aria-label="Show">
-					<button type="button" data-shelf="all" aria-pressed="true">All</button>
-					<button type="button" data-shelf="tools" aria-pressed="false">Tools</button>
-					<button type="button" data-shelf="writing" aria-pressed="false">Writing</button>
-				</div>
-			</div>
+							<div class="touch-field">
+								<label for="home-website" class="touch-label">
+									Website or Project URL
+								</label>
+								<input
+									type="text"
+									id="home-website"
+									name="company"
+									class="touch-input"
+									placeholder="https://yourdomain.com"
+									autocomplete="url"
+								/>
+							</div>
 
-			<ul class="shelf ll-tape-top">
-				{
-					shelf.map((item) => (
-						<li data-kind={item.kind}>
-							<span class:list={["shelf-dot", item.kind]} aria-hidden="true" />
-							{item.href ? <a href={item.href}>{item.title}</a> : <span class="shelf-soon">{item.title}</span>}
-							<span class="shelf-meta">{item.meta}</span>
-						</li>
-					))
-				}
-			</ul>
-			<p class="shelf-more">
-				<a href="/tools">All tools →</a>
-				<a href="/posts">All writing →</a>
-			</p>
-		</section>
 
-		<section id="get-in-touch" aria-labelledby="contact-title">
-			<div class="postcard">
-				<div class="postcard-side">
-					<img
-						src="/tin_le_hoang-480.jpg"
-						alt="Tin Le Hoang"
-						class="ll-polaroid"
-						width="180"
-						height="214"
-						loading="lazy"
-					/>
-					<div>
-						<h2 id="contact-title">Where could you grow next?</h2>
-						<p>
-							Send me your website. I'll look at how buyers find you on Google and AI, and reply with the first opportunity I would go after.
-						</p>
-						<p class="postcard-links">
-							<a href="/about">About me →</a>
-							<a href="https://www.linkedin.com/in/tin-le-hoang" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-						</p>
+							<div class="touch-field">
+								<label for="home-message" class="touch-label">
+									Message <span class="req-star">*</span>
+								</label>
+								<textarea
+									id="home-message"
+									name="message"
+									class="touch-textarea"
+									rows="4"
+									required
+									placeholder="What do you want more of: traffic, leads, bookings or sales?"
+								></textarea>
+							</div>
+
+							<div id="home-form-error" class="touch-error" hidden role="alert"></div>
+
+							<button type="submit" id="home-submit-btn" class="btn-primary touch-submit-btn">
+								Get in Touch →
+							</button>
+						</form>
+
+						<div
+							id="home-form-confirmation"
+							class="touch-confirmation"
+							role="status"
+							aria-live="polite"
+							hidden
+						>
+							<span class="editorial-kicker" id="home-conf-kicker">MESSAGE SENT</span>
+							<h4 class="touch-conf-title" id="home-conf-title">
+								Thank you! Your message has been sent.
+							</h4>
+							<p class="touch-conf-desc">
+								Here is a copy of your note:
+							</p>
+							<pre id="home-form-preview" class="touch-conf-preview"></pre>
+							<div class="touch-conf-actions">
+								<a
+									id="home-mailto-link"
+									href="mailto:tinledoihoa@gmail.com"
+									class="btn-secondary"
+								>
+									Open in Email App →
+								</a>
+								<button
+									type="button"
+									id="home-copy-msg-btn"
+									class="btn-secondary"
+								>
+									Copy Message →
+								</button>
+							</div>
+						</div>
 					</div>
 				</div>
-
-				<div class="postcard-form">
-					<div class="stamp" aria-hidden="true">
-						<svg viewBox="0 0 48 48" width="44" height="44"><path d="M12 14.5Q24 12.6 36.5 13.8" fill="none" stroke="var(--ll-marker)" stroke-width="7" stroke-linecap="round" /><path d="M24.2 15.5Q23.8 26 24.4 38" fill="none" stroke="#2a2420" stroke-width="7" stroke-linecap="round" /></svg>
-						<span class="postmark">SENT</span>
-					</div>
-
-					<form id="home-get-in-touch-form" novalidate>
-						<input type="text" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-						<label>
-							Your name
-							<input type="text" id="home-name" name="name" required autocomplete="name" />
-						</label>
-						<label>
-							Email
-							<input type="email" id="home-email" name="email" required autocomplete="email" />
-						</label>
-						<label>
-							Message
-							<textarea id="home-message" name="message" rows="3" required placeholder="Your website, and what you want more of"></textarea>
-						</label>
-						<div id="home-form-error" class="form-error" hidden role="alert"></div>
-						<button type="submit" id="home-submit-btn" class="btn-primary">Get in Touch →</button>
-					</form>
-
-					<div id="home-form-confirmation" class="form-result" role="status" aria-live="polite" hidden>
-						<p id="home-conf-title">Thank you! Your message has been sent.</p>
-						<pre id="home-form-preview"></pre>
-						<a id="home-mailto-link" href="mailto:tinledoihoa@gmail.com">Open in email app →</a>
-						<button type="button" id="home-copy-msg-btn">Copy message →</button>
-					</div>
-				</div>
-			</div>
-		</section>
+			</section>
+		</div>
 	</div>
 </Base>
 
@@ -331,6 +728,7 @@ const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; hre
 		const submitBtn = document.getElementById("home-submit-btn") as HTMLButtonElement | null;
 		const errorBox = document.getElementById("home-form-error");
 		const confBox = document.getElementById("home-form-confirmation");
+		const confKicker = document.getElementById("home-conf-kicker");
 		const confTitle = document.getElementById("home-conf-title");
 		const previewPre = document.getElementById("home-form-preview");
 		const mailtoLink = document.getElementById("home-mailto-link") as HTMLAnchorElement | null;
@@ -354,7 +752,7 @@ const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; hre
 			if (!name || !email || !email.includes("@") || !message) {
 				if (errorBox) {
 					errorBox.hidden = false;
-					errorBox.textContent = "Please add your name, a valid email address and a message.";
+					errorBox.textContent = "Please fill in your name, a valid email address, and your message.";
 				}
 				return;
 			}
@@ -365,6 +763,8 @@ const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; hre
 				"",
 				`Name: ${name}`,
 				`Email: ${email}`,
+				`Website / URL: ${company || "Not provided"}`,
+				`Topic: ${goal}`,
 				"",
 				"Message:",
 				message,
@@ -374,7 +774,7 @@ const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; hre
 
 			if (submitBtn) {
 				submitBtn.disabled = true;
-				submitBtn.textContent = "Sending...";
+				submitBtn.textContent = "Sending message...";
 			}
 
 			let sent = false;
@@ -428,11 +828,11 @@ const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; hre
 
 			if (submitBtn) {
 				submitBtn.disabled = false;
-				submitBtn.textContent = sent ? "Send another →" : "Try again →";
+				submitBtn.textContent = sent ? "Message Sent — Send Another →" : "Try Again →";
 			}
 
-			homeForm.closest(".postcard")?.classList.toggle("is-sent", sent);
 			if (sent) homeForm.reset();
+			if (confKicker) confKicker.textContent = sent ? "MESSAGE SENT" : "NOT SENT YET";
 			if (confTitle) {
 				confTitle.textContent = sent
 					? "Thank you! Your message has been sent."
@@ -465,718 +865,1383 @@ const shelf: Array<{ kind: "tools" | "writing"; title: string; meta: string; hre
 	document.addEventListener("astro:page-load", initHomeInquiryForm);
 </script>
 
-<script>
-	// Work: index-card tabs
-	const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".file-tab"));
-	const cards = Array.from(document.querySelectorAll<HTMLElement>(".file-card"));
-
-	function openCard(index: number, focus = false) {
-		tabs.forEach((tab, i) => {
-			tab.setAttribute("aria-selected", String(i === index));
-			tab.tabIndex = i === index ? 0 : -1;
-		});
-		cards.forEach((card, i) => {
-			card.hidden = i !== index;
-		});
-		if (focus) tabs[index].focus();
-	}
-
-	tabs.forEach((tab, i) => {
-		tab.addEventListener("click", () => openCard(i));
-		tab.addEventListener("keydown", (e) => {
-			const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-			if (!step) return;
-			e.preventDefault();
-			openCard((i + step + tabs.length) % tabs.length, true);
-		});
-	});
-
-	// What I do: sticky notes flip on click and can be moved with a mouse
-	document.querySelectorAll<HTMLElement>(".flip-note").forEach((note) => {
-		const button = note.querySelector<HTMLButtonElement>(".flip-button");
-		const [front, back] = Array.from(note.querySelectorAll<HTMLElement>(".flip-face"));
-		if (!button || !front || !back) return;
-		let start: { x: number; y: number } | null = null;
-		let at = { x: 0, y: 0 };
-		let moved = false;
-
-		button.addEventListener("click", () => {
-			if (moved) return;
-			const flipped = note.classList.toggle("is-flipped");
-			button.setAttribute("aria-pressed", String(flipped));
-			front.setAttribute("aria-hidden", String(flipped));
-			back.setAttribute("aria-hidden", String(!flipped));
-		});
-		button.addEventListener("pointerdown", (e) => {
-			moved = false;
-			if (e.pointerType !== "mouse") return;
-			start = { x: e.clientX - at.x, y: e.clientY - at.y };
-			button.setPointerCapture(e.pointerId);
-		});
-		button.addEventListener("pointermove", (e) => {
-			if (!start) return;
-			const next = { x: e.clientX - start.x, y: e.clientY - start.y };
-			if (!moved && Math.hypot(next.x - at.x, next.y - at.y) < 6) return;
-			moved = true;
-			at = next;
-			note.classList.add("is-held");
-			note.style.translate = `${at.x}px ${at.y}px`;
-		});
-		const drop = () => {
-			start = null;
-			note.classList.remove("is-held");
-		};
-		button.addEventListener("pointerup", drop);
-		button.addEventListener("pointercancel", drop);
-	});
-
-	// Shelf: filter tools and writing
-	const filters = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-shelf]"));
-	filters.forEach((filter) =>
-		filter.addEventListener("click", () => {
-			filters.forEach((f) => f.setAttribute("aria-pressed", String(f === filter)));
-			document.querySelectorAll<HTMLElement>("[data-kind]").forEach((row) => {
-				row.hidden = filter.dataset.shelf !== "all" && row.dataset.kind !== filter.dataset.shelf;
-			});
-		}),
-	);
-</script>
-
 <style>
 	.home {
 		max-width: var(--wide-width);
 		margin: 0 auto;
-		padding: var(--spacing-10) var(--spacing-6) var(--spacing-20);
-		display: flex;
-		flex-direction: column;
-		gap: clamp(3.5rem, 7vw, 5.5rem);
-	}
-
-	.section-index-header {
-		margin-bottom: var(--spacing-6);
-	}
-
-	/* ── Hero ── */
-	.hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-		grid-template-areas: "title chat" "body chat";
-		grid-template-rows: 1fr 1fr;
-		gap: var(--spacing-6) var(--spacing-12);
-		padding: clamp(1.5rem, 4vw, 3.25rem);
-		background: var(--ll-paper);
-		border: 2px solid var(--ll-ink);
-		border-radius: var(--ll-radius-sheet);
-		box-shadow: var(--ll-shadow-paper);
-	}
-
-	.hero-name {
-		grid-area: title;
-		align-self: end;
-		font-size: clamp(2.9rem, 6.4vw, 5rem);
-		line-height: 1;
-		letter-spacing: -0.03em;
-	}
-
-	.ll-marker-underline {
-		position: relative;
-		display: inline-block;
-	}
-
-	.ll-underline-svg {
-		position: absolute;
-		left: -2px;
-		bottom: -6px;
-		width: calc(100% + 4px);
-		height: 14px;
-		overflow: visible;
-	}
-
-	.hero-chat {
-		grid-area: chat;
-		align-self: center;
-	}
-
-	.hero-body {
-		grid-area: body;
-	}
-
-	.hero-body p {
-		font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-		line-height: 1.5;
-		max-width: 38ch;
-		margin-bottom: var(--spacing-6);
-	}
-
-	.hero-body p a {
-		color: var(--ll-link);
-		text-decoration: underline dashed 1.5px;
-		text-underline-offset: 5px;
-	}
-
-	.hero-ctas {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-3);
-	}
-
-	/* ── Work: index cards in a box ── */
-	.file-tabs {
-		display: grid;
-		grid-template-columns: repeat(6, minmax(0, 1fr));
-		gap: 6px;
-		padding-inline: 18px;
-		align-items: end;
-	}
-
-	.file-tab {
-		height: 58px;
-		padding: 8px 10px 12px;
-		display: grid;
-		place-items: center;
-		background: #e9e5da;
-		border: 2px solid var(--ll-ink);
-		border-bottom: 0;
-		border-radius: 12px 14px 0 0 / 14px 11px 0 0;
-		cursor: pointer;
-		transition: height 180ms cubic-bezier(0.2, 0.9, 0.25, 1.15), background-color 120ms ease;
-	}
-
-	.file-tab img {
-		max-width: 100%;
-		width: auto;
-		height: 38px;
-		object-fit: contain;
-		mix-blend-mode: multiply;
-	}
-
-	.file-tab:hover {
-		height: 66px;
-	}
-
-	.file-tab[aria-selected="true"] {
-		height: 74px;
-		background: #fff;
-	}
-
-	.file-card {
-		display: grid;
-		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-		min-height: 236px;
-		background: var(--ll-paper);
-		border: 2px solid var(--ll-ink);
-		border-radius: var(--ll-radius-sheet);
-		box-shadow: var(--ll-shadow-paper), 5px 7px 0 -1px var(--ll-card), 5px 7px 0 1px var(--ll-ink);
-		overflow: hidden;
-	}
-
-	.file-result {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: var(--spacing-2);
-		padding: clamp(1.25rem, 3vw, 2.5rem);
-		background-color: var(--ll-graph);
-		background-image:
-			linear-gradient(to right, color-mix(in srgb, var(--ll-check-rule) 22%, transparent) 1px, transparent 1px),
-			linear-gradient(to bottom, color-mix(in srgb, var(--ll-check-rule) 22%, transparent) 1px, transparent 1px);
-		background-size: 22px 22px;
-		border-right: 2px solid var(--ll-ink);
-		color: var(--ll-ink-you);
-	}
-
-	.file-result strong {
-		font-family: var(--font-script);
-		font-size: clamp(3.4rem, 8.4vw, 6.6rem);
-		line-height: 0.95;
-		letter-spacing: -0.04em;
-		white-space: nowrap;
-	}
-
-	.file-result span {
-		font-size: 1.1rem;
-		line-height: 1.35;
-		max-width: 26ch;
-	}
-
-	.file-text {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: var(--spacing-3);
-		padding: clamp(1.25rem, 3vw, 2.5rem);
-	}
-
-	.file-text h3 {
-		font-size: var(--font-size-3xl);
-	}
-
-	.file-text p {
-		font-size: 1.12rem;
-		line-height: 1.5;
-		max-width: 40ch;
-	}
-
-	.file-text a,
-	.shelf-more a,
-	.postcard-links a {
-		font-weight: 700;
-		color: var(--color-accent);
-		text-underline-offset: 4px;
-		width: fit-content;
-	}
-
-	.file-text a:hover,
-	.shelf-more a:hover,
-	.postcard-links a:hover {
-		text-decoration: underline;
-	}
-
-	/* ── What I do: notes that flip ── */
-	.notes-board {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--spacing-6);
-	}
-
-	.flip-note {
-		position: relative;
-		perspective: 1100px;
-	}
-
-	.flip-note.is-held {
-		z-index: 5;
-	}
-
-	.flip-inner {
-		display: grid;
-		height: 100%;
-		transform-style: preserve-3d;
-		transition: transform 480ms cubic-bezier(0.3, 0.9, 0.3, 1.05);
-	}
-
-	.flip-note.is-flipped .flip-inner {
-		transform: rotateY(180deg);
-	}
-
-	.flip-face {
-		grid-area: 1 / 1;
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-2);
-		min-height: 224px;
-		padding: 1.4rem 1.3rem 1.1rem;
-		backface-visibility: hidden;
-		transform: none !important;
-	}
-
-	.flip-back {
-		transform: rotateY(180deg) !important;
-	}
-
-	.flip-face h3 {
-		font-size: 1.45rem;
-	}
-
-	.flip-face p {
-		font-size: 1.05rem;
-		line-height: 1.45;
-	}
-
-	.flip-hint {
-		margin-top: auto;
-		font-size: 0.95rem;
-		opacity: 0.72;
-	}
-
-	.flip-button {
-		position: absolute;
-		inset: 0;
-		background: none;
-		border: 0;
-		cursor: grab;
-		border-radius: 6px;
-	}
-
-	.flip-note:hover .flip-hint {
-		opacity: 1;
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
-
-	.is-held .flip-button {
-		cursor: grabbing;
-	}
-
-	/* ── Shelf: one list for tools and writing ── */
-	.shelf-filters {
-		display: flex;
-		gap: 4px;
-	}
-
-	.shelf-filters button {
-		min-height: 38px;
-		padding: 0 0.9rem;
-		font-size: 0.95rem;
-		font-weight: 700;
-		color: var(--ll-ink);
-		background: none;
-		border: 1.6px solid transparent;
-		border-radius: var(--ll-radius-chip);
-		cursor: pointer;
-	}
-
-	.shelf-filters button[aria-pressed="true"] {
-		background: var(--ll-slip);
-		border-color: var(--ll-ink);
-		box-shadow: 1.5px 2px 0 rgb(42 36 32 / 0.18);
-	}
-
-	.shelf {
-		list-style: none;
-		padding: 14px clamp(1rem, 3vw, 2.25rem) 18px;
-		background-color: var(--ll-pad);
-		background-image: repeating-linear-gradient(transparent 0 57px, color-mix(in srgb, var(--ll-pad-rule) 60%, transparent) 57px 58px);
-		background-position: 0 14px;
-		border: 2px solid var(--ll-ink);
-		border-radius: var(--ll-radius-sheet);
-		box-shadow: var(--ll-shadow-paper);
-	}
-
-	.shelf li {
-		display: grid;
-		grid-template-columns: 14px minmax(0, 1fr) auto;
-		align-items: center;
-		gap: var(--spacing-4);
-		min-height: 58px;
-	}
-
-	.shelf-dot {
-		width: 13px;
-		height: 13px;
-		border: 1.6px solid var(--ll-ink);
-		border-radius: 50%;
-		background: var(--ll-hi);
-	}
-
-	.shelf-dot.tools {
-		border-radius: 3px;
-		background: var(--ll-marker);
-	}
-
-	.shelf li > a,
-	.shelf-soon {
-		font-size: 1.2rem;
-		font-weight: 700;
-		line-height: 1.25;
-		color: var(--ll-ink);
-	}
-
-	.shelf li > a:hover {
-		color: var(--ll-ink);
-		background: linear-gradient(transparent 55%, var(--ll-hi-select) 55%);
-	}
-
-	.shelf-soon {
-		opacity: 0.62;
-	}
-
-	.shelf-meta {
-		font-size: 1rem;
-		color: var(--ll-pencil-text);
-		white-space: nowrap;
-	}
-
-	.shelf-more {
-		display: flex;
-		gap: var(--spacing-6);
-		margin-top: var(--spacing-5);
-	}
-
-	/* ── Contact: a postcard ── */
-	.postcard {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		background: var(--ll-photo);
-		border: 2px solid var(--ll-ink);
-		border-radius: var(--ll-radius-sheet);
-		box-shadow: var(--ll-shadow-paper);
-	}
-
-	.postcard-side,
-	.postcard-form {
-		position: relative;
-		padding: clamp(1.5rem, 4vw, 3rem);
-	}
-
-	.postcard-side {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: var(--spacing-6);
-	}
-
-	.postcard-side img {
-		width: 180px;
-		height: 214px;
-		object-fit: cover;
-		object-position: 50% 12%;
-		padding: 9px 9px 30px;
-		rotate: -3deg;
-	}
-
-	.postcard-side h2 {
-		font-size: clamp(2rem, 4vw, 2.9rem);
-		margin-bottom: var(--spacing-3);
-	}
-
-	.postcard-side p {
-		font-size: 1.12rem;
-		line-height: 1.5;
-		max-width: 38ch;
-	}
-
-	.postcard-links {
-		display: flex;
-		gap: var(--spacing-5);
-		margin-top: var(--spacing-4);
-	}
-
-	.postcard-form::before {
-		content: "";
-		position: absolute;
-		left: 0;
-		top: 32px;
-		bottom: 32px;
-		border-left: 2px solid color-mix(in srgb, var(--ll-ink) 40%, transparent);
-	}
-
-	.stamp {
-		position: relative;
-		width: 82px;
-		height: 96px;
-		margin: 0 0 var(--spacing-3) auto;
-		display: grid;
-		place-items: center;
-		color: #2a2420;
-		background: radial-gradient(circle at 5px 5px, transparent 3.4px, var(--ll-hi) 3.8px) -5px -5px / 10px 10px;
-		rotate: 2deg;
-	}
-
-	.stamp::before {
-		content: "";
-		position: absolute;
-		inset: 7px;
-		border: 1.6px solid #2a2420;
-		background: #fff6cf;
-	}
-
-	.stamp svg {
-		position: relative;
-	}
-
-	.postmark {
-		position: absolute;
-		right: 30px;
-		top: 26px;
-		padding: 0.3rem 0.8rem;
-		font-family: var(--font-mono);
-		font-size: 1.25rem;
-		font-weight: 700;
-		color: var(--ll-ink-you);
-		border: 3px solid;
-		border-radius: 6px;
-		rotate: -16deg;
-		opacity: 0;
-		scale: 1.8;
-	}
-
-	.is-sent .postmark {
-		opacity: 0.9;
-		scale: 1;
-		transition: scale 200ms cubic-bezier(0.5, 0, 0.9, 0.5), opacity 80ms ease;
-	}
-
-	form {
-		display: grid;
-		gap: var(--spacing-4);
 	}
 
 	.hp-field {
 		position: absolute;
 		left: -9999px;
+		opacity: 0;
+		pointer-events: none;
 	}
 
-	label {
-		display: block;
-		font-size: 1rem;
+	/* ── 1. Hero Section ── */
+	.hero {
+		padding: var(--spacing-10) var(--spacing-6) var(--spacing-10);
+	}
+
+	.hero-masthead {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-3);
+		margin-bottom: var(--spacing-8);
+	}
+
+	.vol-badge,
+	.city-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--ll-ink);
+		background: var(--ll-slip);
+		border: 1.5px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		padding: 0.16rem 0.58rem;
+		box-shadow: var(--ll-shadow-hair);
+		white-space: nowrap;
+	}
+
+	.city-label {
+		background: color-mix(in srgb, var(--ll-hi) 42%, var(--ll-slip));
+	}
+
+	.masthead-rule {
+		flex: 1;
+		height: 0;
+		border-top: 2px dashed color-mix(in srgb, var(--ll-ink) 32%, transparent);
+	}
+
+	.hero-inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 400px;
+		grid-template-areas:
+			"title box"
+			"body  box";
+		grid-template-rows: auto 1fr;
+		align-items: start;
+		column-gap: var(--spacing-10);
+		row-gap: var(--spacing-6);
+		background: var(--ll-paper);
+		border: 2px solid var(--ll-ink);
+		border-radius: var(--ll-radius-sheet);
+		box-shadow: var(--ll-shadow-paper);
+		padding: var(--spacing-10);
+	}
+
+	.hero-name {
+		grid-area: title;
+		min-width: 0;
+		font-family: var(--font-script);
+		font-size: clamp(2.6rem, 6vw, 4.4rem);
 		font-weight: 700;
+		line-height: 0.98;
+		letter-spacing: -0.02em;
+		color: var(--ll-ink);
+		margin: 0;
 	}
 
-	label input,
-	label textarea {
-		display: block;
-		width: 100%;
-		min-height: 44px;
-		padding: 6px 2px;
-		font-size: 1.12rem;
-		font-weight: 400;
+	.hero-body {
+		grid-area: body;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.hero-positioning {
+		font-family: var(--font-body);
+		font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+		font-weight: 500;
 		line-height: 1.5;
-		background: transparent !important;
-		border: 0 !important;
-		border-bottom: 2px solid color-mix(in srgb, var(--ll-ink) 45%, transparent) !important;
-		border-radius: 0 !important;
-		box-shadow: none !important;
-		resize: vertical;
+		color: var(--ll-ink);
+		margin: 0 0 var(--spacing-6);
+		max-width: 48ch;
 	}
 
-	label input:focus,
-	label textarea:focus {
-		border-bottom-color: var(--ll-focus) !important;
-		box-shadow: 0 2px 0 var(--ll-focus) !important;
+	.hero-cite-link {
+		color: var(--ll-ink-you);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 1.5px;
+		text-decoration-style: dashed;
+		text-underline-offset: 3px;
+		transition: background-color 120ms ease, color 120ms ease;
 	}
 
-	form .btn-primary {
-		justify-self: start;
+	.hero-cite-link:hover {
+		background: color-mix(in srgb, var(--ll-hi) 65%, transparent);
+		color: var(--ll-ink);
+		text-decoration-style: solid;
 	}
 
-	.form-error {
+	.hero-word-dot {
+		white-space: nowrap;
+	}
+
+	.ll-marker-underline {
+		position: relative;
+		display: inline-block;
 		font-weight: 700;
-		color: var(--ll-red);
+		white-space: nowrap;
 	}
 
-	.form-result {
-		margin-top: var(--spacing-5);
-		padding: var(--spacing-4);
+	.ll-underline-svg {
+		position: absolute;
+		left: -2px;
+		right: -2px;
+		bottom: -4px;
+		width: calc(100% + 4px);
+		height: 10px;
+		pointer-events: none;
+		overflow: visible;
+	}
+
+	.hero-ctas {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
+		flex-wrap: wrap;
+	}
+
+	/* ── AI Search animation (hero) ── */
+	.hero-portrait {
+		grid-area: box;
+		align-self: center;
+		width: 100%;
+	}
+
+	.portrait-card {
+		background: var(--ll-photo);
+		border: 2px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		padding: var(--spacing-4) var(--spacing-4) var(--spacing-5);
+		box-shadow: var(--ll-shadow-paper);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+		transform: rotate(1.3deg);
+	}
+
+	.portrait-frame {
+		width: 100%;
+		aspect-ratio: 1 / 1.05;
+		border-radius: 4px;
+		overflow: hidden;
+		border: 1.6px solid var(--ll-ink);
+		background: var(--color-bg-subtle);
+	}
+
+	.portrait-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+		display: block;
+	}
+
+	.portrait-meta {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.portrait-caption {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--ll-pencil-text);
+	}
+
+	.status-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		padding: 6px var(--spacing-3);
+		background: var(--ll-slip);
+		border: 1.5px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		font-family: var(--font-sans);
+		font-size: 0.74rem;
+		font-weight: 700;
+		color: var(--ll-ink);
+		line-height: 1.25;
+	}
+
+	.status-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--ll-green);
+		border: 1px solid var(--ll-ink);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--ll-green) 24%, transparent);
+		flex-shrink: 0;
+	}
+
+	/* ── 2. Quad-Graph Proof Strip + Tally Marks ── */
+	.proof-strip {
+		padding: var(--spacing-2) var(--spacing-6) var(--spacing-8);
+	}
+
+	.proof-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-5);
+	}
+
+	.proof-item {
+		padding: var(--spacing-5) var(--spacing-6);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.proof-top-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 2px;
+	}
+
+	.proof-index {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		color: var(--color-muted);
+	}
+
+	.ll-tally {
+		color: var(--ll-ink-you);
+		opacity: 0.85;
+	}
+
+	.proof-value {
+		font-family: var(--font-script);
+		font-size: clamp(2rem, 3vw, 2.6rem);
+		font-weight: 700;
+		line-height: 1.02;
+		letter-spacing: -0.02em;
+		color: var(--ll-ink-you);
+	}
+
+	.proof-label {
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		line-height: 1.4;
+		color: var(--ll-ink-soft);
+	}
+
+	/* ── Brand Marquee ── */
+	.marquee-section {
+		margin-top: var(--spacing-7);
+		padding: var(--spacing-5) var(--spacing-6);
+		background: var(--ll-paper);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-sheet);
+		box-shadow: var(--ll-shadow-card);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-4);
+	}
+
+	.marquee-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		flex-wrap: wrap;
+	}
+
+	.brand-strip-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--color-amber);
+	}
+
+	.marquee-deck-link {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		color: var(--color-accent);
+		text-decoration: none;
+	}
+
+	.brand-marquee-viewport {
+		width: 100%;
+		overflow: hidden;
+		position: relative;
+		padding: var(--spacing-1) 0;
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			black 5%,
+			black 95%,
+			transparent 100%
+		);
+	}
+
+	.brand-marquee-track {
+		display: flex;
+		align-items: stretch;
+		gap: var(--spacing-4);
+		width: max-content;
+		animation: marquee-scroll-right 34s linear infinite;
+	}
+
+	.brand-marquee-viewport:hover .brand-marquee-track {
+		animation-play-state: paused;
+	}
+
+	@keyframes marquee-scroll-right {
+		0% {
+			transform: translateX(-50%);
+		}
+		100% {
+			transform: translateX(0%);
+		}
+	}
+
+	.marquee-brand-card {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-3);
+		padding: var(--spacing-3) var(--spacing-5);
+		background: var(--color-surface);
+		text-decoration: none;
+		color: inherit;
+		min-width: 280px;
+		transition: transform var(--transition-fast);
+	}
+
+	.marquee-brand-card:hover {
+		transform: translateY(-2px);
+	}
+
+	.marquee-brand-logo-wrap {
+		width: 108px;
+		height: 44px;
+		border-radius: 6px;
+		background: #ffffff;
+		border: 1.4px solid var(--ll-ink);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		flex-shrink: 0;
+	}
+
+	.marquee-brand-logo-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.marquee-brand-info {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+		flex: 1;
+	}
+
+	.marquee-brand-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+	}
+
+	.marquee-brand-name {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		color: var(--color-text);
+		white-space: nowrap;
+	}
+
+	.marquee-brand-metric {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		color: var(--color-accent);
+		background: color-mix(in srgb, var(--ll-hi) 45%, var(--ll-slip));
+		border: 1px solid var(--ll-ink);
+		padding: 1px 6px;
+		border-radius: 4px;
+		white-space: nowrap;
+	}
+
+	.marquee-brand-sub {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	/* ── Main Sections Container ── */
+	.main-sections {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		width: 100%;
+		overflow-x: clip;
+		padding: var(--spacing-12) var(--spacing-6) var(--spacing-24);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-20);
+	}
+
+	/* ── 3. § I — Highlighted Projects (Visual, Scannable 3-Col Grid) ── */
+	.projects-scroll-hint {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-3);
+	}
+
+	.projects-scroller {
+		display: flex;
+		gap: var(--spacing-5);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		padding: var(--spacing-1);
+		margin: 0 calc(-1 * var(--spacing-1));
+		-ms-overflow-style: none;
+		scrollbar-width: none;
+	}
+
+	.projects-scroller::-webkit-scrollbar {
+		display: none;
+	}
+
+	.projects-scroller > .project-highlight-card {
+		flex: 0 0 340px;
+		max-width: 340px;
+		scroll-snap-align: start;
+	}
+
+	.project-highlight-card {
+		background: var(--color-surface);
+		padding: var(--spacing-5);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-4);
+		transition: transform 140ms ease;
+	}
+
+	.project-highlight-card:hover {
+		transform: translateY(-3px);
+	}
+
+	.ph-top {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.ph-meta-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-2);
+	}
+
+	.case-market-tag {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		padding: 2px 8px;
+		background: color-mix(in srgb, var(--ll-hi) 46%, var(--ll-slip));
+		border: 1.3px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		color: var(--ll-ink);
+	}
+
+	.ph-brand-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+	}
+
+	.ph-title-group {
+		min-width: 0;
+	}
+
+	.ph-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+		font-weight: 700;
+		line-height: 1.15;
+		color: var(--color-text);
+	}
+
+	.ph-domain {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		color: var(--color-muted);
+		margin-top: 2px;
+	}
+
+	.ph-logo-box {
+		width: 88px;
+		height: 36px;
+		border-radius: 6px;
+		background: #ffffff;
+		border: 1.4px solid var(--ll-ink);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+		flex-shrink: 0;
+	}
+
+	.ph-logo-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.ph-kpi-pair {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-2);
+	}
+
+	.ph-kpi-box {
+		padding: var(--spacing-3);
+		border: 1.4px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.ph-kpi-val {
+		font-family: var(--font-script);
+		font-size: 1.35rem;
+		font-weight: 700;
+		line-height: 1.05;
+		color: var(--ll-ink-you);
+	}
+
+	.ph-kpi-lbl {
+		font-family: var(--font-mono);
+		font-size: 0.66rem;
+		font-weight: 600;
+		line-height: 1.25;
+		color: var(--color-text-secondary);
+	}
+
+	.ph-summary {
+		font-size: var(--font-size-base);
+		line-height: 1.52;
+		color: var(--color-text-secondary);
+	}
+
+	.ph-proof-thumb {
+		position: relative;
+		display: block;
+		border: 1.5px solid var(--ll-ink);
+		border-radius: 6px;
+		overflow: hidden;
+		background: #ffffff;
+		aspect-ratio: 16 / 9;
+		text-decoration: none;
+		margin-top: auto;
+	}
+
+	.ph-proof-img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform 200ms ease;
+	}
+
+	.ph-proof-thumb:hover .ph-proof-img {
+		transform: scale(1.03);
+	}
+
+	.ph-proof-caption {
+		position: absolute;
+		right: 8px;
+		bottom: 8px;
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		font-weight: 700;
+		background: var(--ll-hi);
+		color: #1c1917;
+		border: 1.3px solid #1c1917;
+		border-radius: 4px;
+		padding: 2px 7px;
+	}
+
+	.ph-stamp-strip {
+		margin-top: auto;
+		padding: var(--spacing-3) var(--spacing-4);
+		border: 1.5px dashed var(--ll-ink);
+		border-radius: 6px;
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.ph-stamp-dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--ll-ink-you);
+		flex-shrink: 0;
+	}
+
+	.ph-stamp-text {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: var(--ll-ink-you);
+	}
+
+	.ph-footer {
+		padding-top: var(--spacing-3);
+		border-top: 1px dashed var(--color-border);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.ph-cta-link {
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		color: var(--color-accent);
+		text-decoration: none;
+	}
+
+	.ph-cta-link:hover {
+		text-decoration: underline;
+	}
+
+	.section-bottom-bar {
+		margin-top: var(--spacing-6);
+		display: flex;
+		justify-content: center;
+	}
+
+	/* ── 4. § II — Ruled Index Cards + Sticky Notes Philosophy ── */
+	.capabilities-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-6);
+	}
+
+	.capability-card {
+		position: relative;
+		padding: var(--spacing-6);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+		overflow: hidden;
+	}
+
+	.capability-card::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 28px;
+		height: 28px;
+		border-left: 1.6px solid var(--ll-ink);
+		border-bottom: 1.6px solid var(--ll-ink);
+		border-bottom-left-radius: 6px;
+		background: var(--ll-tomato);
+	}
+
+	.capability-card[data-flag="1"]::after {
+		background: var(--ll-sky);
+	}
+	.capability-card[data-flag="2"]::after {
+		background: var(--ll-grass);
+	}
+	.capability-card[data-flag="3"]::after {
+		background: var(--ll-tangerine);
+	}
+
+	.capability-header {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-3);
+		padding-right: var(--spacing-6);
+	}
+
+	.capability-num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--ll-ink-you);
+		background: var(--ll-slip);
+		border: 1.4px solid var(--ll-ink);
+		border-radius: 4px;
+		padding: 1px 6px;
+	}
+
+	.capability-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+		font-weight: 700;
+		color: var(--color-text);
+		margin-top: var(--spacing-1);
+	}
+
+	.capability-desc {
+		font-size: var(--font-size-base);
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	/* Sticky Notes Philosophy Board */
+	.philosophy-board {
+		padding: var(--spacing-8);
+		background: var(--ll-paper);
+		border: 2px solid var(--ll-ink);
+		border-radius: var(--ll-radius-sheet);
+		box-shadow: var(--ll-shadow-paper);
+	}
+
+	.philosophy-header {
+		margin-bottom: var(--spacing-6);
+	}
+
+	.philosophy-heading {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-2xl);
+		font-weight: 700;
+		color: var(--color-text);
+	}
+
+	.sticky-notes-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-5);
+	}
+
+	.philosophy-sticky {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.sticky-code {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		opacity: 0.78;
+	}
+
+	.sticky-title {
+		font-family: var(--font-heading);
+		font-size: 1.08rem;
+		font-weight: 700;
+		line-height: 1.22;
+	}
+
+	.sticky-body {
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	/* ── 5. § III — Tools & Open-Source R&D Preview ── */
+	.tools-preview-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-6);
+	}
+
+	.tool-preview-card {
+		padding: var(--spacing-6);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+	}
+
+	.tool-card-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.tool-status-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		padding: 3px 9px;
+		border: 1.4px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		background: var(--ll-slip);
+		color: var(--ll-ink);
+	}
+
+	.tool-status-chip.is-live {
+		background: var(--ll-hi);
+		color: #1c1917;
+	}
+
+	.tool-status-dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--ll-amber, #d97706);
+		border: 1px solid #1c1917;
+	}
+
+	.tool-status-chip.is-live .tool-status-dot {
+		background: var(--ll-green);
+	}
+
+	.tool-preview-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-xl);
+		font-weight: 700;
+		line-height: 1.22;
+		color: var(--color-text);
+	}
+
+	.tool-preview-desc {
+		font-size: var(--font-size-base);
+		line-height: 1.55;
+		color: var(--color-text-secondary);
+	}
+
+	.tool-preview-foot {
+		margin-top: auto;
+		padding-top: var(--spacing-3);
+		border-top: 1px dashed var(--color-border);
+	}
+
+	.tool-preview-link {
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		color: var(--color-accent);
+		text-decoration: none;
+	}
+
+	.tool-preview-link:hover {
+		text-decoration: underline;
+	}
+
+	/* ── 6. § IV — Writing & Field Notes ── */
+	.writing-layout {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-6);
+	}
+
+	.featured-card {
+		display: block;
+		background: var(--color-surface);
+		padding: var(--spacing-8);
+		text-decoration: none;
+		color: inherit;
+		transition: transform var(--transition-fast);
+	}
+
+	.featured-card:hover {
+		transform: translateY(-2px);
+	}
+
+	.featured-card-grid {
+		display: grid;
+		grid-template-columns: 200px minmax(0, 1fr);
+		gap: var(--spacing-8);
+	}
+
+	.featured-card-aside {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding-right: var(--spacing-6);
+		border-right: 1.5px dashed var(--color-border);
+	}
+
+	.featured-meta-top,
+	.featured-meta-bottom {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+	}
+
+	.article-num-badge {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		color: var(--ll-ink-you);
+	}
+
+	.category-tag {
+		display: inline-block;
+		width: fit-content;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		background: color-mix(in srgb, var(--ll-hi) 48%, var(--ll-slip));
+		border: 1.3px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		padding: 2px 8px;
+		color: var(--ll-ink);
+	}
+
+	.article-date-mono,
+	.article-read-time {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+	}
+
+	.featured-eyebrow {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-amber);
+		margin-bottom: var(--spacing-2);
+	}
+
+	.featured-card-title {
+		font-family: var(--font-heading);
+		font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+		font-weight: 700;
+		line-height: 1.18;
+		letter-spacing: -0.02em;
+		color: var(--color-text);
+		margin-bottom: var(--spacing-3);
+	}
+
+	.featured-card:hover .featured-card-title {
+		color: var(--color-accent);
+	}
+
+	.featured-card-excerpt {
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		margin-bottom: var(--spacing-5);
+		max-width: 65ch;
+	}
+
+	.featured-cta {
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		color: var(--color-accent);
+	}
+
+	.articles-index {
+		background: var(--color-surface);
+		padding: var(--spacing-2) var(--spacing-6);
+	}
+
+	.articles-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.article-row {
+		display: grid;
+		grid-template-columns: 3.75rem 7.25rem 7rem 1fr 4rem;
+		align-items: baseline;
+		gap: var(--spacing-4);
+		padding: var(--spacing-4) 0;
+		border-bottom: 1px dashed var(--color-border-subtle);
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.article-row:last-child {
+		border-bottom: none;
+	}
+
+	.article-row:hover .article-title-col {
+		color: var(--color-accent);
+	}
+
+	.article-num {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		font-weight: 600;
+		color: var(--color-muted);
+	}
+
+	.article-cat {
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-amber);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.article-title-col {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-base);
+		font-weight: 600;
+		line-height: var(--leading-snug);
+		color: var(--color-text);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.article-time {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	/* ── 8. § V — Get in Touch ── */
+	.get-in-touch-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+		gap: var(--spacing-8);
+		align-items: stretch;
+	}
+
+	.touch-left-card,
+	.touch-form-card {
+		background: var(--color-surface);
+		padding: var(--spacing-8);
+		display: flex;
+		flex-direction: column;
+	}
+
+	.touch-heading,
+	.touch-form-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-2xl);
+		font-weight: 700;
+		line-height: 1.2;
+		color: var(--color-text);
+		margin-bottom: var(--spacing-3);
+	}
+
+	.touch-about-head {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
+		margin: var(--spacing-3) 0 var(--spacing-4);
+	}
+
+	.touch-about-photo {
+		width: 76px;
+		height: 76px;
+		border-radius: 50%;
+		object-fit: cover;
+		object-position: center top;
+		border: 2px solid var(--ll-ink);
+		flex-shrink: 0;
+	}
+
+	.touch-about-head .touch-heading {
+		font-size: var(--font-size-xl);
+		margin-bottom: 2px;
+	}
+
+	.touch-about-role {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--color-muted);
+	}
+
+	.touch-desc {
+		font-size: var(--font-size-base);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+		margin-bottom: var(--spacing-6);
+	}
+
+	.touch-left-actions {
+		margin-top: auto;
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+	}
+
+	.touch-form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-4);
+	}
+
+	.touch-row-two {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--spacing-4);
+	}
+
+	.touch-field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		min-width: 0;
+	}
+
+	.touch-label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-wide);
+		color: var(--color-text);
+	}
+
+	.req-star {
+		color: var(--color-accent);
+	}
+
+	.touch-input,
+	.touch-select {
+		height: 44px;
+		padding: 0 var(--spacing-3);
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		color: var(--ll-input-ink);
 		background: var(--ll-slip);
 		border: 1.6px solid var(--ll-ink);
 		border-radius: var(--ll-radius-chip);
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
 	}
 
-	.form-result p {
+	.touch-textarea {
+		padding: var(--spacing-3);
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		line-height: 1.5;
+		color: var(--ll-input-ink);
+		background: var(--ll-slip);
+		border: 1.6px solid var(--ll-ink);
+		border-radius: var(--ll-radius-chip);
+		resize: vertical;
+		width: 100%;
+		min-width: 0;
+		box-sizing: border-box;
+	}
+
+	.touch-input:focus,
+	.touch-select:focus,
+	.touch-textarea:focus {
+		outline: none;
+		border-color: var(--ll-focus);
+		box-shadow: 0 0 0 3px var(--color-accent-ring);
+		background: var(--color-surface);
+	}
+
+	.touch-error {
+		padding: var(--spacing-3);
+		border: 1.5px solid var(--ll-red);
+		border-radius: var(--ll-radius-chip);
+		background: color-mix(in srgb, var(--ll-red) 10%, var(--ll-slip));
+		color: var(--ll-red);
+		font-size: var(--font-size-xs);
 		font-weight: 700;
 	}
 
-	.form-result pre {
-		margin: var(--spacing-3) 0;
-		font-size: 0.85rem;
+	.touch-submit-btn {
+		width: 100%;
+		margin-top: var(--spacing-2);
+	}
+
+	.touch-confirmation {
+		margin-top: var(--spacing-5);
+		padding: var(--spacing-5);
+		background: var(--ll-pad);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+	}
+
+	.touch-conf-title {
+		font-family: var(--font-heading);
+		font-size: var(--font-size-base);
+		font-weight: 700;
+		color: var(--color-text);
+	}
+
+	.touch-conf-desc {
+		font-size: var(--font-size-xs);
+		color: var(--color-text-secondary);
+	}
+
+	.touch-conf-preview {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		background: var(--color-surface);
+		border: 1.4px solid var(--ll-ink);
+		border-radius: 6px;
+		padding: var(--spacing-3);
 		white-space: pre-wrap;
-		overflow-wrap: anywhere;
+		max-height: 160px;
+		overflow-y: auto;
 	}
 
-	.form-result a,
-	.form-result button {
-		margin-right: var(--spacing-4);
-		padding: 0;
-		font-size: 1rem;
-		font-weight: 700;
-		color: var(--color-accent);
-		background: none;
-		border: 0;
-		cursor: pointer;
+	.touch-conf-actions {
+		display: flex;
+		gap: var(--spacing-3);
+		flex-wrap: wrap;
 	}
 
-	@media (max-width: 960px) {
-		.hero {
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-areas: "title" "chat" "body";
-			grid-template-rows: none;
-		}
+	.empty-state {
+		padding: var(--spacing-12);
+		background: var(--color-surface);
+		border: 1.8px solid var(--ll-ink);
+		border-radius: var(--ll-radius-card);
+		text-align: center;
+	}
 
-		.notes-board {
+	/* ── Responsive Breakpoints ── */
+	@media (max-width: 1080px) {
+		.sticky-notes-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	@media (max-width: 680px) {
-		.home {
-			padding: var(--spacing-5) var(--spacing-4) var(--spacing-12);
+	@media (max-width: 960px) {
+		.hero-inner {
+			grid-template-columns: 1fr;
+			grid-template-areas:
+				"title"
+				"box"
+				"body";
+			row-gap: var(--spacing-6);
+			padding: var(--spacing-6);
 		}
 
-		.file-tabs {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 6px;
-			padding: 0 0 10px;
+		.hero-portrait {
+			max-width: 440px;
+			width: 100%;
+			margin: 0 auto;
 		}
 
-		.file-tab,
-		.file-tab:hover,
-		.file-tab[aria-selected="true"] {
-			height: 50px;
-			padding: 6px;
-			border-bottom: 2px solid var(--ll-ink);
-			border-radius: var(--ll-radius-card);
+		.proof-grid {
+			grid-template-columns: repeat(2, 1fr);
 		}
 
-		.file-tab[aria-selected="true"] {
-			box-shadow: 0 0 0 3px var(--ll-hi);
-		}
-
-		.file-tab img {
-			height: 28px;
-		}
-
-		.file-card,
-		.postcard {
+		.capabilities-grid,
+		.tools-preview-grid,
+		.get-in-touch-grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.file-result {
-			border-right: 0;
-			border-bottom: 2px solid var(--ll-ink);
-		}
-
-		.notes-board {
+		.featured-card-grid {
+			grid-template-columns: 1fr;
 			gap: var(--spacing-4);
 		}
 
-		.flip-face {
-			min-height: 232px;
-			padding: 1.1rem 0.95rem 0.9rem;
-		}
-
-		.flip-face h3 {
-			font-size: 1.22rem;
-		}
-
-		.flip-face p {
-			font-size: 0.98rem;
-		}
-
-		.shelf li {
-			grid-template-columns: 14px minmax(0, 1fr);
-			gap: 2px 12px;
-			padding-block: 10px;
-			border-bottom: 1px solid color-mix(in srgb, var(--ll-pad-rule) 60%, transparent);
-		}
-
-		.shelf {
-			background-image: none;
-		}
-
-		.shelf-meta {
-			grid-column: 2;
-		}
-
-		.postcard-form::before {
-			left: 24px;
-			right: 24px;
-			top: 0;
-			bottom: auto;
-			border-left: 0;
-			border-top: 2px solid color-mix(in srgb, var(--ll-ink) 40%, transparent);
+		.featured-card-aside {
+			flex-direction: row;
+			align-items: center;
+			padding-right: 0;
+			padding-bottom: var(--spacing-4);
+			border-right: none;
+			border-bottom: 1.5px dashed var(--color-border);
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.flip-inner,
-		.file-tab,
-		.is-sent .postmark {
-			transition: none;
+	@media (max-width: 680px) {
+		.hero {
+			padding: var(--spacing-6) var(--spacing-4) var(--spacing-6);
 		}
-	}
 
-	[hidden] {
-		display: none !important;
+		.hero-inner {
+			padding: var(--spacing-5);
+		}
+
+		.hero-masthead {
+			flex-wrap: wrap;
+			gap: var(--spacing-2);
+		}
+
+		.vol-badge,
+		.city-label {
+			white-space: normal;
+			overflow-wrap: break-word;
+		}
+
+		.masthead-rule {
+			display: none;
+		}
+
+		.proof-strip {
+			padding: var(--spacing-4) var(--spacing-4) var(--spacing-6);
+		}
+
+		.sticky-notes-grid,
+		.touch-row-two {
+			grid-template-columns: 1fr;
+		}
+
+		.projects-scroller > .project-highlight-card {
+			flex-basis: 84vw;
+			max-width: 84vw;
+		}
+
+		.philosophy-board {
+			padding: var(--spacing-5);
+		}
+
+		.philosophy-sticky {
+			transform: none !important;
+		}
+
+		.main-sections {
+			padding: var(--spacing-10) var(--spacing-4) var(--spacing-16);
+			gap: var(--spacing-12);
+		}
+
+		.article-row {
+			grid-template-columns: 3.25rem 1fr;
+			gap: var(--spacing-2);
+		}
+
+		.article-date-mono,
+		.article-cat,
+		.article-time {
+			display: none;
+		}
 	}
 </style>
